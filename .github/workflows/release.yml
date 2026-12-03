@@ -32,12 +32,13 @@ jobs:
       - run: pip install zxbasic==1.18.7 pillow     # (pillow: make_nex.py reads the viewer's tables through the graphics tools)
       - run: sh Remake_Spectrum_Next/Engine/build.sh
       - run: python Remake_Spectrum_Next/Converter/make_dist.py
+      - run: |      # (side by side: an artifact of two folders keeps their folders)
+          mkdir nex
+          cp Remake_Spectrum_Next/Engine/build/LEMMINGS.NEX Remake_Spectrum_Next/Converter/dist/lemconv.pyz nex/
       - uses: actions/upload-artifact@v6
         with:
           name: nex
-          path: |
-            Remake_Spectrum_Next/Engine/build/LEMMINGS.NEX
-            Remake_Spectrum_Next/Converter/dist/lemconv.pyz
+          path: nex/*
 
   lemconv:
     strategy:

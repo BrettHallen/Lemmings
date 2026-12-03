@@ -57,7 +57,11 @@ jobs:
         run: bash dist/package.sh build out ${{ matrix.name }}
       - name: The source (for the LGPL)
         if: runner.os == 'Linux'
-        run: git archive --format=tar.gz --prefix=lemmings-sdl3-src/ -o out/lemmings-sdl3-src.tar.gz HEAD:Remake_SDL3
+        run: |      # (from the repository's top: in a subfolder, git archive keeps only that subfolder's part)
+          git -C .. archive --format=tar.gz --prefix=lemmings-sdl3-src/ -o "$PWD/out/lemmings-sdl3-src.tar.gz" HEAD:Remake_SDL3
+          tar -tzf out/lemmings-sdl3-src.tar.gz > out/src-list.txt
+          grep -q '^lemmings-sdl3-src/src/core/game.c$' out/src-list.txt
+          rm out/src-list.txt
       - uses: actions/upload-artifact@v6
         with:
           name: lemmings-sdl3-${{ matrix.name }}
