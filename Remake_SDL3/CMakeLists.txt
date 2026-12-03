@@ -50,11 +50,15 @@ if(NOT SDL3_FOUND AND LEM_FETCH_SDL)
     FetchContent_MakeAvailable(SDL3)
 endif()
 if(TARGET SDL3::SDL3)
-    add_executable(lemmings WIN32 MACOSX_BUNDLE src/app/main.c src/app/render.c src/app/menus.c)
+    # macOS: the app's icon, copied into lemmings.app/Contents/Resources
+    set(LEM_ICON ${CMAKE_CURRENT_SOURCE_DIR}/AppIcon.icns)
+    set_source_files_properties(${LEM_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    add_executable(lemmings WIN32 MACOSX_BUNDLE src/app/main.c src/app/render.c src/app/menus.c ${LEM_ICON})
     target_link_libraries(lemmings lemaudio lemcore SDL3::SDL3)
     target_compile_definitions(lemmings PRIVATE LEM_VERSION="${LEM_VERSION}")
     set_target_properties(lemmings PROPERTIES
         MACOSX_BUNDLE_BUNDLE_NAME "Lemmings"
+        MACOSX_BUNDLE_ICON_FILE "AppIcon.icns"
         MACOSX_BUNDLE_GUI_IDENTIFIER "com.retro.lemmings-sdl3"
         MACOSX_BUNDLE_BUNDLE_VERSION "${LEM_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${LEM_VERSION}")

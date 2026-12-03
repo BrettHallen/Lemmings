@@ -65,6 +65,7 @@ Keys always work; the mouse is an extra. The F keys are the PC's.
 
 ## Building
 CMake 3.16 or later and a C compiler. SDL3 is used if it's installed (macOS: `brew install sdl3`; Linux: your package manager's `libsdl3-dev`, or SDL's own build), otherwise CMake downloads SDL 3.2.26 and builds it in (`-DLEM_FETCH_SDL=OFF` to stop that).
+On macOS the build makes `build/lemmings.app`, with `AppIcon.icns` (in this folder) as its icon, in `Contents/Resources` and named by `CFBundleIconFile` in its `Info.plist`.
 
 ## Checks
 ```
