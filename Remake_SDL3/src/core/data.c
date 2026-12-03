@@ -78,7 +78,7 @@ static int image_new(Image *im, int w, int h)
     return im->px ? 0 : -1;
 }
 
-static int sections(ReadFile rd, void *ctx, const char *name, Blob *secs, int max, int need, Err *e)
+static int sections(GameReader rd, void *ctx, const char *name, Blob *secs, int max, int need, Err *e)
 {
     Blob f;
     if (rd(ctx, name, &f))
@@ -116,7 +116,7 @@ static int is_level_order(const uint8_t *t)
     return nodd == 40;
 }
 
-static int read_exe(GameData *g, ReadFile rd, void *ctx, Err *e)
+static int read_exe(GameData *g, GameReader rd, void *ctx, Err *e)
 {
     Blob exe, img;
     if (rd(ctx, "vgalemmi.exe", &exe))
@@ -176,7 +176,7 @@ static int read_exe(GameData *g, ReadFile rd, void *ctx, Err *e)
 
 /* ------------------------------------------------------------ main.dat */
 
-static int read_main(GameData *g, ReadFile rd, void *ctx, Err *e)
+static int read_main(GameData *g, GameReader rd, void *ctx, Err *e)
 {
     Blob s[16];
     int n = sections(rd, ctx, "main.dat", s, 16, 7, e);
@@ -267,7 +267,7 @@ bad:
 
 static int rd16(const uint8_t *p) { return p[0] | p[1] << 8; }
 
-static int read_style(GameData *g, int gs, ReadFile rd, void *ctx, Err *e)
+static int read_style(GameData *g, int gs, GameReader rd, void *ctx, Err *e)
 {
     char name[16];
     Blob gr, s[4];
@@ -365,7 +365,7 @@ static long unrle(const Blob *s, long p, uint8_t *out, long cap, long *n)
     return -1;
 }
 
-static int read_special(GameData *g, int k, ReadFile rd, void *ctx, Err *e)
+static int read_special(GameData *g, int k, GameReader rd, void *ctx, Err *e)
 {
     char name[16];
     Blob s[2];
@@ -394,7 +394,7 @@ bad:
 }
 
 /* the 120 levels in the game's order (vgalemmi.exe 197Dh; game_files.md 4) */
-static int read_levels(GameData *g, ReadFile rd, void *ctx, Err *e)
+static int read_levels(GameData *g, GameReader rd, void *ctx, Err *e)
 {
     Blob files[10][8], odd;
     int counts[10];
@@ -432,7 +432,7 @@ done:
     return ok;
 }
 
-int gamedata_load(GameData *g, ReadFile rd, void *ctx, char *err, size_t errlen)
+int gamedata_load(GameData *g, GameReader rd, void *ctx, char *err, size_t errlen)
 {
     Err e = { err, errlen };
     Blob b;

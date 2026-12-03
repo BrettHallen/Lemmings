@@ -18,7 +18,7 @@ int exe_load_image(const Blob *exe, Blob *img);
 /* ------------------------------------------------------------ the files */
 
 /* reads one of the game's files by its lower-case DOS name: 0 if it's there */
-typedef int (*ReadFile)(void *ctx, const char *name, Blob *out);
+typedef int (*GameReader)(void *ctx, const char *name, Blob *out);
 
 #define LEVEL_W 1664
 #define LEVEL_H 160
@@ -91,7 +91,7 @@ typedef struct {
 #define MENU_TEXT_DS 0x49CE         /* (the text's DS offsets, less this, index text[]) */
 
 /* reads everything: 0, or -1 with the reason in err */
-int gamedata_load(GameData *g, ReadFile rd, void *ctx, char *err, size_t errlen);
+int gamedata_load(GameData *g, GameReader rd, void *ctx, char *err, size_t errlen);
 void gamedata_free(GameData *g);
 extern const char *const REQUIRED_FILES[];
 

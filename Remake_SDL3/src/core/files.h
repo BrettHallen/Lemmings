@@ -13,6 +13,6 @@ typedef struct {
 
 int gamedir_open(GameDir *d, const char *path);
 int gamedir_has(const GameDir *d, const char *name);
-int gamedir_read(void *ctx, const char *name, Blob *out);   /* a ReadFile */
+int gamedir_read(void *ctx, const char *name, Blob *out);   /* a GameReader */
 
 #endif

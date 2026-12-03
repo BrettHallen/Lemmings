@@ -17,10 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-latest, name: macos,
-             cmake: "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"}
-          - {os: windows-latest, name: windows, cmake: ""}
-          - {os: ubuntu-22.04, name: linux, cmake: ""}     # (the older glibc: runs on more Linuxes)
+          - {os: macos-latest, name: macos}               # (one app for Apple silicon and Intel, macOS 11+)
+          - {os: windows-latest, name: windows}
+          - {os: ubuntu-22.04, name: linux}               # (the older glibc: runs on more Linuxes)
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -42,7 +41,10 @@ jobs:
           [[ $GITHUB_REF == refs/tags/* ]] || v="dev-${GITHUB_SHA::7}"
           echo "LEM_VERSION=$v" >> "$GITHUB_ENV"
       - name: Configure (SDL 3 is downloaded and built in, statically)
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DLEM_FETCH_SDL=ON -DLEM_VERSION="$LEM_VERSION" ${{ matrix.cmake }}
+        run: |
+          mac=()
+          [ "$RUNNER_OS" = macOS ] && mac=("-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DLEM_FETCH_SDL=ON -DLEM_VERSION="$LEM_VERSION" "${mac[@]}"
       - name: Build
         run: cmake --build build --config Release --parallel
       - name: Runs
@@ -50,6 +52,7 @@ jobs:
           exe=$(find build -name lemmings.exe -o -path '*lemmings.app/Contents/MacOS/lemmings' -o -path build/lemmings | head -1)
           echo "$exe"
           "$exe" --version
+          [ "$RUNNER_OS" != macOS ] || lipo -archs "$exe" | grep -q 'x86_64 arm64\|arm64 x86_64'     # (both kinds of Mac)
       - name: Pack
         run: bash dist/package.sh build out ${{ matrix.name }}
       - name: The source (for the LGPL)
