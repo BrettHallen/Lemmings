@@ -25,14 +25,14 @@ jobs:
   nex:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install zxbasic==1.18.7
       - run: sh Remake_Spectrum_Next/Engine/build.sh
       - run: python Remake_Spectrum_Next/Converter/make_dist.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: nex
           path: |
@@ -52,15 +52,15 @@ jobs:
         shell: bash
         working-directory: Remake_Spectrum_Next/Converter
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install pyinstaller
       - run: python make_dist.py --exe
       - run: ./dist/${{ matrix.exe }} --version
       - run: mv dist/${{ matrix.exe }} dist/${{ matrix.asset }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.asset }}
           path: Remake_Spectrum_Next/Converter/dist/${{ matrix.asset }}
@@ -72,8 +72,8 @@ jobs:
     needs: [nex, lemconv, desktop]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with:
           path: assets
           merge-multiple: true

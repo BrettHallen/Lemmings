@@ -26,7 +26,7 @@ jobs:
         shell: bash
         working-directory: Remake_SDL3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: SDL's build needs (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -58,7 +58,7 @@ jobs:
       - name: The source (for the LGPL)
         if: runner.os == 'Linux'
         run: git archive --format=tar.gz --prefix=lemmings-sdl3-src/ -o out/lemmings-sdl3-src.tar.gz HEAD:Remake_SDL3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: lemmings-sdl3-${{ matrix.name }}
           path: Remake_SDL3/out/*
