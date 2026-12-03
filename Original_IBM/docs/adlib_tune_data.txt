@@ -1,0 +1,2851 @@
+AdLib driver (adlib.dat, decompressed) song data listing
+Offsets are absolute offsets in the decompressed driver; the offsets stored inside the tune data are relative to 0x0B6E.
+
+==============================================================================
+Tune 1: Awesome   header 0x0B98  word0=0x4400  instruments 0x0DFA  speed 7 ticks/row  4 voices
+  voice 0: order list 0x0BA6
+    0x0BA6: pattern 0x0C45
+    0x0BA8: pattern 0x0C70
+    0x0BAA: pattern 0x0C70
+    0x0BAC: pattern 0x0CA7
+    0x0BAE: pattern 0x0CA7
+    0x0BB0: pattern 0x0CDE
+    0x0BB2: pattern 0x0CDE
+    0x0BB4: pattern 0x0C0E
+    0x0BB6: pattern 0x0C0E
+    0x0BB8: pattern 0x0CA7
+    0x0BBA: pattern 0x0CA7
+    0x0BBC: 0000 -> loop to 0x0BA6
+    pattern 0x0C45:
+      INS 3   LEN 1   B2      B2      LEN 8   B2      LEN 1   B2      B2      LEN 2   B2      LEN 1  
+      B2      B2      B2      B2      LEN 12  B2      LEN 1   B2      B2      B2      B2      LEN 14 
+      B2      LEN 1   E3      E3      E3      E3      C#3     C#3     C#3     C#3     B2      B2     
+      B2      B2      G2      G2      G2      G2      END    
+    pattern 0x0C70:
+      INS 2   LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   LEN 4   B2      INS 2   B2      INS 3   B2      LEN 1   D#3     D#3     LEN 2  
+      D#3     LEN 1   D#3     D#3     LEN 2   D#3     END    
+    pattern 0x0CA7:
+      INS 2   LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   LEN 4   B2      INS 2   B2      INS 3   B2      LEN 1   D#3     D#3     LEN 2  
+      D#3     LEN 1   D#3     D#3     LEN 2   D#3     END    
+    pattern 0x0CDE:
+      INS 2   LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   LEN 4   B2      INS 2   B2      INS 3   B2      LEN 1   D#3     D#3     LEN 2  
+      D#3     LEN 1   D#3     D#3     LEN 2   D#3     END    
+    pattern 0x0C0E:
+      INS 2   LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3  
+      B2      INS 2   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   LEN 4   B2      INS 2   B2      INS 3   B2      LEN 1   D#3     D#3     LEN 2  
+      D#3     LEN 1   D#3     D#3     LEN 2   D#3     END    
+  voice 1: order list 0x0BC0
+    0x0BC0: pattern 0x0D57
+    0x0BC2: pattern 0x0D96
+    0x0BC4: pattern 0x0D96
+    0x0BC6: pattern 0x0DA1
+    0x0BC8: pattern 0x0DA1
+    0x0BCA: pattern 0x0DA1
+    0x0BCC: pattern 0x0DA1
+    0x0BCE: pattern 0x0D15
+    0x0BD0: pattern 0x0D15
+    0x0BD2: pattern 0x0DA1
+    0x0BD4: pattern 0x0DA1
+    0x0BD6: 0000 -> loop to 0x0BC0
+    pattern 0x0D57:
+      INS 4   LEN 2   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      D2     
+      INS 6   D2      INS 5   D2      INS 4   D2      INS 5   D2      INS 4   D2      INS 5   D2     
+      INS 4   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5   D2     
+      INS 6   D2      D2      INS 4   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 6  
+      D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5   D2      INS 6  
+      D2      D2      END    
+    pattern 0x0D96:
+      INS 7   LEN 16  C#2     E2      G#1     LEN 2   B1      G#1     LEN 12  B1      END    
+    pattern 0x0DA1:
+      INS 9   LEN 32  G#2     E2      END    
+    pattern 0x0D15:
+      INS 4   LEN 2   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5  
+      D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5   D2      INS 6   D2      INS 5  
+      D2      INS 4   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5  
+      D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5   D2      INS 6   D2      INS 5  
+      D2      INS 4   D2      INS 5   D2      INS 6   D2      INS 5   D2      INS 4   D2      INS 5  
+      D2      INS 6   D2      INS 5   D2      END    
+  voice 2: order list 0x0BDA
+    0x0BDA: pattern 0x0DB5
+    0x0BDC: pattern 0x0DBA
+    0x0BDE: pattern 0x0DBA
+    0x0BE0: pattern 0x0DC5
+    0x0BE2: pattern 0x0DC5
+    0x0BE4: pattern 0x0DEC
+    0x0BE6: pattern 0x0DEC
+    0x0BE8: pattern 0x0DAB
+    0x0BEA: pattern 0x0DAB
+    0x0BEC: pattern 0x0DC5
+    0x0BEE: pattern 0x0DC5
+    0x0BF0: 0000 -> loop to 0x0BDA
+    pattern 0x0DB5:
+      INS 8   LEN 32  C#1     E1      END    
+    pattern 0x0DBA:
+      INS 8   LEN 16  E1      G1      B1      LEN 2   D2      B1      LEN 12  D2      END    
+    pattern 0x0DC5:
+      INS 1   LEN 2   G1      D2      G2      LEN 4   F2      LEN 2   G2      D2      A#1     G1     
+      D2      G2      LEN 4   F2      LEN 2   G2      D2      A#1     D#1     A#1     D#2     LEN 4  
+      C#2     LEN 2   D#2     C#2     A#1     D#1     A#1     D#2     LEN 4   C#2     LEN 2   D#2    
+      C#2     A#1     END    
+    pattern 0x0DEC:
+      INS 7   LEN 24  G#3     LEN 4   F#3     F3      LEN 16  C#3     LEN 4   E3      F#3     D#3    
+      B2      END    
+    pattern 0x0DAB:
+      INS 8   LEN 16  C#1     E1      F#1     LEN 10  B1      LEN 6   E2      END    
+  voice 3: order list 0x0BF4
+    0x0BF4: pattern 0x54DF
+    0x0BF6: pattern 0x54DF
+    0x0BF8: pattern 0x54DF
+    0x0BFA: pattern 0x0DA6
+    0x0BFC: pattern 0x0DA6
+    0x0BFE: pattern 0x0DA6
+    0x0C00: pattern 0x0DA6
+    0x0C02: pattern 0x54DF
+    0x0C04: pattern 0x54DF
+    0x0C06: pattern 0x0DA6
+    0x0C08: pattern 0x0DA6
+    0x0C0A: 0000 -> loop to 0x0BF4
+    pattern 0x54DF:
+      LEN 32  ---     ---     END    
+    pattern 0x0DA6:
+      INS 9   LEN 32  D#3     B2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x0DFA: E9 E9 05 02 01 01 01 00 FF 06 62 00 00 00 00 00
+     2 @0x0E0A: E9 E9 06 09 01 00 01 00 CE 00 7F F4 00 00 00 00
+     3 @0x0E1A: E4 F5 06 07 00 06 02 00 E0 0F 7F 00 00 00 00 00
+     4 @0x0E2A: B9 E9 04 06 41 43 03 03 F6 06 73 00 00 00 00 00
+     5 @0x0E3A: B9 E9 04 06 41 43 03 03 F6 06 73 00 00 00 00 00
+     6 @0x0E4A: B9 E9 03 05 41 43 03 03 F6 06 7E 00 00 00 00 00
+     7 @0x0E5A: E9 E9 05 03 01 01 00 00 11 09 79 00 00 00 00 00
+     8 @0x0E6A: 39 59 01 03 41 43 03 03 F6 06 7D 00 00 00 00 00
+     9 @0x0E7A: 43 33 75 64 21 22 03 01 FE 01 70 00 00 00 00 00
+
+==============================================================================
+Tune 2: BeastI   header 0x0E8A  word0=0x4000  instruments 0x10AC  speed 8 ticks/row  4 voices
+  voice 0: order list 0x0E98
+    0x0E98: pattern 0x0F08
+    0x0E9A: pattern 0x0F0F
+    0x0E9C: pattern 0x0F14
+    0x0E9E: pattern 0x0F0F
+    0x0EA0: pattern 0x0F19
+    0x0EA2: pattern 0x0F44
+    0x0EA4: pattern 0x0F19
+    0x0EA6: pattern 0x0F44
+    0x0EA8: pattern 0x0F6F
+    0x0EAA: pattern 0x0FA3
+    0x0EAC: pattern 0x0F19
+    0x0EAE: pattern 0x0F44
+    0x0EB0: 0000 -> loop to 0x0E98
+    pattern 0x0F08:
+      INS 1   LEN 16  A1      A1      A1      A1      END    
+    pattern 0x0F0F:
+      INS 1   LEN 32  A1      ===     END    
+    pattern 0x0F14:
+      INS 1   LEN 32  G1      ===     END    
+    pattern 0x0F19:
+      INS 2   LEN 2   E2      E2      INS 7   LEN 4   D1      INS 9   F2      INS 2   LEN 2   E2     
+      E2      INS 7   LEN 4   D1      INS 9   F2      INS 7   D1      C1      INS 2   LEN 2   E2     
+      E2      INS 7   LEN 4   D1      INS 9   F2      INS 2   LEN 2   E2      E2      INS 7   LEN 4  
+      D1      INS 9   F2      INS 7   D1      F1      END    
+    pattern 0x0F44:
+      INS 2   LEN 2   E2      E2      INS 7   LEN 4   A1      INS 9   F2      INS 2   LEN 2   E2     
+      E2      INS 7   LEN 4   A1      INS 9   F2      INS 7   A1      G1      INS 2   LEN 2   E2     
+      E2      INS 7   LEN 4   A1      INS 9   F2      INS 2   LEN 2   E2      E2      INS 7   LEN 4  
+      A1      INS 9   F2      INS 7   A1      C2      END    
+    pattern 0x0F6F:
+      INS 2   LEN 2   G2      LEN 4   G2      INS 7   LEN 2   A2      INS 6   LEN 4   D2      INS 7  
+      LEN 2   A2      E2      INS 2   A2      LEN 4   A2      INS 7   LEN 2   C3      INS 6   LEN 4  
+      D2      LEN 2   D2      D2      INS 2   A2      LEN 4   A2      INS 7   LEN 2   E3      INS 6  
+      D2      INS 7   E3      C3      A2      INS 2   A2      LEN 6   A2      INS 6   LEN 4   D2     
+      LEN 2   D2      D2      END    
+    pattern 0x0FA3:
+      INS 2   LEN 2   G2      G2      INS 7   LEN 4   A1      INS 6   D2      INS 7   LEN 2   D2     
+      E2      INS 2   A2      LEN 6   A2      INS 6   LEN 2   D2      INS 7   A2      INS 6   D2     
+      D2      INS 2   A2      A2      INS 7   C3      A2      INS 6   D2      INS 7   LEN 1   G3     
+      G3      LEN 2   E3      C3      INS 2   A2      LEN 6   A2      INS 6   LEN 4   D2      LEN 2  
+      D2      D2      END    
+  voice 1: order list 0x0EB4
+    0x0EB4: pattern 0x0FD6
+    0x0EB6: pattern 0x0FD6
+    0x0EB8: pattern 0x0FDB
+    0x0EBA: pattern 0x0FD6
+    0x0EBC: pattern 0x0FE0
+    0x0EBE: pattern 0x0FD6
+    0x0EC0: pattern 0x0FE0
+    0x0EC2: pattern 0x0FD6
+    0x0EC4: pattern 0x0FE5
+    0x0EC6: pattern 0x0FE5
+    0x0EC8: pattern 0x0FE0
+    0x0ECA: pattern 0x0FD6
+    0x0ECC: 0000 -> loop to 0x0EB4
+    pattern 0x0FD6:
+      INS 4   LEN 32  A2      ===     END    
+    pattern 0x0FDB:
+      INS 3   LEN 32  G2      ===     END    
+    pattern 0x0FE0:
+      INS 4   LEN 32  D3      ===     END    
+    pattern 0x0FE5:
+      INS 5   LEN 2   A2      A2      C3      D3      D#3     LEN 4   E3      LEN 2   A2      C3     
+      D3      D#3     E3      D#3     E3      C3      D3      E2      A1      C2      D2      D#2    
+      LEN 4   E2      LEN 2   A1      C2      D2      D#2     E2      D#2     E2      C2      D2     
+      END    
+  voice 2: order list 0x0ED0
+    0x0ED0: pattern 0x100A
+    0x0ED2: pattern 0x1011
+    0x0ED4: pattern 0x1020
+    0x0ED6: pattern 0x1041
+    0x0ED8: pattern 0x1066
+    0x0EDA: pattern 0x107E
+    0x0EDC: pattern 0x1066
+    0x0EDE: pattern 0x107E
+    0x0EE0: pattern 0x1098
+    0x0EE2: pattern 0x0F0F
+    0x0EE4: pattern 0x1066
+    0x0EE6: pattern 0x107E
+    0x0EE8: 0000 -> loop to 0x0ED0
+    pattern 0x100A:
+      LEN 16  ---     INS 5   A3      A#3     E3      END    
+    pattern 0x1011:
+      INS 8   LEN 1   G2      G#2     LEN 5   A2      LEN 10  A1      INS 5   LEN 15  F3      LEN 16 
+      E3      A2      END    
+    pattern 0x1020:
+      INS 5   LEN 2   A3      B3      LEN 4   C4      LEN 6   B3      LEN 4   A3      LEN 2   G3     
+      LEN 12  A3      INS 8   LEN 1   G2      G#2     LEN 4   A2      LEN 10  A1      INS 5   LEN 2  
+      D4      C4      LEN 4   D4      C4      LEN 2   B3      C4      END    
+    pattern 0x1041:
+      INS 7   LEN 2   A1      A1      E2      E2      LEN 4   A2      LEN 2   A1      A1      F2     
+      F2      LEN 4   A2      C3      INS 2   D2      INS 7   LEN 2   A1      A1      E2      E2     
+      LEN 4   A2      LEN 2   A1      A1      F2      F2      LEN 4   A2      C3      INS 2   D2     
+      END    
+    pattern 0x1066:
+      INS 5   LEN 10  F3      LEN 1   F3      E3      D3      F3      E3      D3      LEN 16  F3     
+      LEN 10  F3      LEN 1   F3      E3      D3      F3      E3      D3      LEN 16  A3      END    
+    pattern 0x107E:
+      INS 5   LEN 10  E3      LEN 1   E3      D3      C3      E3      D3      C3      LEN 16  E3     
+      LEN 10  E3      LEN 1   E3      D3      C3      E3      D3      C3      LEN 15  A3      LEN 1  
+      ---     END    
+    pattern 0x1098:
+      INS 1   LEN 32  D2      ===     END    
+    pattern 0x0F0F:
+      INS 1   LEN 32  A1      ===     END    
+  voice 3: order list 0x0EEC
+    0x0EEC: pattern 0x109D
+    0x0EEE: pattern 0x109D
+    0x0EF0: pattern 0x10A2
+    0x0EF2: pattern 0x109D
+    0x0EF4: pattern 0x10A7
+    0x0EF6: pattern 0x109D
+    0x0EF8: pattern 0x10A7
+    0x0EFA: pattern 0x109D
+    0x0EFC: pattern 0x54DF
+    0x0EFE: pattern 0x54DF
+    0x0F00: pattern 0x10A7
+    0x0F02: pattern 0x109D
+    0x0F04: 0000 -> loop to 0x0EEC
+    pattern 0x109D:
+      INS 10  LEN 32  A2      ===     END    
+    pattern 0x10A2:
+      INS 10  LEN 32  G2      ===     END    
+    pattern 0x10A7:
+      INS 10  LEN 32  D3      ===     END    
+    pattern 0x54DF:
+      LEN 32  ---     ---     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x10AC: 51 41 48 38 21 21 00 00 F4 02 5F 00 00 00 00 00
+     2 @0x10BC: E9 E9 06 09 01 00 01 00 00 00 7F F7 00 00 00 00
+     3 @0x10CC: EF EF 28 48 21 61 02 00 10 0C 79 04 00 00 00 00
+     4 @0x10DC: EF EF 28 48 21 61 02 00 0F 0C 79 04 00 00 00 00
+     5 @0x10EC: EF EF 28 48 21 61 02 00 18 0C 78 07 00 00 00 00
+     6 @0x10FC: E4 F5 06 07 00 06 02 00 EA 0F 7F 00 00 00 00 00
+     7 @0x110C: E9 E9 06 06 01 01 00 00 18 01 5F 00 00 00 00 00
+     8 @0x111C: E9 E9 07 08 01 01 00 00 30 01 60 09 00 00 00 00
+     9 @0x112C: E9 E9 0A 06 41 40 03 00 10 08 74 00 00 00 00 00
+    10 @0x113C: EF EF 28 48 21 61 02 00 0C 0C 79 04 00 00 00 00
+
+==============================================================================
+Tune 3: BeastII   header 0x114C  word0=0x4200  instruments 0x13A5  speed 7 ticks/row  3 voices
+  voice 0: order list 0x1158
+    0x1158: pattern 0x11B8
+    0x115A: pattern 0x11B8
+    0x115C: pattern 0x11BD
+    0x115E: pattern 0x11F7
+    0x1160: pattern 0x11F7
+    0x1162: pattern 0x122F
+    0x1164: pattern 0x122F
+    0x1166: pattern 0x11F7
+    0x1168: pattern 0x11F7
+    0x116A: pattern 0x126C
+    0x116C: pattern 0x126C
+    0x116E: pattern 0x126C
+    0x1170: pattern 0x12A9
+    0x1172: pattern 0x12A9
+    0x1174: 0000 -> loop to 0x1158
+    pattern 0x11B8:
+      INS 1   LEN 32  E2      ===     END    
+    pattern 0x11BD:
+      INS 5   LEN 1   C#2     C#2     LEN 2   C#2     B1      A1      B1      C#2     LEN 1   A1     
+      A1      LEN 2   A1      G#1     F#1     LEN 1   B1      B1      LEN 2   B1      B1      G#1    
+      LEN 1   C#2     C#2     LEN 2   C#2     LEN 1   C#2     LEN 3   C#2     LEN 2   B1      LEN 1  
+      B1      C#2     LEN 2   C#2     B1      G#1     LEN 1   B1      B1      LEN 2   B1      B1     
+      B1      B1      B1      LEN 1   A1      A1      LEN 2   B1      B1      END    
+    pattern 0x11F7:
+      INS 8   LEN 2   A2      INS 5   C#2     B1      INS 8   A2      A3      INS 5   C#2     LEN 4  
+      A1      LEN 2   G#1     F#1     B1      B1      INS 8   F3      F3      INS 5   LEN 1   C#2    
+      C#2     LEN 2   C#2     INS 8   A2      INS 5   LEN 4   B1      INS 8   LEN 2   A2      A3     
+      INS 5   B1      LEN 4   G#1     LEN 2   B1      B1      B1      LEN 1   B1      B1      INS 8  
+      LEN 2   F3      LEN 4   F3      INS 5   LEN 2   B1      END    
+    pattern 0x122F:
+      INS 8   LEN 2   A2      INS 5   C#2     B1      INS 8   A2      A3      INS 5   C#2     LEN 1  
+      A1      A1      LEN 2   A1      G#1     F#1     LEN 1   B1      B1      LEN 2   B1      INS 8  
+      F3      F3      INS 5   LEN 1   C#2     C#2     LEN 2   C#2     INS 8   A2      INS 5   B1     
+      B1      INS 8   A2      A3      INS 5   B1      G#1     LEN 1   B1      B1      LEN 2   B1     
+      B1      B1      LEN 1   B1      B1      INS 8   LEN 2   F3      F3      INS 5   B1      B1     
+      END    
+    pattern 0x126C:
+      INS 8   LEN 2   A2      INS 5   C#2     B1      INS 8   A2      A3      INS 5   C#2     LEN 1  
+      A1      A1      LEN 2   A1      G#1     F#1     LEN 1   B1      B1      LEN 2   B1      INS 8  
+      F3      F3      INS 5   LEN 1   C#2     C#2     LEN 2   C#2     INS 8   A2      INS 5   B1     
+      B1      INS 8   A2      A3      INS 5   B1      G#1     LEN 1   B1      B1      LEN 2   B1     
+      B1      B1      LEN 1   B1      B1      INS 8   LEN 2   F3      F3      INS 5   B1      B1     
+      END    
+    pattern 0x12A9:
+      INS 8   LEN 2   A2      INS 5   C#2     B1      INS 8   A2      A3      INS 5   C#2     LEN 1  
+      A1      A1      LEN 2   A1      G#1     F#1     LEN 1   B1      B1      LEN 2   B1      INS 8  
+      F3      F3      INS 5   LEN 1   C#2     C#2     LEN 2   C#2     INS 8   A2      INS 5   B1     
+      B1      INS 8   A2      A3      INS 5   B1      G#1     LEN 1   B1      B1      LEN 2   B1     
+      B1      B1      LEN 1   B1      B1      INS 8   LEN 2   F3      F3      INS 5   B1      B1     
+      END    
+  voice 1: order list 0x1178
+    0x1178: pattern 0x12E6
+    0x117A: pattern 0x12E6
+    0x117C: pattern 0x12E6
+    0x117E: pattern 0x12EB
+    0x1180: pattern 0x12EB
+    0x1182: pattern 0x12F0
+    0x1184: pattern 0x12F0
+    0x1186: pattern 0x12EB
+    0x1188: pattern 0x12EB
+    0x118A: pattern 0x12F5
+    0x118C: pattern 0x12F5
+    0x118E: pattern 0x12F5
+    0x1190: pattern 0x12F5
+    0x1192: pattern 0x12F5
+    0x1194: 0000 -> loop to 0x1178
+    pattern 0x12E6:
+      INS 1   LEN 32  E2      ===     END    
+    pattern 0x12EB:
+      INS 1   LEN 32  A1      ===     END    
+    pattern 0x12F0:
+      INS 2   LEN 32  D#1     B2      END    
+    pattern 0x12F5:
+      INS 6   LEN 2   A2      F2      E2      F2      A2      F2      E2      F2      A#2     F2     
+      E2      F2      C3      F2      E2      F2      D3      E3      F3      A3      D3      E3     
+      F3      A3      A3      F3      E3      F3      D3      C3      D3      A2      END    
+  voice 2: order list 0x1198
+    0x1198: pattern 0x1318
+    0x119A: pattern 0x132C
+    0x119C: pattern 0x132C
+    0x119E: pattern 0x134C
+    0x11A0: pattern 0x134C
+    0x11A2: pattern 0x136D
+    0x11A4: pattern 0x136D
+    0x11A6: pattern 0x134C
+    0x11A8: pattern 0x134C
+    0x11AA: pattern 0x1385
+    0x11AC: pattern 0x1385
+    0x11AE: pattern 0x1385
+    0x11B0: pattern 0x1393
+    0x11B2: pattern 0x1393
+    0x11B4: 0000 -> loop to 0x1198
+    pattern 0x1318:
+      LEN 16  ---     INS 5   LEN 2   G#1     G#1     LEN 12  B1      LEN 4   C#2     B1      C#2    
+      B1      LEN 2   F#1     F#1     F#1     LEN 10  G#1     END    
+    pattern 0x132C:
+      INS 4   LEN 2   F#2     F#2     E2      LEN 8   F#2     LEN 2   E2      F#2     E2      A2     
+      B2      F#2     LEN 6   C#2     LEN 2   F#2     F#2     E2      LEN 10  F#2     LEN 2   C#3    
+      C#3     B2      C#3     A2      A2      G#2     C#2     END    
+    pattern 0x134C:
+      INS 2   LEN 2   A#2     B2      A#2     B2      LEN 8   D#3     LEN 2   F#3     F3      F#3    
+      G#3     A#3     F#3     F3      D#3     B2      A#2     B2      C#3     F#3     LEN 6   D#3    
+      LEN 2   B3      A#3     B3      A#3     F#3     LEN 6   F3      END    
+    pattern 0x136D:
+      INS 2   LEN 16  A#3     LEN 2   G#3     A#3     G#3     A#3     C#4     A#3     G#3     A#3    
+      LEN 16  F#3     LEN 2   F3      F#3     D#3     F#3     F3      F#3     B2      A#2     END    
+    pattern 0x1385:
+      INS 2   LEN 16  G#3     LEN 4   B3      B3      B3      B3      LEN 16  E3      LEN 8   A#2    
+      B2      END    
+    pattern 0x1393:
+      INS 2   LEN 16  G#3     LEN 4   B3      C#4     A#3     B3      LEN 16  A#3     LEN 8   B3     
+      LEN 2   A#3     B3      A#3     B3      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x13A5: 51 41 12 12 60 61 03 00 F4 00 72 00 00 00 00 00
+     2 @0x13B5: B9 A9 28 28 21 62 02 01 FA 0A 73 0C 00 00 00 00
+     4 @0x13D5: E9 E9 06 06 01 01 00 00 F4 01 5F 00 00 00 00 00
+     5 @0x13E5: E9 E9 0A 06 41 40 03 00 16 08 72 00 00 00 00 00
+     6 @0x13F5: B9 C9 05 06 01 00 00 02 0C 01 7F 00 00 00 00 00
+     8 @0x1415: E9 E9 06 06 01 01 00 00 E8 01 5F 00 00 00 00 00
+
+==============================================================================
+Tune 4: CanCan   header 0x1425  word0=0x4400  instruments 0x16DF  speed 6 ticks/row  3 voices
+  voice 0: order list 0x1431
+    0x1431: pattern 0x1479
+    0x1433: pattern 0x149A
+    0x1435: pattern 0x14BB
+    0x1437: pattern 0x14DC
+    0x1439: pattern 0x14FB
+    0x143B: pattern 0x1522
+    0x143D: pattern 0x149A
+    0x143F: pattern 0x149A
+    0x1441: pattern 0x14BB
+    0x1443: pattern 0x1545
+    0x1445: 0000 -> loop to 0x1431
+    pattern 0x1479:
+      INS 1   LEN 4   D#3     B2      G#2     F#2     INS 3   LEN 2   F#3     A#3     C#4     INS 1  
+      E3      D#3     C#3     LEN 4   B2      D#3     B2      G#2     F#2     INS 3   LEN 2   F#2    
+      A#2     C#3     INS 1   F#1     B1      F#1     LEN 4   B1      END    
+    pattern 0x149A:
+      INS 1   LEN 4   D#3     B2      G#2     F#2     INS 3   LEN 2   F#3     A#3     C#4     INS 1  
+      E3      D#3     C#3     LEN 4   B2      D#3     B2      G#2     F#2     INS 3   LEN 2   F#2    
+      A#2     C#3     INS 1   F#1     B1      F#1     LEN 4   B1      END    
+    pattern 0x14BB:
+      INS 1   LEN 8   B2      LEN 2   C#3     E3      D#3     C#3     LEN 4   F#3     F#3     LEN 2  
+      F#3     G#3     D#3     E3      LEN 4   C#3     C#3     LEN 2   C#3     E3      D#3     C#3    
+      B2      B3      A#3     G#3     F#3     E3      D#3     C#3     END    
+    pattern 0x14DC:
+      INS 3   LEN 8   B2      LEN 2   C#3     E3      D#3     C#3     LEN 4   F#3     F#3     LEN 2  
+      F#3     G#3     D#3     E3      LEN 4   C#3     C#3     LEN 2   C#3     E3      D#3     C#3    
+      B2      F#3     C#3     D#3     LEN 8   B2      END    
+    pattern 0x14FB:
+      INS 1   LEN 8   C#3     LEN 2   C#3     B2      LEN 4   B2      INS 5   LEN 2   D3      F#3    
+      A3      F#3     F#3     E3      LEN 4   E3      INS 1   LEN 2   G#3     C#3     C#3     G#3    
+      F#3     B2      LEN 4   B2      INS 5   LEN 2   C#3     B2      C#3     B2      C#3     B2     
+      C#3     B2      END    
+    pattern 0x1522:
+      INS 1   LEN 6   C#3     LEN 2   D#3     C#3     B2      LEN 4   B2      LEN 2   E3      G#3    
+      B3      G#3     G#3     F#3     LEN 4   F#3     LEN 2   G#3     C#3     C#3     G#3     F#3    
+      B2      LEN 4   B2      LEN 2   D#3     C#3     D#3     C#3     LEN 8   B2      END    
+    pattern 0x1545:
+      INS 3   LEN 8   B2      LEN 2   C#3     E3      D#3     C#3     LEN 4   F#3     F#3     LEN 2  
+      F#3     G#3     D#3     E3      LEN 4   C#3     C#3     LEN 2   C#3     E3      D#3     C#3    
+      B2      F#3     C#3     D#3     LEN 8   B2      END    
+  voice 1: order list 0x1449
+    0x1449: pattern 0x1564
+    0x144B: pattern 0x1564
+    0x144D: pattern 0x1584
+    0x144F: pattern 0x1597
+    0x1451: pattern 0x15AA
+    0x1453: pattern 0x15CA
+    0x1455: pattern 0x1564
+    0x1457: pattern 0x1564
+    0x1459: pattern 0x1584
+    0x145B: pattern 0x15E6
+    0x145D: 0000 -> loop to 0x1449
+    pattern 0x1564:
+      INS 3   LEN 4   D#3     B2      G#2     F#2     LEN 2   F#2     A#2     C#3     INS 1   E2     
+      D#2     C#2     LEN 4   B1      INS 3   D#3     B2      G#2     F#2     LEN 2   F#3     A#3    
+      C#4     INS 1   F#2     B2      F#2     LEN 4   B2      END    
+    pattern 0x1584:
+      INS 3   LEN 4   B1      F#2     LEN 8   B1      LEN 4   F#2     C#2     LEN 8   F#2     LEN 4  
+      C#2     G#1     LEN 8   C#2     LEN 16  B1      END    
+    pattern 0x1597:
+      INS 1   LEN 4   B1      F#2     LEN 8   B1      LEN 4   F#2     C#2     LEN 8   F#2     LEN 4  
+      C#2     G#1     LEN 8   C#2     LEN 16  B1      END    
+    pattern 0x15AA:
+      INS 3   LEN 8   C#3     LEN 2   C#3     B2      LEN 4   B2      INS 5   LEN 2   D2      F#2    
+      A2      F#2     F#2     E2      LEN 4   E2      INS 3   LEN 2   G#3     C#3     C#3     G#3    
+      F#3     B2      LEN 4   B2      LEN 8   D#2     C#2     END    
+    pattern 0x15CA:
+      LEN 8   ---     INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4  
+      G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4  
+      LEN 8   G2      G2      END    
+    pattern 0x15E6:
+      INS 1   LEN 4   B1      F#2     LEN 8   B1      LEN 4   F#2     C#2     LEN 8   F#2     LEN 4  
+      C#2     G#1     LEN 8   C#2     INS 3   LEN 2   B1      F#2     C#2     D#2     LEN 8   B1     
+      END    
+  voice 2: order list 0x1461
+    0x1461: pattern 0x15FF
+    0x1463: pattern 0x1607
+    0x1465: pattern 0x161B
+    0x1467: pattern 0x1648
+    0x1469: pattern 0x1675
+    0x146B: pattern 0x1697
+    0x146D: pattern 0x1607
+    0x146F: pattern 0x1607
+    0x1471: pattern 0x161B
+    0x1473: pattern 0x16B5
+    0x1475: 0000 -> loop to 0x1461
+    pattern 0x15FF:
+      LEN 16  ---     INS 4   LEN 32  G2      LEN 16  G2      END    
+    pattern 0x1607:
+      INS 3   LEN 12  D#2     INS 4   LEN 4   G2      INS 3   LEN 8   C#2     D#2     LEN 12  D#2    
+      INS 4   LEN 4   G2      INS 3   LEN 8   C#2     B1      END    
+    pattern 0x161B:
+      INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4  
+      LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4  
+      G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4   G2     
+      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      END    
+    pattern 0x1648:
+      INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4  
+      LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4  
+      G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4   G2     
+      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      END    
+    pattern 0x1675:
+      INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2  
+      G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2  
+      G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      END    
+    pattern 0x1697:
+      INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2  
+      G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2   G3      INS 4   G2      INS 2  
+      G3      INS 4   LEN 8   G2      G2      END    
+    pattern 0x16B5:
+      INS 4   LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4  
+      LEN 4   G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4  
+      G2      INS 2   G3      INS 4   G2      INS 2   LEN 2   G3      G3      INS 4   LEN 4   G2     
+      INS 2   G3      INS 4   LEN 8   G2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x16DF: 99 59 09 02 01 01 01 03 00 0A 7F 00 00 00 00 00
+     2 @0x16EF: A9 99 03 08 01 01 02 00 18 0E 7F 00 00 00 00 00
+     3 @0x16FF: 99 59 09 02 01 01 03 03 00 04 7F 00 00 00 00 00
+     4 @0x170F: E9 E9 07 05 00 00 02 00 04 0D 7F 00 00 00 00 00
+     5 @0x171F: E9 E9 05 05 01 01 02 02 02 09 7F 00 00 00 00 00
+
+==============================================================================
+Tune 5: Doggie   header 0x172F  word0=0x4400  instruments 0x1BEC  speed 5 ticks/row  3 voices
+  voice 0: order list 0x173B
+    0x173B: pattern 0x1783
+    0x173D: pattern 0x17CC
+    0x173F: pattern 0x1814
+    0x1741: pattern 0x185C
+    0x1743: pattern 0x18A6
+    0x1745: pattern 0x18DB
+    0x1747: pattern 0x18FA
+    0x1749: pattern 0x190C
+    0x174B: pattern 0x1924
+    0x174D: pattern 0x1939
+    0x174F: 0000 -> loop to 0x173B
+    pattern 0x1783:
+      INS 5   LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3    
+      INS 1   LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2  
+      LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3     
+      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 1   LEN 3   G2     
+      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6  
+      LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 1   D#3    
+      END    
+    pattern 0x17CC:
+      LEN 1   ---     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 1   LEN 3   G2      INS 5  
+      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2  
+      D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2  
+      LEN 3   G3      INS 6   LEN 2   D#3     INS 1   LEN 3   G2      INS 5   LEN 2   F3      LEN 3  
+      F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3  
+      F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      END    
+    pattern 0x1814:
+      INS 6   LEN 2   D#3     INS 1   LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6  
+      LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2  
+      F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3    
+      INS 1   LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2  
+      LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3     
+      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 1   G2      END    
+    pattern 0x185C:
+      LEN 1   ---     INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3  
+      G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6  
+      LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 1   LEN 3   G2      INS 5  
+      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2  
+      D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2  
+      LEN 3   G3      INS 6   LEN 2   D#3     INS 1   LEN 3   G2      INS 5   LEN 2   F3      LEN 1  
+      F3      END    
+    pattern 0x18A6:
+      LEN 2   ---     INS 6   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3  
+      F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6  
+      LEN 2   D#3     INS 1   LEN 5   G2      INS 5   LEN 3   F3      INS 1   G2      LEN 4   G2     
+      G2      LEN 3   G2      G2      LEN 2   G2      INS 2   LEN 5   G2      INS 5   LEN 3   F3     
+      LEN 2   F3      LEN 3   F3      END    
+    pattern 0x18DB:
+      LEN 2   ---     INS 5   LEN 5   F3      LEN 3   F3      LEN 2   F3      LEN 5   F3      INS 3  
+      D4      A3      F#3     LEN 8   D3      LEN 2   B3      LEN 3   A3      LEN 2   G#3     LEN 5  
+      A3      E3      INS 1   E3      LEN 2   E3      END    
+    pattern 0x18FA:
+      LEN 8   ---     INS 3   LEN 5   A3      C#4     B3      A3      G3      C#4     B3      A3     
+      INS 1   F3      F3      LEN 6   F3      END    
+    pattern 0x190C:
+      LEN 4   ---     INS 3   LEN 5   A3      D4      A3      F#3     LEN 8   D3      LEN 2   B3     
+      LEN 3   A3      LEN 2   G#3     LEN 5   A3      E3      INS 1   E3      LEN 10  E3      END    
+    pattern 0x1924:
+      INS 3   LEN 5   A3      C#4     B3      A3      G3      F#3     E3      D3      INS 1   F3     
+      F3      F3      LEN 3   D3      LEN 2   C4      D3      A3      END    
+    pattern 0x1939:
+      INS 1   LEN 3   B2      LEN 4   B2      LEN 1   G3      LEN 4   B2      LEN 5   G3      LEN 3  
+      B2      LEN 5   B2      G2      LEN 3   G2      LEN 2   G2      LEN 1   G2      B2      LEN 3  
+      G2      LEN 4   G2      B2      LEN 3   F3      F3      A3      LEN 7   C4      END    
+  voice 1: order list 0x1753
+    0x1753: pattern 0x195C
+    0x1755: pattern 0x1964
+    0x1757: pattern 0x1973
+    0x1759: pattern 0x1997
+    0x175B: pattern 0x19BB
+    0x175D: pattern 0x19D9
+    0x175F: pattern 0x1A04
+    0x1761: pattern 0x1A29
+    0x1763: pattern 0x1A4D
+    0x1765: pattern 0x1A6B
+    0x1767: 0000 -> loop to 0x1753
+    pattern 0x195C:
+      LEN 9   ---     INS 1   LEN 30  F1      LEN 25  F1      END    
+    pattern 0x1964:
+      LEN 5   ---     INS 1   LEN 6   F1      INS 2   LEN 24  E1      INS 1   LEN 6   F1      INS 2  
+      LEN 23  E1      END    
+    pattern 0x1973:
+      LEN 1   ---     INS 1   LEN 6   F1      INS 2   LEN 5   E1      INS 7   LEN 4   C2      INS 1  
+      LEN 6   F1      INS 2   LEN 9   E1      INS 1   LEN 6   F1      INS 2   LEN 5   E1      INS 7  
+      LEN 4   C2      INS 1   LEN 6   F1      INS 2   LEN 9   E1      INS 1   LEN 3   F1      END    
+    pattern 0x1997:
+      LEN 3   ---     INS 2   LEN 5   E1      INS 7   LEN 4   C2      INS 1   LEN 6   F1      INS 2  
+      LEN 9   E1      INS 1   LEN 6   F1      INS 2   LEN 5   E1      INS 7   LEN 4   C2      INS 1  
+      LEN 6   F1      INS 2   LEN 9   E1      INS 1   LEN 6   F1      INS 2   LEN 1   E1      END    
+    pattern 0x19BB:
+      LEN 4   ---     INS 7   C2      INS 1   LEN 6   F1      INS 2   LEN 9   E1      INS 1   LEN 6  
+      F1      INS 7   LEN 16  C1      INS 1   LEN 3   F3      D3      INS 5   LEN 5   F3      LEN 3  
+      F3      LEN 2   F3      LEN 3   F3      END    
+    pattern 0x19D9:
+      LEN 2   ---     INS 2   LEN 5   F3      LEN 3   F3      LEN 2   F3      INS 3   LEN 3   A3     
+      INS 4   LEN 1   A#2     B2      LEN 5   C3      G2      LEN 3   E2      LEN 1   D3      D#3    
+      LEN 5   E3      C3      LEN 3   G2      LEN 1   C3      C#3     LEN 5   D3      B2      LEN 3  
+      G2      LEN 1   C3      C#3     LEN 2   D3      END    
+    pattern 0x1A04:
+      LEN 3   ---     INS 4   LEN 5   B2      LEN 3   G2      LEN 1   C3      C#3     LEN 5   D3     
+      B2      LEN 3   G2      LEN 1   C3      C#3     LEN 5   D3      B2      LEN 3   G2      LEN 1  
+      A#2     B2      LEN 5   C3      G2      LEN 3   E2      LEN 1   A#1     B1      LEN 6   C2     
+      END    
+    pattern 0x1A29:
+      LEN 4   ---     INS 4   LEN 3   G2      LEN 1   A#2     B2      LEN 5   C3      G2      LEN 3  
+      E2      LEN 1   D3      D#3     LEN 5   E3      C3      LEN 3   G2      LEN 1   C3      C#3    
+      LEN 5   D3      B2      LEN 3   G2      LEN 1   C3      C#3     LEN 5   D3      B2      END    
+    pattern 0x1A4D:
+      INS 4   LEN 3   G2      LEN 1   C3      C#3     LEN 5   D3      B2      G2      G2      A2     
+      B2      LEN 3   C3      LEN 1   A#3     B3      LEN 5   C4      C4      C4      INS 1   LEN 3  
+      G2      LEN 4   A3      LEN 2   G2      END    
+    pattern 0x1A6B:
+      INS 1   LEN 5   A3      LEN 2   A3      A3      LEN 4   E3      A3      LEN 3   G3      G3     
+      INS 2   LEN 4   G2      INS 1   LEN 3   E3      INS 2   LEN 5   B2      INS 1   LEN 4   E3     
+      INS 2   E3      INS 1   LEN 5   G3      LEN 3   G3      LEN 13  C1      END    
+  voice 2: order list 0x176B
+    0x176B: pattern 0x54DF
+    0x176D: pattern 0x54DF
+    0x176F: pattern 0x1A91
+    0x1771: pattern 0x1A98
+    0x1773: pattern 0x1AA7
+    0x1775: pattern 0x1ABF
+    0x1777: pattern 0x1B01
+    0x1779: pattern 0x1B4E
+    0x177B: pattern 0x1B97
+    0x177D: pattern 0x1BD4
+    0x177F: 0000 -> loop to 0x176B
+    pattern 0x54DF:
+      LEN 32  ---     ---     END    
+    pattern 0x1A91:
+      LEN 26  ---     ---     INS 3   LEN 12  C1      END    
+    pattern 0x1A98:
+      LEN 3   ---     INS 2   LEN 15  G2      INS 3   C1      INS 2   G2      INS 3   C1      INS 2  
+      LEN 1   G2      END    
+    pattern 0x1AA7:
+      LEN 14  ---     INS 3   LEN 17  C1      LEN 2   INS 1   C4      B3      LEN 1   A3      LEN 3  
+      A2      LEN 2   G3      LEN 1   G3      LEN 9   F3      LEN 5   E3      LEN 8   C1      END    
+    pattern 0x1ABF:
+      LEN 2   ---     INS 2   LEN 10  C1      INS 7   LEN 3   G#3     INS 6   LEN 2   D#3     INS 2  
+      LEN 3   G3      INS 6   LEN 1   D#3     INS 1   F1      LEN 3   G2      INS 5   LEN 2   F3     
+      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5  
+      LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3     
+      INS 6   LEN 1   D#3     INS 1   F1      LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3     
+      INS 6   LEN 2   D#3     INS 2   G3      END    
+    pattern 0x1B01:
+      LEN 1   ---     INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3     
+      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 1   D#3     INS 1   F1      LEN 3  
+      G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3     
+      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3   F3      INS 6   LEN 2  
+      D#3     INS 2   LEN 3   G3      INS 6   LEN 1   D#3     INS 1   F1      LEN 3   G2      INS 5  
+      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2  
+      D#3     INS 5   LEN 1   F3      END    
+    pattern 0x1B4E:
+      LEN 2   ---     INS 5   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3     
+      INS 6   LEN 1   D#3     INS 1   F1      LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3     
+      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3     
+      LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 1  
+      D#3     INS 1   F1      LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2  
+      D#3     INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3     
+      END    
+    pattern 0x1B97:
+      INS 5   LEN 3   F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 1   D#3    
+      INS 1   F1      LEN 3   G2      INS 5   LEN 2   F3      LEN 3   F3      INS 6   LEN 2   D#3    
+      INS 2   LEN 3   G3      INS 6   LEN 2   D#3     INS 5   LEN 3   F3      LEN 2   F3      LEN 3  
+      F3      INS 6   LEN 2   D#3     INS 2   LEN 3   G3      INS 6   LEN 1   D#3     INS 1   F1     
+      INS 6   LEN 5   B3      B3      LEN 7   B3      INS 1   LEN 3   F2      F2      LEN 1   F2     
+      END    
+    pattern 0x1BD4:
+      INS 1   LEN 4   B2      B2      C3      B2      C3      B2      LEN 6   E3      LEN 3   E3     
+      LEN 2   E3      LEN 6   E3      LEN 4   F3      LEN 6   F3      INS 3   LEN 13  C1      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x1BEC: 59 69 04 06 01 00 02 00 E7 04 70 00 00 00 00 00
+     2 @0x1BFC: 69 D9 05 04 01 0F 02 00 F4 0A 70 F0 00 00 00 00
+     3 @0x1C0C: 99 59 09 02 01 01 03 03 00 04 7F 00 00 00 00 00
+     4 @0x1C1C: E9 E9 05 05 01 01 02 02 02 09 7F 00 00 00 00 00
+     5 @0x1C2C: A8 D6 09 06 00 00 01 01 E8 00 7F 00 00 00 00 00
+     6 @0x1C3C: D9 C9 08 08 02 04 00 00 18 07 70 00 00 00 00 00
+     7 @0x1C4C: 99 69 05 01 00 00 00 00 0C 08 70 00 00 00 00 00
+
+==============================================================================
+Tune 6: Lemming1   header 0x1C5C  word0=0x4000  instruments 0x1FAB  speed 5 ticks/row  4 voices
+  voice 0: order list 0x1C6A
+    0x1C6A: pattern 0x1CC6
+    0x1C6C: pattern 0x1CE0
+    0x1C6E: pattern 0x1CFA
+    0x1C70: pattern 0x1CC6
+    0x1C72: pattern 0x1CE0
+    0x1C74: pattern 0x1CFA
+    0x1C76: pattern 0x1CC6
+    0x1C78: pattern 0x1CE0
+    0x1C7A: pattern 0x1CFA
+    0x1C7C: pattern 0x1CC6
+    0x1C7E: pattern 0x1CE0
+    0x1C80: pattern 0x1CFA
+    0x1C82: 0000 -> loop to 0x1C6A
+    pattern 0x1CC6:
+      INS 6   LEN 3   C3      C3      C3      C3      C3      C3      C3      C3      G2      G2     
+      G2      G2      G2      G2      G2      G2      A2      A2      A2      A2      A2      LEN 1  
+      A2      END    
+    pattern 0x1CE0:
+      LEN 2   ---     LEN 3   A2      A2      E2      E2      E2      E2      E2      E2      E2     
+      E2      F2      F2      F2      F2      F2      F2      F2      F2      G2      G2      LEN 2  
+      G2      END    
+    pattern 0x1CFA:
+      LEN 1   ---     LEN 3   G2      G2      G2      G2      G2      C3      C3      C3      C3     
+      C3      C3      C3      C3      G2      G2      G2      G2      G2      G2      G2      G2     
+      END    
+  voice 1: order list 0x1C86
+    0x1C86: pattern 0x1D72
+    0x1C88: pattern 0x1DA1
+    0x1C8A: pattern 0x1DD3
+    0x1C8C: pattern 0x1D13
+    0x1C8E: pattern 0x1D32
+    0x1C90: pattern 0x1D56
+    0x1C92: pattern 0x1D13
+    0x1C94: pattern 0x1D32
+    0x1C96: pattern 0x1D56
+    0x1C98: pattern 0x1DFB
+    0x1C9A: 0000 -> loop to 0x1C86
+    pattern 0x1D72:
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   D4      A3      D4      INS 3   LEN 6   G3     
+      INS 1   LEN 2   D4      A3      D4      INS 3   LEN 3   G3      G3      INS 1   LEN 2   A3     
+      E3      A3      INS 3   LEN 6   G3      INS 1   LEN 2   A3      E3      A3      INS 3   LEN 3  
+      G3      G3      INS 1   LEN 2   B3      F#3     B3      INS 3   LEN 4   G3      END    
+    pattern 0x1DA1:
+      INS 1   LEN 2   B3      B3      F#3     B3      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      F#3     C#3     F#3     INS 3   LEN 4   G3      INS 1   LEN 2   F#3     F#3     C#3     F#3    
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   G3      D3      G3      INS 3   LEN 4   G3     
+      INS 1   LEN 2   G3      G3      D3      G3      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      A3      END    
+    pattern 0x1DD3:
+      INS 1   LEN 2   E3      A3      INS 3   LEN 4   G3      INS 1   LEN 2   A3      A3      E3     
+      A3      INS 3   LEN 3   G3      G3      INS 2   LEN 6   D3      INS 3   LEN 3   G3      INS 2  
+      LEN 9   D3      INS 3   LEN 3   G3      G3      INS 2   LEN 6   E3      INS 3   LEN 3   G3     
+      INS 2   LEN 9   E3      END    
+    pattern 0x1D13:
+      INS 4   LEN 6   F#3     LEN 4   F#3     LEN 2   F#3     LEN 4   F#3     LEN 2   E3      LEN 6  
+      D3      F#3     LEN 4   F#3     LEN 2   F#3     F#3     G3      F#3     LEN 6   E3      F#3    
+      LEN 4   F#3     LEN 2   F#3     LEN 4   F#3     END    
+    pattern 0x1D32:
+      INS 4   LEN 2   G3      LEN 6   A3      LEN 10  C#3     INS 1   LEN 2   F#3     INS 3   LEN 4  
+      G3      INS 1   LEN 2   F#3     F#3     C#3     F#3     INS 4   LEN 6   B2      LEN 4   B2     
+      LEN 2   B2      LEN 4   B2      LEN 2   C#3     LEN 6   D3      C#3     LEN 2   C#3     END    
+    pattern 0x1D56:
+      LEN 2   ===     INS 4   C#3     LEN 4   C#3     LEN 2   D3      LEN 6   E3      A3      F#3    
+      D3      A2      E3      INS 1   LEN 2   A3      A2      A3      C#3     A2      C#3     LEN 3  
+      A3      INS 7   G2      END    
+    pattern 0x1DFB:
+      LEN 6   ---     INS 2   LEN 9   A1      E2      D2      A1      LEN 12  D2      LEN 9   F#2    
+      LEN 9   D3      LEN 6   D3      C#3     B2      C#3     LEN 9   D3      D3      LEN 12  E3     
+      LEN 6   D3      LEN 6   D3      C#3     LEN 9   D3      INS 4   A2      LEN 12  A2      INS 1  
+      LEN 2   A3      A2      A3      C#3     A2      C#3     INS 2   LEN 3   A3      INS 7   G2     
+      END    
+  voice 2: order list 0x1C9E
+    0x1C9E: pattern 0x1EB2
+    0x1CA0: pattern 0x1ED6
+    0x1CA2: pattern 0x1EF8
+    0x1CA4: pattern 0x1E2C
+    0x1CA6: pattern 0x1E5D
+    0x1CA8: pattern 0x1E8B
+    0x1CAA: pattern 0x1E2C
+    0x1CAC: pattern 0x1E5D
+    0x1CAE: pattern 0x1E8B
+    0x1CB0: pattern 0x1F19
+    0x1CB2: pattern 0x1F4A
+    0x1CB4: pattern 0x1F7C
+    0x1CB6: 0000 -> loop to 0x1C9E
+    pattern 0x1EB2:
+      INS 7   LEN 6   G2      INS 5   A3      INS 1   LEN 3   A2      INS 5   LEN 9   A3      INS 7  
+      LEN 3   G2      G2      INS 5   LEN 6   A3      INS 1   LEN 3   E2      INS 5   LEN 9   A3     
+      INS 7   LEN 6   G2      INS 5   F#3     INS 1   LEN 3   F#2     INS 5   LEN 1   F#3     END    
+    pattern 0x1ED6:
+      LEN 8   ---     INS 7   LEN 3   G2      G2      INS 5   LEN 6   C#3     INS 1   LEN 3   C#2    
+      INS 5   LEN 9   C#3     INS 7   LEN 6   G2      INS 5   D3      INS 1   LEN 3   D2      INS 5  
+      LEN 9   D3      INS 7   LEN 3   G2      G2      INS 5   LEN 2   E3      END    
+    pattern 0x1EF8:
+      LEN 4   ---     INS 1   LEN 3   E2      INS 5   LEN 9   E3      INS 7   LEN 6   G2      INS 5  
+      A3      INS 1   LEN 3   A2      INS 5   LEN 9   A3      INS 7   LEN 3   G2      G2      INS 5  
+      LEN 6   E3      INS 1   LEN 3   E2      INS 5   LEN 9   E3      END    
+    pattern 0x1E2C:
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   D4      A3      D4      INS 3   LEN 4   G3     
+      INS 1   LEN 2   D4      D4      A3      D4      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      A3      E3      A3      INS 3   LEN 4   G3      INS 1   LEN 2   A3      A3      E3      A3     
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   B3      F#3     B3      INS 3   LEN 4   G3     
+      END    
+    pattern 0x1E5D:
+      INS 1   LEN 2   B3      B3      F#3     B3      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      F#3     LEN 4   C#3     INS 7   LEN 3   G2      LEN 9   G2      INS 3   LEN 3   G3      G3     
+      INS 1   LEN 2   G3      D3      G3      INS 3   LEN 4   G3      INS 1   LEN 2   G3      G3     
+      D3      G3      INS 3   LEN 3   G3      G3      INS 1   LEN 2   A3      END    
+    pattern 0x1E8B:
+      INS 1   LEN 2   E3      A3      INS 3   LEN 4   G3      INS 1   LEN 2   A3      A3      E3     
+      A3      INS 3   LEN 3   G3      G3      INS 2   LEN 6   D3      INS 3   LEN 3   G3      INS 2  
+      LEN 9   D3      INS 3   LEN 3   G3      G3      INS 2   E3      ===     INS 3   G3      LEN 9  
+      INS 2   E3      END    
+    pattern 0x1F19:
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   D4      A3      D4      INS 3   LEN 4   G3     
+      INS 1   LEN 2   D4      D4      A3      D4      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      A3      E3      A3      INS 3   LEN 4   G3      INS 1   LEN 2   A3      A3      E3      A3     
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   B3      F#3     B3      INS 3   LEN 4   G3     
+      END    
+    pattern 0x1F4A:
+      INS 1   LEN 2   B3      B3      F#3     B3      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      F#3     C#3     F#3     INS 3   LEN 4   G3      INS 1   LEN 2   F#3     F#3     C#3     F#3    
+      INS 3   LEN 3   G3      G3      INS 1   LEN 2   G3      D3      G3      INS 3   LEN 4   G3     
+      INS 1   LEN 2   G3      G3      D3      G3      INS 3   LEN 3   G3      G3      INS 1   LEN 2  
+      A3      END    
+    pattern 0x1F7C:
+      INS 1   LEN 2   E3      A3      INS 3   LEN 4   G3      INS 1   LEN 2   A3      A3      E3     
+      A3      INS 3   LEN 3   G3      LEN 9   G3      LEN 12  G3      LEN 3   G3      G3      INS 2  
+      A3      INS 7   G2      INS 2   LEN 6   A3      INS 7   G2      END    
+  voice 3: order list 0x1CBA
+    0x1CBA: pattern 0x1F9D
+    0x1CBC: pattern 0x1F9D
+    0x1CBE: pattern 0x1F9D
+    0x1CC0: pattern 0x1F9D
+    0x1CC2: 0000 -> loop to 0x1CBA
+    pattern 0x1F9D:
+      INS 2   TRN +2  LEN 24  C3      G2      LEN 24  A2      E2      F2      G2      C3      G2     
+      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x1FAB: E9 E9 06 04 01 01 00 00 18 09 60 00 00 00 00 00
+     2 @0x1FBB: 83 51 88 88 22 22 01 00 0C 08 6F 00 00 00 00 00
+     3 @0x1FCB: E9 E9 07 05 00 00 02 00 00 0D 7F 00 00 00 00 00
+     4 @0x1FDB: 99 59 09 02 01 01 03 03 00 04 7F 00 00 00 00 00
+     5 @0x1FEB: A9 99 03 08 01 01 00 00 00 03 5F 00 00 00 00 00
+     6 @0x1FFB: C4 E3 05 04 01 01 03 01 EA 01 7F 00 00 00 00 00
+     7 @0x200B: A9 99 03 08 01 01 02 00 18 0E 7F 00 00 00 00 00
+
+==============================================================================
+Tune 7: Lemming2   header 0x201B  word0=0x4312  instruments 0x25B7  speed 8 ticks/row  3 voices
+  voice 0: order list 0x2027
+    0x2027: pattern 0x208D
+    0x2029: pattern 0x20D9
+    0x202B: pattern 0x210A
+    0x202D: pattern 0x212E
+    0x202F: pattern 0x210A
+    0x2031: pattern 0x2155
+    0x2033: pattern 0x2179
+    0x2035: pattern 0x21B4
+    0x2037: pattern 0x21EC
+    0x2039: pattern 0x21EC
+    0x203B: pattern 0x221D
+    0x203D: pattern 0x221D
+    0x203F: pattern 0x2255
+    0x2041: pattern 0x2298
+    0x2043: pattern 0x2298
+    0x2045: 0000 -> loop to 0x2027
+    pattern 0x208D:
+      INS 2   LEN 2   A3      INS 6   C4      INS 5   G2      INS 6   LEN 1   C4      C4      INS 2  
+      LEN 2   A3      INS 6   LEN 1   C4      INS 5   G3      LEN 2   G2      INS 6   F2      INS 2  
+      A3      INS 3   G3      INS 5   G2      INS 3   G3      INS 2   A3      INS 3   F#3     INS 5  
+      G3      G3      INS 2   A3      INS 6   A#3     INS 5   G2      INS 6   LEN 1   A#3     A#3    
+      INS 2   LEN 2   A3      INS 6   LEN 1   A#3     INS 5   G3      LEN 2   G2      INS 6   D#2    
+      INS 2   A3      INS 3   E3      INS 5   G2      INS 3   E3      INS 2   A3      INS 3   F#3    
+      INS 5   G2      G3      END    
+    pattern 0x20D9:
+      INS 6   LEN 2   C3      C4      C3      LEN 1   C4      C4      LEN 2   C3      C4      C3     
+      F2      G2      G3      G2      LEN 1   G3      G3      LEN 2   G2      G3      INS 5   G2     
+      INS 6   G2      A#2     A#3     A#2     LEN 1   A#3     A#3     LEN 2   A#2     A#3     A#2    
+      D#2     F2      F3      F2      LEN 1   F3      F3      LEN 2   F2      F3      F3      D#3    
+      END    
+    pattern 0x210A:
+      INS 4   LEN 6   D3      F3      LEN 4   D3      LEN 1   A3      A#3     A3      A#3     LEN 2  
+      A3      LEN 1   F3      LEN 3   G3      LEN 2   D3      D3      C3      LEN 6   D3      F3     
+      LEN 4   E3      E3      LEN 2   F3      LEN 4   D3      LEN 2   D3      D3      C3      END    
+    pattern 0x212E:
+      INS 4   LEN 6   D3      F3      LEN 4   D3      LEN 1   A3      A#3     A3      A#3     LEN 2  
+      A3      LEN 1   F3      LEN 3   G3      LEN 2   D3      D3      C3      LEN 6   D3      F3     
+      LEN 1   A3      LEN 3   A3      LEN 4   A3      LEN 2   G3      LEN 4   G3      LEN 2   D3     
+      D3      C3      END    
+    pattern 0x2155:
+      INS 4   LEN 6   D3      F3      LEN 4   D3      A3      LEN 2   G3      LEN 4   E3      LEN 2  
+      D3      LEN 4   C3      E3      INS 2   LEN 1   G3      LEN 2   G3      LEN 1   G3      LEN 4  
+      G3      INS 4   LEN 1   C4      LEN 3   C4      LEN 4   D4      D4      D4      D4      END    
+    pattern 0x2179:
+      INS 1   VOL 111 LEN 2   A3      A3      C4      LEN 1   A3      LEN 2   C4      LEN 1   A3     
+      C4      A3      LEN 2   C4      A3      A3      A3      C4      LEN 1   A3      LEN 2   C4     
+      LEN 1   A3      LEN 2   C4      D4      A3      A3      A3      C4      LEN 1   A3      LEN 2  
+      C4      LEN 1   A3      C4      A3      LEN 2   C4      A3      G3      G3      LEN 1   G3     
+      LEN 2   D4      G3      G3      LEN 1   G3      LEN 2   G3      F3      END    
+    pattern 0x21B4:
+      INS 1   LEN 2   D4      D4      A3      LEN 1   A3      LEN 2   D4      LEN 1   D4      LEN 2  
+      D4      A3      A3      D4      D4      A3      LEN 1   A3      LEN 2   D4      LEN 1   D4     
+      LEN 2   D4      LEN 4   A3      LEN 2   C4      C4      G3      LEN 1   G3      LEN 2   C4     
+      LEN 1   C4      LEN 2   C4      G3      G3      C4      C4      G3      LEN 1   G3      LEN 2  
+      C4      LEN 1   C4      LEN 2   C4      LEN 4   G3      END    
+    pattern 0x21EC:
+      INS 1   LEN 2   D4      D4      INS 4   LEN 1   A3      D4      A3      LEN 2   D4      INS 1  
+      LEN 1   D4      LEN 2   D4      INS 4   A3      A3      LEN 4   A3      G3      F3      E3     
+      INS 1   LEN 2   C4      C4      INS 4   LEN 1   G3      C4      G3      LEN 2   C4      INS 1  
+      LEN 1   C4      LEN 2   C4      INS 4   G3      G3      LEN 4   G3      F3      E3      C3     
+      END    
+    pattern 0x221D:
+      INS 1   LEN 2   D4      D4      A3      LEN 1   A3      LEN 2   D4      LEN 1   D4      LEN 2  
+      D4      A3      A3      D4      D4      A3      LEN 1   A3      LEN 2   D4      LEN 1   D4     
+      LEN 2   D4      A3      A3      A3      A3      C4      LEN 1   A3      LEN 2   C4      LEN 1  
+      A3      C4      A3      LEN 2   C4      A3      A3      A3      C4      LEN 1   A3      LEN 2  
+      C4      LEN 1   A3      C4      A3      LEN 4   D4      END    
+    pattern 0x2255:
+      INS 3   LEN 2   B2      B2      B3      INS 5   G3      INS 1   LEN 1   D4      D4      INS 5  
+      G3      INS 1   D4      LEN 2   A3      INS 5   G3      INS 3   B2      B2      INS 4   A3     
+      INS 5   G3      INS 4   LEN 1   D4      D4      INS 2   A3      INS 4   D4      LEN 2   A3     
+      INS 5   G3      INS 3   B2      B2      B3      INS 5   G3      INS 3   F#3     INS 2   A3     
+      INS 1   A3      INS 5   G3      INS 3   A2      A2      A3      INS 5   G3      INS 3   E3     
+      INS 2   A3      INS 3   F#3     INS 5   G3      END    
+    pattern 0x2298:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 1   LEN 1   A3      D4      INS 6  
+      LEN 2   C3      LEN 1   C4      C4      LEN 2   C3      F2      G2      INS 3   G3      INS 6  
+      G2      INS 3   G3      INS 6   G2      INS 3   F#3     INS 6   G2      INS 5   G3      INS 6  
+      A#2     INS 1   D3      INS 6   A#2     INS 1   LEN 1   A3      C4      INS 6   LEN 2   A#2    
+      LEN 1   C4      C4      LEN 2   A#2     D#2     F2      INS 3   E3      INS 6   F2      INS 3  
+      E3      INS 6   F2      INS 3   F#3     INS 6   D#2     INS 5   G3      END    
+  voice 1: order list 0x2049
+    0x2049: pattern 0x2322
+    0x204B: pattern 0x22DE
+    0x204D: pattern 0x2322
+    0x204F: pattern 0x2322
+    0x2051: pattern 0x2322
+    0x2053: pattern 0x2322
+    0x2055: pattern 0x2322
+    0x2057: pattern 0x2322
+    0x2059: pattern 0x2322
+    0x205B: pattern 0x2322
+    0x205D: pattern 0x2322
+    0x205F: pattern 0x2322
+    0x2061: pattern 0x2322
+    0x2063: pattern 0x2322
+    0x2065: pattern 0x2322
+    0x2067: 0000 -> loop to 0x2049
+    pattern 0x2322:
+      INS 7   LEN 1   A3      A3      A3      A3      A3      A3      A3      A3      A3      A3     
+      A3      A3      A3      A3      D3      D3      E3      E3      E3      E3      E3      E3     
+      E3      E3      E3      E3      E3      E3      E3      E3      E3      E3      G3      G3     
+      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3     
+      C3      C3      D3      D3      D3      D3      D3      D3      D3      D3      D3      D3     
+      D3      D3      C3      C3      C3      C3      END    
+    pattern 0x22DE:
+      INS 7   LEN 1   A3      A3      A3      A3      A3      A3      A3      A3      A3      A3     
+      A3      A3      A3      A3      D3      D3      E3      E3      E3      E3      E3      E3     
+      E3      E3      E3      E3      E3      E3      E3      E3      E3      E3      G3      G3     
+      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3      G3     
+      C3      C3      D3      D3      D3      D3      D3      D3      D3      D3      D3      D3     
+      D3      D3      D3      D3      INS 4   LEN 2   A2      END    
+  voice 2: order list 0x206B
+    0x206B: pattern 0x2365
+    0x206D: pattern 0x2398
+    0x206F: pattern 0x23E6
+    0x2071: pattern 0x23E6
+    0x2073: pattern 0x23E6
+    0x2075: pattern 0x241E
+    0x2077: pattern 0x2460
+    0x2079: pattern 0x2498
+    0x207B: pattern 0x24D0
+    0x207D: pattern 0x24D0
+    0x207F: pattern 0x2508
+    0x2081: pattern 0x2508
+    0x2083: pattern 0x2543
+    0x2085: pattern 0x2580
+    0x2087: pattern 0x2580
+    0x2089: 0000 -> loop to 0x206B
+    pattern 0x2365:
+      INS 6   LEN 4   C3      LEN 2   C3      INS 1   D4      INS 6   LEN 4   C3      C3      LEN 2  
+      G2      G3      G2      LEN 1   G3      G3      LEN 2   G2      G3      G2      G2      LEN 4  
+      A#2     LEN 2   A#2     INS 1   D4      INS 6   LEN 4   A#2     A#2     LEN 2   F2      F3     
+      F2      LEN 1   F3      F3      LEN 2   F2      LEN 1   F3      INS 5   G3      INS 6   LEN 2  
+      F3      D#3     END    
+    pattern 0x2398:
+      INS 2   LEN 2   A3      LEN 1   A3      A3      INS 5   LEN 2   G2      INS 1   D4      INS 5  
+      G3      INS 2   LEN 1   A3      A3      INS 5   LEN 2   G2      INS 2   LEN 4   F3      INS 3  
+      LEN 2   G3      INS 5   G2      INS 3   G3      INS 5   G3      INS 3   LEN 4   F#3     INS 2  
+      LEN 2   F3      A3      LEN 1   A3      A3      INS 5   LEN 2   G2      INS 1   D4      INS 5  
+      G3      INS 2   LEN 1   A3      A3      INS 5   LEN 2   G2      INS 2   A3      INS 5   LEN 1  
+      G#3     LEN 2   G#3     LEN 1   G3      LEN 2   G3      LEN 1   F#3     LEN 2   F#3     LEN 1  
+      E3      LEN 2   E3      D#3     D#3     END    
+    pattern 0x23E6:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 3   D4      INS 6   C3      LEN 1  
+      C4      C4      LEN 2   C3      F2      G2      INS 1   D3      INS 6   G2      INS 3   D4     
+      INS 6   LEN 4   G2      G2      LEN 2   A#2     INS 1   D3      INS 6   A#2     INS 3   D4     
+      INS 6   A#2     LEN 1   C4      C4      LEN 2   A#2     D#2     F2      INS 1   C3      INS 6  
+      F2      INS 3   D4      INS 6   LEN 4   F2      D#2     END    
+    pattern 0x241E:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 3   D4      INS 6   C3      LEN 1  
+      C4      C4      LEN 2   C3      F2      G2      INS 1   D3      INS 6   G2      INS 3   D4     
+      INS 6   LEN 4   G2      G2      LEN 2   A#2     INS 1   D3      INS 6   A#2     INS 3   D4     
+      INS 6   A#2     LEN 1   C4      C4      LEN 2   A#2     D#2     INS 5   G2      INS 2   A3     
+      INS 6   F2      INS 2   LEN 1   A3      A3      INS 5   LEN 2   G2      INS 2   A3      INS 5  
+      G2      INS 2   LEN 1   A3      A3      END    
+    pattern 0x2460:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 3   D4      INS 6   C3      LEN 1  
+      C4      C4      LEN 2   C3      F2      G2      INS 1   D3      INS 6   G2      INS 3   D4     
+      INS 6   LEN 4   G2      G2      LEN 2   A#2     INS 1   D3      INS 6   A#2     INS 3   D4     
+      INS 6   A#2     LEN 1   C4      C4      LEN 2   A#2     D#2     F2      INS 1   D3      INS 6  
+      F2      INS 3   A3      INS 6   LEN 4   F2      D#2     END    
+    pattern 0x2498:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 3   E3      INS 6   C3      LEN 1  
+      C4      C4      LEN 2   C3      F2      G2      INS 1   D3      INS 6   G2      INS 3   E3     
+      INS 6   LEN 4   G2      G2      LEN 2   A#2     INS 1   D3      INS 6   A#2     INS 3   D4     
+      INS 6   A#2     LEN 1   C4      C4      LEN 2   A#2     D#2     F2      INS 1   D3      INS 6  
+      F2      INS 3   D4      INS 6   LEN 4   F2      D#2     END    
+    pattern 0x24D0:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   C3      INS 1   LEN 1   A3      D4      INS 6  
+      LEN 2   C3      LEN 1   C4      C4      LEN 2   C3      F2      LEN 4   G2      G2      G2     
+      G2      LEN 2   A#2     INS 1   D3      INS 6   LEN 4   A#2     LEN 2   A#2     LEN 1   C4     
+      C4      LEN 2   A#2     D#2     F2      INS 1   G3      INS 6   F2      INS 1   F3      INS 6  
+      F2      INS 1   E3      INS 6   D#2     INS 1   C3      END    
+    pattern 0x2508:
+      INS 6   LEN 2   C3      INS 1   D3      INS 6   LEN 4   C3      LEN 2   C3      LEN 1   C4     
+      C4      LEN 2   C3      F2      G2      INS 3   D4      INS 6   G2      INS 3   D4      INS 6  
+      G2      INS 3   D4      LEN 4   D4      INS 6   LEN 2   A#2     INS 1   D3      INS 6   LEN 4  
+      A#2     LEN 2   A#2     LEN 1   C4      C4      LEN 2   A#2     D#2     F2      INS 3   A3     
+      INS 6   F2      INS 3   A3      INS 6   F2      INS 3   A3      LEN 4   G3      END    
+    pattern 0x2543:
+      INS 6   LEN 1   C3      C3      LEN 2   C4      C3      C4      LEN 1   D#4     D#4     D#4    
+      D#4     LEN 2   D#4     C4      LEN 1   G2      G2      LEN 2   G3      G2      LEN 1   G3     
+      G3      LEN 2   D4      D4      D4      G3      LEN 1   A#2     A#2     LEN 2   A#3     A#2    
+      LEN 1   A#3     A#3     D4      D4      D4      D4      LEN 2   D4      A#3     LEN 1   F2     
+      F2      LEN 2   F3      F2      LEN 1   F3      F3      LEN 2   C3      C4      D3      D4     
+      END    
+    pattern 0x2580:
+      INS 2   LEN 2   A3      INS 6   C4      INS 5   G2      INS 6   LEN 1   C4      C4      INS 2  
+      LEN 3   A3      INS 5   LEN 1   G3      LEN 4   G2      INS 2   A3      INS 5   G2      INS 2  
+      A3      INS 5   G3      INS 2   LEN 2   A3      INS 6   A#3     INS 5   G2      INS 6   LEN 1  
+      A#3     A#3     INS 2   LEN 3   A3      INS 5   LEN 1   G3      LEN 4   G2      INS 2   A3     
+      INS 5   G2      INS 2   A3      INS 5   G2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x25B7: E9 E9 06 04 01 01 00 00 18 09 60 00 00 00 00 00
+     2 @0x25C7: E9 E9 0A 06 41 40 03 00 2B 08 7F 00 00 00 00 00
+     3 @0x25D7: E9 69 04 05 01 01 02 00 0A 08 7F 00 00 00 00 00
+     4 @0x25E7: 99 59 09 02 01 01 03 03 00 04 7F 00 00 00 00 00
+     5 @0x25F7: E9 E9 07 05 00 00 02 00 00 0D 7F 00 00 00 00 00
+     6 @0x2607: C4 E3 05 04 01 01 03 01 EA 01 7F 00 00 00 00 00
+     7 @0x2617: E9 E9 05 02 01 01 01 00 F4 04 6F 00 00 00 00 00
+
+==============================================================================
+Tune 8: Lemming3   header 0x2627  word0=0x4400  instruments 0x2B16  speed 7 ticks/row  3 voices
+  voice 0: order list 0x2633
+    0x2633: pattern 0x2681
+    0x2635: pattern 0x26B7
+    0x2637: pattern 0x2842
+    0x2639: pattern 0x272C
+    0x263B: pattern 0x2762
+    0x263D: pattern 0x2762
+    0x263F: pattern 0x2704
+    0x2641: pattern 0x2807
+    0x2643: pattern 0x27BF
+    0x2645: pattern 0x2842
+    0x2647: pattern 0x278C
+    0x2649: 0000 -> loop to 0x2633
+    pattern 0x2681:
+      INS 2   LEN 2   A2      INS 1   G3      INS 2   E2      A2      INS 1   G3      INS 2   E2     
+      A2      E2      F2      INS 1   G3      INS 2   C2      F2      INS 1   G3      INS 2   C2     
+      F2      C2      G2      INS 1   G3      INS 2   D2      G2      INS 1   G3      INS 2   D2     
+      G2      D2      E2      INS 4   D4      INS 2   E2      INS 4   D4      INS 1   G3      INS 2  
+      E2      INS 1   G3      INS 2   E2      END    
+    pattern 0x26B7:
+      INS 2   LEN 1   A2      A2      INS 1   G3      INS 2   A3      LEN 2   E2      A2      INS 1  
+      G3      INS 2   LEN 1   E2      E2      LEN 2   A2      E2      LEN 1   F2      F2      INS 1  
+      G3      INS 2   F3      LEN 2   C2      F2      INS 1   G3      INS 2   LEN 1   C2      C2     
+      LEN 2   F2      C2      LEN 1   G2      G2      INS 1   G3      INS 2   G3      LEN 2   D2     
+      G2      INS 1   G3      INS 2   LEN 1   D2      D2      LEN 2   G2      D2      LEN 1   E2     
+      E2      INS 4   LEN 2   D4      INS 2   E2      INS 4   D4      INS 1   G3      INS 2   E2     
+      INS 1   G3      INS 2   E2      END    
+    pattern 0x2842:
+      INS 1   LEN 2   G2      INS 6   A3      INS 1   G3      INS 5   G2      B2      INS 4   D2     
+      INS 3   D4      INS 4   D2      INS 1   G2      INS 6   A#3     INS 1   G3      INS 5   G2     
+      C3      INS 4   A2      INS 3   A#3     INS 4   A2      INS 1   G2      INS 6   C4      INS 1  
+      G3      INS 5   G2      D3      INS 4   C3      INS 3   C4      INS 4   C3      INS 1   LEN 4  
+      G2      G3      INS 3   LEN 2   D4      D3      LEN 4   D4      END    
+    pattern 0x272C:
+      INS 2   LEN 2   A2      INS 1   G3      INS 2   E2      A2      INS 1   G3      INS 2   E2     
+      A2      E2      F2      INS 1   G3      INS 2   C2      F2      INS 1   G3      INS 2   C2     
+      F2      C2      G2      INS 1   G3      INS 2   D2      G2      INS 1   G3      INS 2   D2     
+      G2      D2      INS 4   D3      INS 1   G3      INS 2   E2      INS 1   G3      G2      INS 2  
+      E2      INS 1   G2      INS 2   E2      END    
+    pattern 0x2762:
+      INS 2   LEN 4   A2      LEN 2   E2      LEN 4   A2      LEN 2   E2      A2      E2      LEN 4  
+      F2      LEN 2   C2      LEN 4   F2      LEN 2   C2      F2      C2      LEN 4   G2      LEN 2  
+      D2      LEN 4   G2      LEN 2   D2      G2      D2      LEN 4   E2      INS 1   LEN 6   G2     
+      INS 2   LEN 2   E2      E2      E2      END    
+    pattern 0x2704:
+      INS 2   LEN 4   A2      LEN 2   E2      LEN 4   A2      LEN 2   E2      A2      E2      LEN 4  
+      F2      LEN 2   C2      LEN 4   F2      LEN 2   C2      F2      C2      LEN 4   G2      LEN 2  
+      D2      LEN 4   G2      LEN 2   D2      G2      D2      LEN 4   E2      LEN 6   E2      LEN 2  
+      E2      E2      E2      END    
+    pattern 0x2807:
+      INS 1   LEN 2   G3      INS 5   B3      INS 1   G2      INS 2   A2      INS 1   G3      G3     
+      G3      INS 2   E2      INS 1   G3      INS 5   G3      INS 1   G2      INS 2   F2      INS 1  
+      G3      INS 2   C2      INS 1   G3      INS 2   C2      INS 1   G3      INS 5   A3      INS 1  
+      G2      INS 2   G2      INS 1   G3      G3      G3      INS 2   D2      INS 1   G3      INS 5  
+      A3      INS 1   LEN 4   G2      LEN 2   G3      G3      G2      INS 2   E2      END    
+    pattern 0x27BF:
+      INS 2   LEN 2   A2      INS 1   LEN 1   G3      INS 2   A3      LEN 2   E2      A2      INS 1  
+      G3      INS 2   LEN 1   E2      E2      LEN 2   A2      E2      F2      INS 1   LEN 1   G3     
+      INS 2   F3      LEN 2   C2      F2      INS 1   G3      INS 2   LEN 1   C2      C2      LEN 2  
+      F2      C2      G2      INS 1   LEN 1   G3      INS 2   G3      LEN 2   D2      G2      INS 1  
+      G3      INS 2   LEN 1   D2      D2      LEN 2   G2      D2      E2      INS 4   D4      INS 2  
+      E2      INS 4   D4      INS 1   G3      INS 2   E2      INS 1   G3      INS 2   E2      END    
+    pattern 0x278C:
+      INS 1   LEN 2   G2      INS 6   A3      INS 1   G3      INS 5   G2      B2      INS 4   D2     
+      D3      D2      INS 1   G2      INS 6   A#3     INS 1   G3      INS 5   G2      C3      INS 4  
+      A#2     A#3     A#2     INS 1   G2      INS 6   D4      INS 1   G3      INS 5   G2      D3     
+      INS 4   C3      C4      C3      INS 1   LEN 4   G2      G3      INS 4   LEN 2   D4      D3     
+      LEN 4   D4      END    
+  voice 1: order list 0x264D
+    0x264D: pattern 0x287B
+    0x264F: pattern 0x287B
+    0x2651: pattern 0x2968
+    0x2653: pattern 0x28CB
+    0x2655: pattern 0x28F1
+    0x2657: pattern 0x28F1
+    0x2659: pattern 0x28AE
+    0x265B: pattern 0x2944
+    0x265D: pattern 0x2925
+    0x265F: pattern 0x2968
+    0x2661: pattern 0x2908
+    0x2663: 0000 -> loop to 0x264D
+    pattern 0x287B:
+      INS 1   LEN 2   G2      INS 6   A3      INS 1   G3      INS 5   G2      B2      INS 4   D2     
+      D3      D2      INS 1   G2      INS 6   A#3     INS 1   G3      INS 5   G2      C3      INS 4  
+      A#2     A#3     A#2     INS 1   G2      INS 6   D4      INS 1   G3      INS 5   G2      D3     
+      INS 4   C3      C4      C3      INS 1   LEN 4   G2      G3      INS 4   LEN 2   D4      D3     
+      LEN 4   D4      END    
+    pattern 0x2968:
+      INS 4   LEN 4   F2      LEN 2   G2      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2     
+      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2      LEN 6   D2      LEN 4   F2      LEN 8  
+      D2      LEN 4   F2      E2      END    
+    pattern 0x28CB:
+      INS 4   LEN 4   F2      LEN 2   G2      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2     
+      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2      LEN 6   D2      LEN 4   F2      INS 3  
+      LEN 1   C3      LEN 2   D3      D3      LEN 1   D3      LEN 2   C3      LEN 4   D3      INS 2  
+      E2      END    
+    pattern 0x28F1:
+      INS 3   LEN 6   A2      F3      LEN 4   E3      LEN 6   D3      F3      LEN 4   E3      LEN 6  
+      D3      F3      LEN 4   E3      LEN 8   D3      INS 6   LEN 4   F3      E3      END    
+    pattern 0x28AE:
+      INS 4   LEN 4   F2      LEN 2   G2      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2     
+      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2      LEN 6   D2      LEN 4   F2      LEN 8  
+      D2      LEN 4   F2      E2      END    
+    pattern 0x2944:
+      INS 4   LEN 6   F2      LEN 4   D2      INS 3   LEN 1   F3      E3      LEN 4   F3      LEN 6  
+      D3      LEN 4   F3      LEN 1   F3      E3      LEN 4   F3      LEN 6   D3      LEN 4   F3     
+      LEN 1   F3      E3      LEN 4   F3      LEN 8   D3      INS 4   LEN 4   D3      D3      END    
+    pattern 0x2925:
+      INS 4   LEN 4   F3      LEN 2   G3      LEN 6   D3      LEN 4   F3      G3      LEN 2   A3     
+      LEN 6   D3      LEN 4   F3      G3      LEN 2   A3      LEN 6   D3      LEN 4   F3      LEN 8  
+      D3      LEN 2   D4      D3      LEN 4   D4      END    
+    pattern 0x2908:
+      INS 4   LEN 4   F2      LEN 2   G2      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2     
+      LEN 6   D2      LEN 4   F2      G2      LEN 2   A2      LEN 6   D2      LEN 4   F2      LEN 8  
+      D2      LEN 4   F2      G2      END    
+  voice 2: order list 0x2667
+    0x2667: pattern 0x2985
+    0x2669: pattern 0x298E
+    0x266B: pattern 0x2AE0
+    0x266D: pattern 0x29DF
+    0x266F: pattern 0x2A05
+    0x2671: pattern 0x2A05
+    0x2673: pattern 0x29C3
+    0x2675: pattern 0x2AA3
+    0x2677: pattern 0x2A69
+    0x2679: pattern 0x2AE0
+    0x267B: pattern 0x2A33
+    0x267D: 0000 -> loop to 0x2667
+    pattern 0x2985:
+      LEN 4   ---     INS 6   LEN 16  D4      D4      LEN 28  D4      END    
+    pattern 0x298E:
+      INS 3   LEN 2   A2      D3      INS 6   D4      INS 3   LEN 4   F3      LEN 1   F3      E3     
+      LEN 4   F3      LEN 2   A#2     D3      INS 6   D4      INS 3   LEN 4   F3      LEN 1   F3     
+      E3      LEN 4   F3      LEN 2   C3      E3      INS 6   D4      INS 3   LEN 4   E3      LEN 1  
+      E3      D3      LEN 4   E3      LEN 1   C3      LEN 2   D3      D3      LEN 1   D3      LEN 2  
+      C3      LEN 4   D3      E3      END    
+    pattern 0x2AE0:
+      INS 2   LEN 2   A2      INS 1   G3      INS 2   E2      A2      INS 1   G3      INS 2   E2     
+      A2      E2      F2      INS 1   G3      INS 2   C2      F2      INS 1   G3      INS 2   C2     
+      F2      C2      G2      INS 1   G3      INS 2   D2      G2      INS 1   G3      INS 2   D2     
+      G2      D2      E2      INS 3   D4      INS 2   E2      INS 3   D4      INS 1   G3      INS 2  
+      E2      INS 1   G3      INS 2   E2      END    
+    pattern 0x29DF:
+      INS 5   LEN 4   E3      LEN 2   B2      LEN 4   E3      LEN 2   B2      E3      B2      LEN 4  
+      C3      LEN 2   G2      LEN 4   C3      LEN 2   G2      C3      G2      LEN 4   D3      LEN 2  
+      A2      LEN 4   D3      LEN 2   A2      D3      A2      LEN 8   B2      INS 4   LEN 4   F2     
+      E2      END    
+    pattern 0x2A05:
+      INS 4   LEN 4   D3      LEN 2   A2      LEN 4   D3      LEN 2   A2      D3      A2      LEN 4  
+      A#2     LEN 2   F2      LEN 4   A#2     LEN 2   F2      A#2     F2      LEN 4   C3      LEN 2  
+      G2      LEN 4   C3      LEN 2   G2      C3      G2      LEN 4   A2      INS 2   E2      INS 1  
+      LEN 1   G3      LEN 2   G3      LEN 1   F3      LEN 2   F3      E3      END    
+    pattern 0x29C3:
+      INS 1   LEN 3   E3      LEN 1   E3      LEN 12  E3      LEN 3   E3      LEN 1   E3      LEN 12 
+      E3      LEN 3   E3      LEN 1   E3      LEN 12  E3      LEN 4   E3      E3      LEN 2   E3     
+      E3      E3      E3      END    
+    pattern 0x2AA3:
+      INS 3   LEN 4   F3      INS 6   LEN 2   A3      INS 3   LEN 4   F3      INS 6   LEN 2   A3     
+      INS 4   F2      INS 6   A3      INS 4   LEN 4   A#2     INS 6   LEN 2   A#3     INS 4   LEN 4  
+      D2      INS 6   LEN 2   A#3     INS 4   F2      INS 6   A#3     INS 4   LEN 4   C3      INS 6  
+      LEN 2   C4      INS 4   LEN 4   D2      INS 6   LEN 2   C4      INS 4   F2      INS 6   C4     
+      INS 4   LEN 4   D2      INS 6   A3      LEN 2   C4      INS 5   B3      INS 6   LEN 4   C4     
+      END    
+    pattern 0x2A69:
+      INS 3   LEN 2   D3      INS 6   A3      D4      INS 3   F3      INS 6   F3      INS 3   LEN 1  
+      F3      E3      LEN 4   F3      LEN 2   D3      INS 6   A#3     D4      INS 3   F3      INS 6  
+      F3      INS 3   LEN 1   F3      E3      LEN 4   F3      D3      INS 6   LEN 2   D4      INS 3  
+      F3      INS 6   F3      INS 3   LEN 1   F3      E3      LEN 4   F3      LEN 1   C3      LEN 2  
+      D3      D3      LEN 1   D3      LEN 2   C3      LEN 4   D3      E3      END    
+    pattern 0x2A33:
+      INS 2   LEN 2   A2      INS 1   G3      INS 2   E2      A2      INS 1   G3      INS 2   E2     
+      A2      E2      F2      INS 1   G3      INS 2   C2      F2      INS 1   G3      INS 2   C2     
+      F2      C2      G2      INS 1   G3      INS 2   D2      G2      INS 1   G3      INS 2   D2     
+      G2      D2      E2      INS 3   D3      INS 2   E2      INS 3   D3      INS 1   G3      INS 2  
+      E2      INS 1   G3      INS 2   E2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x2B16: E9 E9 07 05 00 00 02 00 00 0D 7F 00 00 00 00 00
+     2 @0x2B26: E9 E9 05 02 01 01 01 00 F4 04 6F 00 00 00 00 00
+     3 @0x2B36: 99 59 09 02 01 01 03 03 F4 04 7F 00 00 00 00 00
+     4 @0x2B46: 83 51 88 88 22 22 01 00 00 08 6F 00 00 00 00 00
+     5 @0x2B56: E9 69 04 05 01 01 02 00 05 08 7F 00 00 00 00 00
+     6 @0x2B66: E9 E9 06 04 01 01 00 00 00 09 7D 00 00 00 00 00
+
+==============================================================================
+Tune 9: Menace   header 0x2B76  word0=0x4000  instruments 0x2E7D  speed 7 ticks/row  3 voices
+  voice 0: order list 0x2B82
+    0x2B82: pattern 0x2BE8
+    0x2B84: pattern 0x2C0B
+    0x2B86: pattern 0x2BE8
+    0x2B88: pattern 0x2C0B
+    0x2B8A: pattern 0x2BE8
+    0x2B8C: pattern 0x2C0B
+    0x2B8E: pattern 0x2C2E
+    0x2B90: pattern 0x2C0B
+    0x2B92: pattern 0x2BE8
+    0x2B94: pattern 0x2C0B
+    0x2B96: pattern 0x2BE8
+    0x2B98: pattern 0x2C51
+    0x2B9A: pattern 0x2C74
+    0x2B9C: pattern 0x2C51
+    0x2B9E: pattern 0x2C74
+    0x2BA0: 0000 -> loop to 0x2B82
+    pattern 0x2BE8:
+      INS 4   LEN 2   E2      E2      E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      END    
+    pattern 0x2C0B:
+      INS 4   LEN 2   B2      B2      B2      B2      B2      B2      B2      B2      B2      B2     
+      B2      B2      B2      B2      B2      B2      B2      B2      B2      B2      B2      B2     
+      B2      B2      B2      B2      B2      B2      B2      B2      B2      B2      END    
+    pattern 0x2C2E:
+      INS 4   LEN 2   E2      E2      E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      E2      END    
+    pattern 0x2C51:
+      INS 4   LEN 2   F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2    
+      F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2    
+      F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     F#2     END    
+    pattern 0x2C74:
+      INS 4   LEN 2   B2      B2      B2      B2      B2      B2      B2      B2      B2      B2     
+      B2      B2      B2      B2      B2      B2      C#3     C#3     C#3     C#3     C#3     C#3    
+      C#3     C#3     C#3     C#3     C#3     C#3     C#3     C#3     C#3     C#3     END    
+  voice 1: order list 0x2BA4
+    0x2BA4: pattern 0x2C97
+    0x2BA6: pattern 0x2CB0
+    0x2BA8: pattern 0x2CC7
+    0x2BAA: pattern 0x2CB0
+    0x2BAC: pattern 0x2CC7
+    0x2BAE: pattern 0x2CE5
+    0x2BB0: pattern 0x2D37
+    0x2BB2: pattern 0x2CB0
+    0x2BB4: pattern 0x2CC7
+    0x2BB6: pattern 0x2CB0
+    0x2BB8: pattern 0x2CC7
+    0x2BBA: pattern 0x2D9D
+    0x2BBC: pattern 0x2DF0
+    0x2BBE: pattern 0x2D9D
+    0x2BC0: pattern 0x2DF0
+    0x2BC2: 0000 -> loop to 0x2BA4
+    pattern 0x2C97:
+      INS 4   LEN 31  E3      LEN 1   ---     LEN 16  E3      LEN 1   E3      D#3     D3      C#3    
+      C3      B2      A#2     A2      G#2     G2      F#2     F2      E2      D#2     D2      C#2    
+      END    
+    pattern 0x2CB0:
+      LEN 2   ---     INS 4   LEN 4   B3      A3      G#3     F#3     B3      A3      G#3     F#3    
+      INS 3   B3      A3      G#3     F#3     B3      A3      G#3     LEN 2   E3      END    
+    pattern 0x2CC7:
+      LEN 4   ---     INS 3   B2      B2      LEN 2   B2      LEN 6   C#3     LEN 4   C#3     C#3    
+      LEN 2   C#3     LEN 6   D#3     LEN 4   D#3     D#3     LEN 2   D#3     LEN 6   C#3     LEN 4  
+      C#3     C#3     LEN 2   C#3     B2      END    
+    pattern 0x2CE5:
+      INS 7   LEN 1   B1      D#2     LEN 2   F#2     LEN 1   D#2     F#2     LEN 2   A2      LEN 1  
+      F#2     A2      LEN 2   C#3     LEN 1   A2      C#3     LEN 2   D#3     LEN 1   D#3     D#3    
+      LEN 2   B2      LEN 1   D#3     B2      LEN 2   F#2     LEN 1   C#3     A2      LEN 2   F#2    
+      LEN 1   A2      F#2     LEN 2   D#2     LEN 1   B2      D#3     LEN 2   F#3     LEN 1   D#3    
+      F#3     LEN 2   A3      LEN 1   F#3     A3      LEN 2   C#4     LEN 1   A3      C#4     LEN 2  
+      D#4     LEN 1   D#4     D#4     LEN 2   B3      LEN 1   D#4     B3      LEN 2   G#3     LEN 1  
+      C#4     A3      LEN 2   F#3     LEN 1   A3      F#3     LEN 2   D#3     END    
+    pattern 0x2D37:
+      LEN 4   ---     INS 6   LEN 1   B2      INS 7   B2      LEN 2   ---     INS 6   LEN 1   B2     
+      INS 7   B2      LEN 2   ---     INS 6   LEN 1   B2      INS 7   B2      INS 6   C#3     INS 7  
+      C#3     INS 8   LEN 4   E2      INS 6   LEN 1   C#3     INS 7   C#3     LEN 2   ---     INS 6  
+      LEN 1   C#3     INS 7   C#3     LEN 2   ---     INS 6   LEN 1   C#3     INS 7   C#3     INS 6  
+      D#3     INS 7   D#3     LEN 4   ---     INS 6   LEN 1   D#3     INS 7   D#3     LEN 2   ---    
+      INS 6   LEN 1   D#3     INS 7   D#3     LEN 2   ---     INS 6   LEN 1   D#3     INS 7   D#3    
+      INS 6   C#3     INS 7   C#3     LEN 4   ---     INS 6   LEN 1   C#3     INS 7   C#3     LEN 2  
+      ---     INS 6   LEN 1   C#3     INS 7   C#3     LEN 2   ---     INS 6   LEN 1   C#3     INS 7  
+      C#3     INS 6   B2      INS 7   B2      END    
+    pattern 0x2D9D:
+      INS 3   LEN 2   F#2     A2      C#3     A2      C#3     A2      C#3     F#2     A2      C#3    
+      F#2     A2      C#3     A2      C#3     F#2     LEN 1   F#2     INS 4   F#3     INS 3   A2     
+      INS 4   A3      INS 3   C#3     INS 4   C#4     INS 3   A2      INS 4   A3      INS 3   C#3    
+      INS 4   C#4     INS 3   A2      INS 4   A3      INS 3   C#3     INS 4   C#4     INS 3   A2     
+      INS 4   A3      INS 3   F#2     INS 4   F#3     INS 3   C#3     INS 4   C#4     INS 3   A2     
+      INS 4   A3      INS 3   C#3     INS 4   C#4     INS 3   F#2     INS 4   F#3     INS 3   A2     
+      INS 4   A3      INS 3   C#3     INS 4   C#4     INS 3   A2      INS 4   A3      END    
+    pattern 0x2DF0:
+      INS 3   LEN 2   F#2     A2      B2      A2      B2      A2      B2      F#2     A2      B2     
+      F#2     A2      B2      A2      B2      F#2     LEN 1   F#2     INS 4   F#3     INS 3   A2     
+      INS 4   A3      INS 3   B2      INS 4   C#4     INS 3   A2      INS 4   A3      INS 3   B2     
+      INS 4   C#4     INS 3   A2      INS 4   A3      INS 3   B2      INS 4   C#4     INS 3   A2     
+      INS 4   A3      F#2     F#3     INS 3   B2      INS 4   B2      INS 3   A2      INS 4   A2     
+      INS 3   B2      INS 4   B2      INS 3   F#2     INS 4   F#2     INS 3   A2      INS 4   A2     
+      INS 3   B2      INS 4   B2      INS 3   A2      INS 4   A2      END    
+  voice 2: order list 0x2BC6
+    0x2BC6: pattern 0x2E41
+    0x2BC8: pattern 0x2E41
+    0x2BCA: pattern 0x2E41
+    0x2BCC: pattern 0x2E41
+    0x2BCE: pattern 0x2E41
+    0x2BD0: pattern 0x2E41
+    0x2BD2: pattern 0x2E41
+    0x2BD4: pattern 0x2E41
+    0x2BD6: pattern 0x2E41
+    0x2BD8: pattern 0x2E41
+    0x2BDA: pattern 0x2E41
+    0x2BDC: pattern 0x2E41
+    0x2BDE: pattern 0x2E41
+    0x2BE0: pattern 0x2E41
+    0x2BE2: pattern 0x2E41
+    0x2BE4: 0000 -> loop to 0x2BC6
+    pattern 0x2E41:
+      INS 1   LEN 2   B2      INS 2   B2      INS 5   B2      INS 1   B2      B2      INS 2   B2     
+      INS 5   B2      INS 2   B2      INS 1   B2      INS 2   B2      INS 5   B2      INS 1   B2     
+      B2      B2      INS 5   B2      INS 2   B2      INS 1   B2      INS 2   B2      INS 5   B2     
+      INS 1   B2      B2      INS 2   B2      INS 5   B2      INS 2   B2      INS 1   B2      INS 2  
+      B2      INS 5   B2      INS 1   B2      B2      B2      INS 5   B2      INS 2   B2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x2E7D: E9 E9 06 09 01 00 01 00 00 00 7F F5 00 00 00 00
+     2 @0x2E8D: D9 B9 01 05 00 0F 02 01 30 0E 7F 00 00 00 00 00
+     3 @0x2E9D: 39 59 01 03 41 43 03 03 E8 06 77 00 00 00 00 00
+     4 @0x2EAD: 39 59 01 03 41 43 03 03 E8 06 77 00 00 00 00 00
+     5 @0x2EBD: E4 F5 06 07 00 06 02 00 E4 0F 7F 00 00 00 00 00
+     6 @0x2ECD: E9 E9 06 04 01 01 00 00 18 09 60 00 00 00 00 00
+     7 @0x2EDD: E9 E9 06 04 01 01 00 00 18 09 60 00 00 00 00 00
+     8 @0x2EED: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+==============================================================================
+Tune 10: Mountain   header 0x2F0D  word0=0x4400  instruments 0x3655  speed 4 ticks/row  4 voices
+  voice 0: order list 0x2F1B
+    0x2F1B: pattern 0x2FA3
+    0x2F1D: pattern 0x2FB5
+    0x2F1F: pattern 0x2FC9
+    0x2F21: pattern 0x2FDB
+    0x2F23: pattern 0x2FF1
+    0x2F25: pattern 0x3002
+    0x2F27: pattern 0x3014
+    0x2F29: pattern 0x3029
+    0x2F2B: pattern 0x303E
+    0x2F2D: pattern 0x304D
+    0x2F2F: pattern 0x3063
+    0x2F31: pattern 0x3075
+    0x2F33: pattern 0x3088
+    0x2F35: pattern 0x309A
+    0x2F37: pattern 0x30B0
+    0x2F39: 0000 -> loop to 0x2F1B
+    pattern 0x2FA3:
+      INS 2   LEN 5   F#2     A2      D3      D3      LEN 7   D3      LEN 3   D3      LEN 5   B2     
+      A2      F#2     A2      LEN 14  D3      END    
+    pattern 0x2FB5:
+      LEN 11  ---     LEN 5   ---     INS 2   D3      E3      F#3     F#3     LEN 7   F#3     LEN 3  
+      F#3     LEN 5   A3      A3      A3      LEN 3   F#3     END    
+    pattern 0x2FC9:
+      LEN 2   ---     INS 2   LEN 25  E3      LEN 5   ---     A3      G3      F#3     F#3     LEN 7  
+      F#3     LEN 3   F#3     LEN 2   E3      END    
+    pattern 0x2FDB:
+      LEN 3   ---     INS 2   LEN 15  D3      LEN 5   D3      D3      LEN 7   D3      LEN 3   D3     
+      LEN 5   G3      LEN 10  G3      LEN 5   ---     F#3     LEN 1   F#3     END    
+    pattern 0x2FF1:
+      LEN 4   ---     INS 2   LEN 7   F#3     LEN 3   F#3     LEN 5   E3      E3      F#3     E3     
+      LEN 20  D3      LEN 10  ---     END    
+    pattern 0x3002:
+      INS 3   LEN 5   E2      G2      LEN 10  C3      C3      LEN 5   A2      G2      E2      G2     
+      LEN 10  C3      INS 5   LEN 4   E2      END    
+    pattern 0x3014:
+      LEN 6   ---     INS 5   LEN 8   D#2     LEN 2   D#2     INS 3   LEN 5   C3      D3      LEN 10 
+      E3      E3      LEN 5   G3      G3      G3      LEN 3   E3      END    
+    pattern 0x3029:
+      LEN 2   ---     INS 3   LEN 10  D3      INS 5   D#2     LEN 8   D2      LEN 2   D2      INS 3  
+      LEN 5   G3      F3      LEN 10  E3      E3      LEN 2   D3      END    
+    pattern 0x303E:
+      LEN 3   ---     INS 3   LEN 15  C3      LEN 10  C3      C3      LEN 5   F3      LEN 15  F3     
+      LEN 6   E3      END    
+    pattern 0x304D:
+      LEN 4   ---     INS 3   LEN 10  E3      LEN 5   D3      D3      E3      D3      LEN 10  C3     
+      INS 5   LEN 5   E2      ---     D#2     LEN 3   ---     LEN 2   D#2     END    
+    pattern 0x3063:
+      INS 2   LEN 5   F#2     A2      D3      D3      LEN 7   D3      LEN 3   D3      LEN 5   B2     
+      A2      F#2     A2      LEN 14  D3      END    
+    pattern 0x3075:
+      LEN 16  ---     INS 2   LEN 5   D3      E3      F#3     F#3     LEN 7   F#3     LEN 3   F#3    
+      LEN 5   A3      A3      A3      LEN 3   F#3     END    
+    pattern 0x3088:
+      LEN 2   ---     INS 2   LEN 25  E3      LEN 5   ---     A3      G3      F#3     F#3     LEN 7  
+      F#3     LEN 3   F#3     LEN 2   E3      END    
+    pattern 0x309A:
+      LEN 3   ---     INS 2   LEN 15  D3      LEN 5   D3      D3      LEN 7   D3      LEN 3   D3     
+      LEN 5   G3      LEN 10  G3      LEN 5   ---     F#3     LEN 1   F#3     END    
+    pattern 0x30B0:
+      LEN 4   ---     INS 2   LEN 7   F#3     LEN 3   F#3     LEN 5   E3      E3      F#3     E3     
+      LEN 20  D3      LEN 10  ---     END    
+  voice 1: order list 0x2F3D
+    0x2F3D: pattern 0x30C1
+    0x2F3F: pattern 0x30DF
+    0x2F41: pattern 0x3102
+    0x2F43: pattern 0x3123
+    0x2F45: pattern 0x3142
+    0x2F47: pattern 0x3166
+    0x2F49: pattern 0x3187
+    0x2F4B: pattern 0x31AD
+    0x2F4D: pattern 0x31CA
+    0x2F4F: pattern 0x31F4
+    0x2F51: pattern 0x3214
+    0x2F53: pattern 0x322C
+    0x2F55: pattern 0x323F
+    0x2F57: pattern 0x3252
+    0x2F59: pattern 0x3265
+    0x2F5B: 0000 -> loop to 0x2F3D
+    pattern 0x30C1:
+      LEN 10  ---     INS 4   LEN 5   A2      C#3     INS 5   E2      INS 4   LEN 3   D#3     INS 5  
+      LEN 2   E2      INS 4   LEN 5   E3      F3      LEN 3   F#3     LEN 2   G3      LEN 5   G#3    
+      A3      G#3     INS 5   LEN 4   E2      END    
+    pattern 0x30DF:
+      LEN 1   ---     INS 4   LEN 3   F#3     INS 5   LEN 2   E2      INS 4   LEN 5   E3      D3     
+      C#3     A2      A2      C#3     INS 5   E2      INS 4   LEN 3   D#3     INS 5   LEN 2   E2     
+      INS 4   LEN 5   E3      F3      LEN 3   F#3     LEN 2   G3      LEN 3   G#3     END    
+    pattern 0x3102:
+      LEN 2   ---     INS 4   LEN 5   E3      D#3     INS 5   B1      INS 4   LEN 3   C#3     INS 5  
+      LEN 2   B1      INS 4   LEN 5   B2      A2      G#2     E2      A2      B2      INS 5   E2     
+      INS 4   LEN 3   D3      INS 5   LEN 2   E2      INS 4   E3      END    
+    pattern 0x3123:
+      LEN 3   ---     INS 4   LEN 5   F3      LEN 3   F#3     LEN 2   G3      LEN 5   G#3     D3     
+      C#3     INS 5   C2      INS 4   LEN 3   A#2     INS 5   LEN 2   C2      INS 4   LEN 5   A2     
+      G2      F#2     D2      D2      LEN 1   C#3     END    
+    pattern 0x3142:
+      LEN 4   ---     INS 5   LEN 5   E2      INS 4   LEN 3   D#3     INS 5   LEN 2   D2      INS 4  
+      LEN 5   B2      C3      LEN 3   C#3     LEN 2   D3      LEN 5   D#3     A3      G#3     INS 5  
+      E2      INS 4   LEN 3   F#3     INS 5   LEN 2   E2      INS 4   LEN 5   F3      E3      END    
+    pattern 0x3166:
+      INS 4   LEN 5   C#3     A2      A2      A2      INS 5   E2      INS 4   C#3     INS 5   D#2    
+      INS 4   LEN 3   D3      INS 5   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      LEN 2   E3      LEN 5   A2      A2      LEN 4   C#3     END    
+    pattern 0x3187:
+      LEN 1   ---     INS 4   LEN 5   C#3     D3      D3      LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      LEN 2   E3      LEN 5   A2      A2      INS 5   E2      INS 4   C#3     INS 5   D#2    
+      INS 4   LEN 3   D3      INS 5   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      END    
+    pattern 0x31AD:
+      INS 4   LEN 2   E3      LEN 5   E2      E2      G#2     G#2     A2      A2      LEN 3   A2     
+      LEN 2   G#2     LEN 3   A2      LEN 2   B2      LEN 5   A2      A2      INS 5   E2      INS 4  
+      C#3     INS 5   LEN 2   D2      END    
+    pattern 0x31CA:
+      LEN 3   ---     INS 4   LEN 5   D3      LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2  
+      E3      LEN 5   D2      D2      INS 5   C2      INS 4   F#2     INS 5   F2      INS 4   LEN 3  
+      G2      INS 5   LEN 2   F2      INS 4   LEN 3   G2      LEN 2   F#2     LEN 3   G2      LEN 2  
+      A2      LEN 5   A2      LEN 1   A2      END    
+    pattern 0x31F4:
+      LEN 4   ---     INS 5   LEN 5   E2      INS 4   C#3     INS 5   D#2     INS 4   LEN 3   D3     
+      INS 5   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2   E3     
+      LEN 5   A2      A2      C#3     C#3     D3      D3      END    
+    pattern 0x3214:
+      INS 4   LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2   E3      INS 5   LEN 5   E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      LEN 4   E2      END    
+    pattern 0x322C:
+      LEN 1   ---     INS 5   LEN 5   E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      LEN 3   E2      END    
+    pattern 0x323F:
+      LEN 2   ---     INS 5   LEN 5   B2      B2      B2      B2      B2      B2      B2      B2     
+      E2      E2      E2      E2      LEN 2   E2      END    
+    pattern 0x3252:
+      LEN 3   ---     INS 5   LEN 5   E2      E2      E2      A2      A2      A2      A2      A2     
+      A2      A2      A2      E2      LEN 1   E2      END    
+    pattern 0x3265:
+      LEN 4   ---     INS 5   LEN 5   E2      E2      B2      B2      B2      B2      E2      E2     
+      E2      E2      LEN 10  E2      END    
+  voice 2: order list 0x2F81
+    0x2F81: pattern 0x342B
+    0x2F83: pattern 0x3449
+    0x2F85: pattern 0x346E
+    0x2F87: pattern 0x3493
+    0x2F89: pattern 0x34B8
+    0x2F8B: pattern 0x34D7
+    0x2F8D: pattern 0x3503
+    0x2F8F: pattern 0x3531
+    0x2F91: pattern 0x355E
+    0x2F93: pattern 0x3590
+    0x2F95: pattern 0x35BC
+    0x2F97: pattern 0x35DD
+    0x2F99: pattern 0x35FC
+    0x2F9B: pattern 0x361B
+    0x2F9D: pattern 0x363A
+    0x2F9F: 0000 -> loop to 0x2F81
+    pattern 0x342B:
+      LEN 10  ---     INS 1   LEN 5   C3      LEN 3   G3      LEN 2   B3      LEN 5   C3      B3     
+      C3      LEN 3   G3      LEN 2   B3      LEN 3   C3      LEN 7   B3      LEN 5   C3      LEN 3  
+      G3      LEN 2   B3      LEN 4   C3      END    
+    pattern 0x3449:
+      LEN 1   ---     INS 1   LEN 5   B3      C3      LEN 3   G3      LEN 2   B3      LEN 3   C3     
+      LEN 2   G3      LEN 3   G3      LEN 2   G3      LEN 5   C3      LEN 3   G3      LEN 2   B3     
+      LEN 5   C3      B3      C3      LEN 3   G3      LEN 2   B3      LEN 3   C3      LEN 5   B3     
+      END    
+    pattern 0x346E:
+      LEN 2   ---     INS 1   LEN 5   C3      LEN 3   G3      LEN 2   B3      LEN 5   C3      B3     
+      C3      LEN 3   G3      LEN 2   B3      LEN 3   C3      LEN 2   G3      LEN 3   G3      LEN 2  
+      G3      LEN 5   C3      LEN 3   G3      LEN 2   B3      LEN 5   C3      B3      LEN 2   C3     
+      END    
+    pattern 0x3493:
+      LEN 3   ---     INS 1   G3      LEN 2   B3      LEN 3   C3      LEN 7   B3      LEN 5   C3     
+      LEN 3   G3      LEN 2   B3      LEN 5   C3      B3      C3      LEN 3   G3      LEN 2   B3     
+      LEN 3   C3      LEN 2   G3      LEN 3   G3      LEN 2   G3      LEN 5   C3      LEN 1   G3     
+      END    
+    pattern 0x34B8:
+      LEN 2   ---     INS 1   B3      LEN 5   C3      B3      C3      LEN 3   G3      LEN 2   B3     
+      LEN 3   C3      LEN 7   B3      LEN 5   C3      LEN 3   G3      LEN 2   B3      LEN 5   C3     
+      B3      C3      LEN 3   G3      LEN 2   B3      END    
+    pattern 0x34D7:
+      INS 1   LEN 3   C3      LEN 2   G3      LEN 3   G3      LEN 2   G3      LEN 5   G3      INS 6  
+      LEN 3   B3      LEN 2   B3      INS 1   LEN 5   G3      INS 6   B3      INS 1   G3      INS 6  
+      LEN 3   B3      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3      INS 1   G3      INS 6  
+      LEN 3   B3      LEN 2   B3      INS 1   LEN 4   G3      END    
+    pattern 0x3503:
+      LEN 1   ---     INS 6   LEN 3   B3      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3     
+      INS 1   G3      INS 6   LEN 3   B3      LEN 2   B3      INS 1   LEN 5   G3      INS 6   LEN 3  
+      B3      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3      INS 1   G3      INS 6   LEN 3  
+      B3      LEN 2   B3      INS 1   LEN 5   G3      INS 6   LEN 3   B3      END    
+    pattern 0x3531:
+      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3      INS 1   G3      INS 6   LEN 3   B3     
+      LEN 2   B3      INS 1   LEN 5   G3      INS 6   LEN 3   B3      INS 1   LEN 2   G3      LEN 5  
+      G3      INS 6   B3      INS 1   G3      INS 6   LEN 3   B3      LEN 2   B3      INS 1   LEN 5  
+      G3      INS 6   LEN 3   B3      INS 1   LEN 2   G3      G3      END    
+    pattern 0x355E:
+      LEN 3   ---     INS 6   B3      INS 5   LEN 2   C2      INS 1   LEN 5   G3      INS 6   LEN 3  
+      B3      LEN 2   B3      INS 1   LEN 5   G3      INS 6   LEN 3   B3      INS 1   LEN 2   G3     
+      LEN 5   G3      INS 6   B3      INS 1   G3      INS 6   LEN 3   B3      LEN 2   B3      INS 1  
+      LEN 5   G3      INS 6   LEN 3   B3      INS 1   LEN 2   G3      LEN 5   G3      INS 6   LEN 1  
+      B3      END    
+    pattern 0x3590:
+      LEN 4   ---     INS 1   LEN 5   G3      INS 6   LEN 3   B3      LEN 2   B3      INS 1   LEN 5  
+      G3      INS 6   LEN 3   B3      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3      INS 1  
+      G3      INS 6   LEN 3   B3      LEN 2   B3      INS 1   LEN 5   G3      INS 6   LEN 3   B3     
+      INS 1   LEN 2   G3      LEN 5   G3      INS 6   B3      END    
+    pattern 0x35BC:
+      INS 1   LEN 5   G3      INS 6   LEN 3   B3      LEN 2   B3      INS 4   LEN 5   A2      INS 1  
+      F3      INS 4   E2      INS 6   B3      INS 4   A2      INS 1   F3      INS 4   E2      INS 6  
+      B3      INS 4   A2      INS 1   F3      INS 4   LEN 4   E2      END    
+    pattern 0x35DD:
+      LEN 1   ---     INS 6   LEN 5   B3      INS 4   A2      INS 1   F3      INS 4   E2      INS 6  
+      B3      INS 4   A2      INS 1   F3      INS 4   E2      INS 6   B3      INS 4   A2      INS 1  
+      F3      INS 4   E2      INS 6   LEN 3   B3      END    
+    pattern 0x35FC:
+      LEN 2   ---     INS 4   LEN 5   E3      INS 1   F3      INS 4   B2      INS 6   B3      INS 4  
+      E3      INS 1   F3      INS 4   B2      INS 6   B3      INS 4   A2      INS 1   F3      INS 4  
+      E2      INS 6   B3      INS 4   LEN 2   A2      END    
+    pattern 0x361B:
+      LEN 3   ---     INS 1   LEN 5   F3      INS 4   E2      INS 6   B3      INS 4   A2      INS 1  
+      F3      INS 4   E2      INS 6   B3      INS 4   D3      INS 1   F3      INS 4   A2      INS 6  
+      B3      INS 4   C#3     INS 1   LEN 1   F3      END    
+    pattern 0x363A:
+      LEN 4   ---     INS 4   LEN 5   A2      INS 6   B3      INS 4   B2      INS 1   F3      INS 4  
+      G#2     INS 6   B3      INS 4   A2      INS 1   F3      INS 4   E2      INS 6   B3      INS 4  
+      LEN 10  A2      END    
+  voice 3: order list 0x2F5F
+    0x2F5F: pattern 0x3276
+    0x2F61: pattern 0x3294
+    0x2F63: pattern 0x32B7
+    0x2F65: pattern 0x32D8
+    0x2F67: pattern 0x32F7
+    0x2F69: pattern 0x331B
+    0x2F6B: pattern 0x333C
+    0x2F6D: pattern 0x3362
+    0x2F6F: pattern 0x337F
+    0x2F71: pattern 0x33A9
+    0x2F73: pattern 0x33C9
+    0x2F75: pattern 0x33E1
+    0x2F77: pattern 0x33F4
+    0x2F79: pattern 0x3407
+    0x2F7B: pattern 0x341A
+    0x2F7D: 0000 -> loop to 0x2F5F
+    pattern 0x3276:
+      LEN 10  ---     INS 4   LEN 5   A2      C#3     INS 7   E2      INS 4   LEN 3   D#3     INS 7  
+      LEN 2   E2      INS 4   LEN 5   E3      F3      LEN 3   F#3     LEN 2   G3      LEN 5   G#3    
+      A3      G#3     INS 7   LEN 4   E2      END    
+    pattern 0x3294:
+      LEN 1   ---     INS 4   LEN 3   F#3     INS 7   LEN 2   E2      INS 4   LEN 5   E3      D3     
+      C#3     A2      A2      C#3     INS 7   E2      INS 4   LEN 3   D#3     INS 7   LEN 2   E2     
+      INS 4   LEN 5   E3      F3      LEN 3   F#3     LEN 2   G3      LEN 3   G#3     END    
+    pattern 0x32B7:
+      LEN 2   ---     INS 4   LEN 5   E3      D#3     INS 7   B1      INS 4   LEN 3   C#3     INS 7  
+      LEN 2   B1      INS 4   LEN 5   B2      A2      G#2     E2      A2      B2      INS 7   E2     
+      INS 4   LEN 3   D3      INS 7   LEN 2   E2      INS 4   E3      END    
+    pattern 0x32D8:
+      LEN 3   ---     INS 4   LEN 5   F3      LEN 3   F#3     LEN 2   G3      LEN 5   G#3     D3     
+      C#3     INS 7   C2      INS 4   LEN 3   A#2     INS 7   LEN 2   C2      INS 4   LEN 5   A2     
+      G2      F#2     D2      D2      LEN 1   C#3     END    
+    pattern 0x32F7:
+      LEN 4   ---     INS 7   LEN 5   E2      INS 4   LEN 3   D#3     INS 7   LEN 2   D2      INS 4  
+      LEN 5   B2      C3      LEN 3   C#3     LEN 2   D3      LEN 5   D#3     A3      G#3     INS 7  
+      E2      INS 4   LEN 3   F#3     INS 7   LEN 2   E2      INS 4   LEN 5   F3      E3      END    
+    pattern 0x331B:
+      INS 4   LEN 5   C#3     A2      A2      A2      INS 7   E2      INS 4   C#3     INS 7   D#2    
+      INS 4   LEN 3   D3      INS 7   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      LEN 2   E3      LEN 5   A2      A2      LEN 4   C#3     END    
+    pattern 0x333C:
+      LEN 1   ---     INS 4   LEN 5   C#3     D3      D3      LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      LEN 2   E3      LEN 5   A2      A2      INS 7   E2      INS 4   C#3     INS 7   D#2    
+      INS 4   LEN 3   D3      INS 7   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3  
+      D3      END    
+    pattern 0x3362:
+      INS 4   LEN 2   E3      LEN 5   E2      E2      G#2     G#2     A2      A2      LEN 3   A2     
+      LEN 2   G#2     LEN 3   A2      LEN 2   B2      LEN 5   A2      A2      INS 7   E2      INS 4  
+      C#3     INS 7   LEN 2   D2      END    
+    pattern 0x337F:
+      LEN 3   ---     INS 4   LEN 5   D3      LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2  
+      E3      LEN 5   D2      D2      INS 7   C2      INS 4   F#2     INS 7   F2      INS 4   LEN 3  
+      G2      INS 7   LEN 2   F2      INS 4   LEN 3   G2      LEN 2   F#2     LEN 3   G2      LEN 2  
+      A2      LEN 5   A2      LEN 1   A2      END    
+    pattern 0x33A9:
+      LEN 4   ---     INS 7   LEN 5   E2      INS 4   C#3     INS 7   D#2     INS 4   LEN 3   D3     
+      INS 7   LEN 2   D#2     INS 4   LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2   E3     
+      LEN 5   A2      A2      C#3     C#3     D3      D3      END    
+    pattern 0x33C9:
+      INS 4   LEN 3   D3      LEN 2   C#3     LEN 3   D3      LEN 2   E3      INS 7   LEN 5   E2     
+      E2      E2      E2      E2      E2      E2      E2      E2      E2      LEN 4   E2      END    
+    pattern 0x33E1:
+      LEN 1   ---     INS 7   LEN 5   E2      E2      E2      E2      E2      E2      E2      E2     
+      E2      E2      E2      E2      LEN 3   E2      END    
+    pattern 0x33F4:
+      LEN 2   ---     INS 7   LEN 5   B2      B2      B2      B2      B2      B2      B2      B2     
+      E2      E2      E2      E2      LEN 2   E2      END    
+    pattern 0x3407:
+      LEN 3   ---     INS 7   LEN 5   E2      E2      E2      A2      A2      A2      A2      A2     
+      A2      A2      A2      E2      LEN 1   E2      END    
+    pattern 0x341A:
+      LEN 4   ---     INS 7   LEN 5   E2      E2      B2      B2      B2      B2      E2      E2     
+      E2      E2      LEN 10  E2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x3655: A8 D6 09 06 00 00 01 01 E8 00 7F 00 00 00 00 00
+     2 @0x3665: 99 59 09 02 01 01 01 03 00 0A 7F 00 00 00 00 00
+     3 @0x3675: E9 E9 05 05 01 01 02 02 02 09 7F 00 00 00 00 00
+     4 @0x3685: 99 99 06 07 01 01 02 02 F4 05 7F 00 00 00 00 00
+     5 @0x3695: E9 E9 06 04 01 01 00 00 11 09 56 00 00 00 00 00
+     6 @0x36A5: A9 99 03 08 01 01 02 00 18 0E 7F 00 00 00 00 00
+     7 @0x36B5: E9 E9 06 04 01 01 00 00 15 09 54 00 00 00 00 00
+
+==============================================================================
+Tune 11: Ten Lemmings   header 0x36C5  word0=0x4400  instruments 0x3B68  speed 9 ticks/row  3 voices
+  voice 0: order list 0x36D1
+    0x36D1: pattern 0x370D
+    0x36D3: pattern 0x3747
+    0x36D5: pattern 0x378A
+    0x36D7: pattern 0x37CC
+    0x36D9: pattern 0x3813
+    0x36DB: pattern 0x384A
+    0x36DD: pattern 0x3888
+    0x36DF: pattern 0x38AF
+    0x36E1: 0000 -> loop to 0x36D1
+    pattern 0x370D:
+      INS 6   LEN 3   C3      C3      LEN 1   C3      LEN 4   E3      LEN 1   C3      LEN 2   D3     
+      LEN 1   C3      LEN 2   D3      LEN 1   E3      LEN 6   C3      LEN 3   E3      E3      LEN 1  
+      E3      LEN 4   G3      LEN 1   E3      LEN 2   F3      LEN 1   E3      LEN 2   F3      LEN 1  
+      G3      LEN 3   E3      LEN 1   C3      LEN 2   C3      LEN 3   A3      A3      LEN 1   G3     
+      LEN 4   E3      LEN 1   C3      LEN 2   D3      LEN 1   E3      D3      END    
+    pattern 0x3747:
+      LEN 1   ---     INS 6   C3      LEN 3   A2      LEN 2   G2      LEN 1   A2      LEN 3   C3     
+      C3      LEN 1   C3      LEN 4   E3      LEN 1   C3      LEN 2   D3      LEN 1   C3      LEN 2  
+      D3      LEN 1   E3      LEN 2   C3      INS 4   LEN 1   D#3     LEN 2   D#3     LEN 1   D#3    
+      LEN 2   D#3     LEN 1   D#3     LEN 2   D#3     LEN 1   D#3     LEN 3   F2      INS 2   D#2    
+      LEN 1   D#2     LEN 4   G2      LEN 1   D#2     LEN 2   F2      LEN 1   D#2     LEN 2   F2     
+      LEN 1   G2      LEN 6   D#2     LEN 2   G2      END    
+    pattern 0x378A:
+      LEN 1   ---     INS 2   LEN 3   G2      LEN 1   G2      LEN 4   A#2     LEN 1   G2      LEN 2  
+      G#2     LEN 1   G2      LEN 2   G#2     LEN 1   A#2     LEN 3   G2      LEN 1   D#2     LEN 2  
+      D#2     LEN 3   C3      C3      LEN 1   A#2     LEN 4   G2      LEN 1   D#2     LEN 2   F2     
+      LEN 1   G2      LEN 2   F2      LEN 1   D#2     LEN 3   C2      LEN 2   A#1     LEN 1   C2     
+      LEN 3   D#2     D#2     LEN 1   D#2     LEN 4   G2      LEN 1   D#2     LEN 2   F2      LEN 1  
+      D#2     LEN 2   F2      LEN 1   G2      END    
+    pattern 0x37CC:
+      INS 2   LEN 3   D#2     INS 3   A2      INS 4   F2      INS 3   LEN 2   A2      INS 4   LEN 1  
+      G2      LEN 3   G2      INS 3   LEN 2   A2      INS 4   LEN 1   G2      LEN 2   G2      INS 3  
+      LEN 1   A2      LEN 2   A2      INS 4   LEN 1   G2      LEN 3   G2      INS 3   A2      INS 6  
+      D#4     LEN 2   D#4     LEN 1   D#4     LEN 3   D#4     LEN 2   D#4     LEN 1   D#4     LEN 2  
+      D#4     LEN 1   D#4     LEN 2   D#4     LEN 1   D#4     LEN 3   D#4     INS 3   A2      INS 1  
+      C2      LEN 2   F2      LEN 1   F2      LEN 3   F2      INS 5   LEN 1   E3      END    
+    pattern 0x3813:
+      LEN 2   ---     INS 6   LEN 3   C3      LEN 2   G3      LEN 1   E3      LEN 3   F3      INS 3  
+      A2      INS 6   C3      LEN 2   F3      LEN 1   A#3     LEN 3   A#3     LEN 2   A3      LEN 1  
+      G3      LEN 3   F3      LEN 2   E3      LEN 1   F3      LEN 3   G3      INS 3   A2      INS 2  
+      D#2     D#2     LEN 1   D#2     LEN 5   G2      LEN 2   F2      LEN 1   D#2     LEN 2   F2     
+      LEN 1   G2      LEN 6   D#2     LEN 2   G2      END    
+    pattern 0x384A:
+      LEN 1   ---     INS 2   LEN 3   G2      LEN 1   G2      LEN 5   A#2     LEN 2   G#2     LEN 1  
+      G2      LEN 2   G#2     LEN 1   A#2     LEN 3   G2      LEN 1   D#2     LEN 2   D#2     LEN 3  
+      C3      C3      LEN 1   A#2     LEN 4   G2      LEN 1   D#2     LEN 2   F2      LEN 1   G2     
+      LEN 2   F2      LEN 1   D#2     LEN 3   C2      LEN 2   A#1     LEN 1   C2      LEN 3   D#2    
+      D#2     LEN 1   D#2     LEN 5   G2      LEN 2   F2      LEN 1   D#2     LEN 2   F2      LEN 1  
+      G2      END    
+    pattern 0x3888:
+      INS 2   LEN 2   D#2     INS 4   LEN 1   D#3     LEN 2   D#3     LEN 1   D#3     LEN 2   D#3    
+      LEN 1   D#3     LEN 2   D#3     LEN 1   D#3     INS 2   LEN 6   D#2     INS 1   E2      INS 2  
+      F2      INS 1   C2      INS 2   G2      INS 1   G2      INS 2   G#2     INS 1   E2      INS 2  
+      LEN 4   C3      END    
+    pattern 0x38AF:
+      LEN 2   ---     INS 1   LEN 6   G2      INS 2   F2      INS 1   G1      INS 2   D#2     INS 1  
+      E2      INS 2   F2      INS 1   LEN 3   C2      INS 2   LEN 23  F2      END    
+  voice 1: order list 0x36E5
+    0x36E5: pattern 0x38C5
+    0x36E7: pattern 0x38E8
+    0x36E9: pattern 0x391E
+    0x36EB: pattern 0x3960
+    0x36ED: pattern 0x39A3
+    0x36EF: pattern 0x39DA
+    0x36F1: pattern 0x39F2
+    0x36F3: pattern 0x3A17
+    0x36F5: 0000 -> loop to 0x36E5
+    pattern 0x38C5:
+      INS 6   LEN 6   C2      LEN 1   C2      LEN 5   E2      D2      LEN 1   E2      LEN 6   C2     
+      E2      LEN 1   E2      LEN 5   G2      F2      LEN 1   G2      LEN 6   E2      A2      LEN 1  
+      G2      LEN 4   E2      LEN 1   C2      LEN 2   D2      LEN 1   E2      D2      END    
+    pattern 0x38E8:
+      LEN 1   ---     INS 6   C2      LEN 6   A1      C2      LEN 1   C2      LEN 5   E2      D2     
+      LEN 1   E2      LEN 2   C2      INS 2   LEN 1   D#2     LEN 2   D#2     LEN 1   D#2     LEN 2  
+      D#2     LEN 1   D#2     LEN 2   D#2     LEN 1   D#2     LEN 3   D#2     INS 6   C3      LEN 1  
+      C3      LEN 4   E3      LEN 1   C3      LEN 2   D3      LEN 1   C3      LEN 2   D3      LEN 1  
+      E3      LEN 6   C3      LEN 2   E3      END    
+    pattern 0x391E:
+      LEN 1   ---     INS 6   LEN 3   E3      LEN 1   E3      LEN 4   G3      LEN 1   E3      LEN 2  
+      F3      LEN 1   E3      LEN 2   F3      LEN 1   G3      LEN 3   E3      LEN 1   C3      LEN 2  
+      C3      LEN 3   A3      A3      LEN 1   G3      LEN 4   E3      LEN 1   C3      LEN 2   D3     
+      LEN 1   E3      LEN 2   D3      LEN 1   C3      LEN 3   A2      LEN 2   G2      LEN 1   A2     
+      LEN 3   C3      C3      LEN 1   C3      LEN 4   E3      LEN 1   C3      LEN 2   D3      LEN 1  
+      C3      LEN 2   D3      LEN 1   E3      END    
+    pattern 0x3960:
+      INS 6   LEN 3   C3      INS 5   D3      INS 1   C2      LEN 2   C2      LEN 1   C2      LEN 3  
+      C2      LEN 2   D#2     LEN 1   D2      LEN 2   D2      LEN 1   C2      LEN 2   C2      LEN 1  
+      B1      LEN 3   C2      INS 5   D3      INS 6   C4      LEN 2   C4      LEN 1   C4      LEN 3  
+      C4      LEN 2   D#4     LEN 1   D4      LEN 2   D4      LEN 1   C4      LEN 2   C4      LEN 1  
+      B3      LEN 3   C4      INS 5   D3      INS 4   F2      INS 3   LEN 2   A2      INS 4   LEN 1  
+      G2      LEN 3   G2      INS 3   LEN 1   A2      END    
+    pattern 0x39A3:
+      LEN 2   ---     INS 2   LEN 3   D#2     LEN 2   A#2     LEN 1   G2      LEN 3   G#2     INS 5  
+      F3      INS 1   C2      LEN 2   F2      LEN 1   A#2     LEN 3   A#2     LEN 2   A2      LEN 1  
+      G2      LEN 3   F2      LEN 2   E2      LEN 1   F2      LEN 3   G2      INS 5   D3      INS 2  
+      LEN 6   D#1     LEN 1   D#1     LEN 5   G1      LEN 2   F1      LEN 1   D#1     LEN 2   F1     
+      LEN 1   G1      LEN 6   D#1     LEN 2   G1      END    
+    pattern 0x39DA:
+      LEN 1   ---     INS 2   LEN 3   G1      LEN 1   G1      LEN 5   A#1     LEN 6   G#1     G1     
+      C2      A#1     F1      C1      D#1     LEN 1   D#1     LEN 5   G1      LEN 6   F1      END    
+    pattern 0x39F2:
+      INS 2   LEN 2   D#1     INS 3   LEN 1   F2      F#2     G2      F2      F#2     G2      F2     
+      F#2     G2      F2      INS 6   LEN 3   C2      C3      E2      E3      D2      D3      C2     
+      C3      E2      E3      G2      G3      F2      F3      E2      E3      A2      LEN 1   A3     
+      END    
+    pattern 0x3A17:
+      LEN 2   ---     INS 6   LEN 3   G2      G3      D2      D3      G1      G2      C2      C3     
+      E2      E3      D2      D3      C2      INS 2   LEN 23  G2      END    
+  voice 2: order list 0x36F9
+    0x36F9: pattern 0x3A2C
+    0x36FB: pattern 0x3A46
+    0x36FD: pattern 0x3A71
+    0x36FF: pattern 0x3AA9
+    0x3701: pattern 0x3ABD
+    0x3703: pattern 0x3AEF
+    0x3705: pattern 0x3B17
+    0x3707: pattern 0x3B47
+    0x3709: 0000 -> loop to 0x36F9
+    pattern 0x3A2C:
+      INS 3   LEN 3   A2      F2      A2      F2      A2      F2      A2      F2      A2      F2     
+      A2      F2      A2      F2      A2      F2      A2      F2      A2      F2      A2      LEN 1  
+      F2      END    
+    pattern 0x3A46:
+      LEN 2   ---     INS 3   LEN 3   A2      F2      A2      F2      A2      F2      A2      F2     
+      LEN 2   A2      LEN 1   F2      F#2     G2      F2      F#2     G2      F2      F#2     G2     
+      F2      INS 6   LEN 3   C3      INS 4   F2      F2      F2      F2      F2      LEN 2   F2     
+      LEN 1   F2      F2      LEN 2   F2      F2      END    
+    pattern 0x3A71:
+      LEN 1   ---     INS 4   LEN 3   F2      F2      LEN 1   F2      F2      F2      LEN 3   F2     
+      F2      F2      LEN 1   F2      F2      E2      LEN 3   F2      F2      LEN 5   F2      LEN 1  
+      F2      LEN 2   F2      LEN 1   F2      LEN 2   F2      LEN 1   F2      LEN 3   F2      LEN 2  
+      F2      LEN 1   F2      LEN 3   F2      F2      F2      LEN 1   F2      F2      F2      LEN 2  
+      F2      LEN 1   F2      LEN 2   F2      LEN 1   F2      END    
+    pattern 0x3AA9:
+      INS 4   LEN 3   F2      INS 5   LEN 24  D3      LEN 3   D3      INS 3   A2      F#2     A2     
+      F#2     A2      F#2     A2      INS 5   LEN 13  D3      END    
+    pattern 0x3ABD:
+      LEN 2   ---     INS 3   LEN 3   F#2     A2      F#2     INS 4   F2      INS 6   C4      LEN 2  
+      C4      LEN 1   C4      LEN 3   C4      LEN 2   C4      LEN 1   C4      LEN 3   C4      LEN 2  
+      C4      LEN 1   C4      LEN 3   C4      INS 4   F2      F2      INS 3   F#2     INS 4   F2     
+      INS 3   F#2     INS 4   F2      INS 3   F#2     INS 4   F2      INS 3   F#2     INS 4   LEN 2  
+      F2      END    
+    pattern 0x3AEF:
+      LEN 1   ---     INS 3   LEN 3   F#2     INS 4   F2      INS 3   F#2     INS 4   F2      INS 3  
+      F#2     INS 4   F2      INS 3   F#2     INS 4   F2      INS 6   LEN 6   A3      G3      D3     
+      C3      LEN 3   C3      LEN 1   C3      LEN 5   E3      LEN 2   D3      LEN 1   C3      LEN 2  
+      D3      LEN 1   E3      END    
+    pattern 0x3B17:
+      INS 6   LEN 2   C3      INS 2   LEN 3   D#1     D#1     LEN 4   D#1     INS 3   LEN 3   G2     
+      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2     
+      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2     
+      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2      INS 4   LEN 1   G2      END    
+    pattern 0x3B47:
+      LEN 2   ---     INS 3   LEN 3   G2      INS 4   G2      INS 3   G2      INS 4   G2      INS 3  
+      G2      INS 4   G2      INS 3   G2      INS 4   G2      INS 3   G2      INS 4   G2      INS 3  
+      G2      INS 4   G2      INS 3   G2      INS 2   LEN 23  E2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x3B68: EE EE 28 18 21 22 00 00 0C 07 7F 00 00 00 00 00
+     2 @0x3B78: 39 59 01 03 41 43 03 03 F6 06 77 00 00 00 00 00
+     3 @0x3B88: A9 99 03 08 01 01 02 00 18 0E 7F 00 00 00 00 00
+     4 @0x3B98: E4 F5 06 07 00 06 02 00 E8 0F 7F 00 00 00 00 00
+     5 @0x3BA8: 99 69 05 01 00 00 00 00 00 08 60 00 00 00 00 00
+     6 @0x3BB8: 99 59 09 02 01 01 03 03 00 04 7F 00 00 00 00 00
+
+==============================================================================
+Tune 12: Tim1   header 0x3BC8  word0=0x4000  instruments 0x3E50  speed 9 ticks/row  3 voices
+  voice 0: order list 0x3BD4
+    0x3BD4: pattern 0x3C34
+    0x3BD6: pattern 0x3C34
+    0x3BD8: pattern 0x3C66
+    0x3BDA: pattern 0x3C66
+    0x3BDC: pattern 0x3C9B
+    0x3BDE: pattern 0x3C9B
+    0x3BE0: pattern 0x3C34
+    0x3BE2: pattern 0x3C34
+    0x3BE4: pattern 0x3C66
+    0x3BE6: pattern 0x3C66
+    0x3BE8: pattern 0x3C9B
+    0x3BEA: pattern 0x3C9B
+    0x3BEC: pattern 0x3CD1
+    0x3BEE: pattern 0x3CD1
+    0x3BF0: 0000 -> loop to 0x3BD4
+    pattern 0x3C34:
+      INS 9   LEN 2   A2      A2      INS 15  B2      INS 9   A2      A2      A2      INS 15  B2     
+      INS 9   G#2     A2      A2      INS 15  B2      INS 9   A2      A2      A2      INS 15  B2     
+      INS 9   G#2     F#2     F#2     INS 15  B2      INS 9   F#2     F#2     F#2     INS 15  B2     
+      INS 9   E2      F#2     F#2     INS 15  B2      INS 9   F#2     F#2     F#2     INS 15  B2     
+      B2      END    
+    pattern 0x3C66:
+      INS 9   LEN 2   D3      D3      INS 15  B2      INS 9   D3      D3      D3      INS 15  B2     
+      INS 9   C#3     D3      D3      INS 15  B2      INS 9   D3      D3      D3      INS 15  B2     
+      INS 9   F#2     G2      G2      INS 15  B2      INS 9   G2      G2      G2      INS 15  B2     
+      INS 9   B2      A2      A2      INS 15  B2      INS 9   A2      A2      A2      INS 15  LEN 1  
+      B2      B2      LEN 2   B2      END    
+    pattern 0x3C9B:
+      INS 9   LEN 2   A2      A2      INS 15  C#3     INS 9   E2      LEN 4   A2      INS 15  LEN 2  
+      C#3     INS 9   E2      A2      A2      INS 15  C#3     INS 9   E2      LEN 4   A2      INS 15 
+      LEN 2   C#3     INS 9   C#3     D3      D3      INS 15  C#3     INS 9   F#2     LEN 4   D2     
+      INS 15  LEN 2   C#3     INS 9   C#3     D3      D3      INS 15  C#3     INS 9   C#3     D3     
+      A2      INS 15  C#3     INS 9   G#2     END    
+    pattern 0x3CD1:
+      INS 9   LEN 2   E2      E2      INS 15  B2      INS 9   D2      E2      E2      INS 15  B2     
+      INS 9   G#2     E2      E2      INS 15  B2      INS 9   D2      E2      E2      INS 15  B2     
+      INS 9   G#2     A2      A2      INS 15  B2      INS 9   E2      A2      A2      INS 15  B2     
+      INS 9   C#3     A2      A2      INS 15  B2      INS 9   E2      A2      A2      INS 15  LEN 1  
+      B2      B2      LEN 2   B2      END    
+  voice 1: order list 0x3BF4
+    0x3BF4: pattern 0x3D06
+    0x3BF6: pattern 0x3D06
+    0x3BF8: pattern 0x3D29
+    0x3BFA: pattern 0x3D29
+    0x3BFC: pattern 0x3D4B
+    0x3BFE: pattern 0x3D4B
+    0x3C00: pattern 0x3D06
+    0x3C02: pattern 0x3D06
+    0x3C04: pattern 0x3D29
+    0x3C06: pattern 0x3D29
+    0x3C08: pattern 0x3D4B
+    0x3C0A: pattern 0x3D4B
+    0x3C0C: pattern 0x3D8E
+    0x3C0E: pattern 0x3D8E
+    0x3C10: 0000 -> loop to 0x3BF4
+    pattern 0x3D06:
+      INS 4   LEN 2   F2      G2      A2      G2      F2      G2      A2      G2      F2      G2     
+      A2      G2      F2      A2      G2      F2      D2      E2      F2      E2      D2      E2     
+      F2      E2      D2      E2      F2      D2      A2      G2      F2      G2      END    
+    pattern 0x3D29:
+      INS 11  LEN 2   C#2     B1      C#2     E2      C#2     B1      C#2     E2      LEN 6   A2     
+      LEN 2   A2      A2      G#2     C#2     LEN 8   D2      LEN 2   D2      D2      C#2     A1     
+      C#2     LEN 6   B1      LEN 2   B1      C#2     B1      C#2     B1      END    
+    pattern 0x3D4B:
+      INS 4   LEN 1   F2      A2      C3      A2      F3      C3      A2      C3      F2      A2     
+      C3      A2      F3      C3      A2      C3      F2      A2      C3      A2      F3      C3     
+      A2      C3      F2      A2      C3      A2      F3      C3      A2      C3      A#2     D3     
+      F3      D3      A#3     F3      D3      F3      A#2     D3      F3      D3      A#3     F3     
+      D3      F3      A#2     D3      F3      D3      A#3     F3      D3      F3      A#2     D3     
+      F3      D3      A#3     F3      D3      F3      END    
+    pattern 0x3D8E:
+      INS 11  LEN 2   F#3     F#3     E3      E3      D#3     D#3     C#3     C#3     B2      B2     
+      A2      A2      G#2     G#2     F#2     F#2     E3      E3      D3      D3      C#3     C#3    
+      B2      B2      A2      A2      G#2     G#2     F#2     F#2     E2      E2      END    
+  voice 2: order list 0x3C14
+    0x3C14: pattern 0x3DB1
+    0x3C16: pattern 0x3DB1
+    0x3C18: pattern 0x3DCE
+    0x3C1A: pattern 0x3DCE
+    0x3C1C: pattern 0x3DEF
+    0x3C1E: pattern 0x3DEF
+    0x3C20: pattern 0x3DB1
+    0x3C22: pattern 0x3DB1
+    0x3C24: pattern 0x3DCE
+    0x3C26: pattern 0x3DCE
+    0x3C28: pattern 0x3DEF
+    0x3C2A: pattern 0x3DEF
+    0x3C2C: pattern 0x3E0D
+    0x3C2E: pattern 0x3E0D
+    0x3C30: 0000 -> loop to 0x3C14
+    pattern 0x3DB1:
+      INS 11  LEN 2   G#2     F#2     LEN 6   G#2     LEN 2   G#2     B2      LEN 4   C#3     LEN 2  
+      C#3     B2      C#3     B2      G#2     B2      LEN 20  G#2     LEN 2   G#2     B2      G#2    
+      B2      G#2     B2      C#3     END    
+    pattern 0x3DCE:
+      INS 3   LEN 2   D3      D3      C3      LEN 8   D3      LEN 2   C3      D3      D3      C3     
+      D3      F3      D3      C3      D3      A#2     A#2     A2      LEN 8   A#2     LEN 2   A#2    
+      C3      C3      D3      C3      D3      C3      D3      F3      END    
+    pattern 0x3DEF:
+      INS 3   LEN 2   A#2     A2      LEN 4   F2      A#2     LEN 2   A2      LEN 4   F2      LEN 2  
+      A#2     A2      F2      A#2     A2      F2      G2      LEN 18  F2      LEN 2   A#2     A#2    
+      A2      A#2     A2      F2      G2      END    
+    pattern 0x3E0D:
+      INS 4   LEN 1   C4      B3      C4      A3      C4      G3      C4      F3      C4      B3     
+      C4      A3      C4      G3      C4      F3      C4      B3      C4      A3      C4      G3     
+      C4      F3      C4      B3      C4      A3      C4      G3      C4      F3      A3      G3     
+      A3      F3      A3      D3      A3      C3      A3      G3      A3      F3      A3      D3     
+      A3      C3      A3      G3      A3      F3      A3      D3      A3      C3      A3      G3     
+      A3      F3      A3      D3      A3      C3      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     3 @0x3E70: E9 E9 03 04 01 08 01 00 04 02 6A 00 00 00 00 00
+     4 @0x3E80: D9 E9 05 04 01 01 00 00 10 05 70 00 00 00 00 00
+     9 @0x3ED0: E9 E9 05 02 01 01 01 00 F4 06 72 00 00 00 00 00
+    11 @0x3EF0: E9 E9 05 05 01 01 02 02 11 01 7F 00 00 00 00 00
+    15 @0x3F30: E4 F5 06 07 00 06 02 00 E0 0F 7F 00 00 00 00 00
+
+==============================================================================
+Tune 13: Tim2   header 0x3F40  word0=0x4000  instruments 0x4103  speed 9 ticks/row  3 voices
+  voice 0: order list 0x3F4C
+    0x3F4C: pattern 0x3F82
+    0x3F4E: pattern 0x3FAD
+    0x3F50: pattern 0x3FAD
+    0x3F52: pattern 0x4013
+    0x3F54: pattern 0x4013
+    0x3F56: pattern 0x3FD4
+    0x3F58: pattern 0x3FD4
+    0x3F5A: 0000 -> loop to 0x3F4C
+    pattern 0x3F82:
+      INS 2   LEN 4   C2      INS 6   B2      INS 2   F2      INS 6   B2      INS 2   G2      INS 6  
+      B2      INS 2   F2      INS 6   LEN 2   B2      B2      INS 2   LEN 4   C2      INS 6   B2     
+      INS 2   F2      INS 6   B2      INS 2   G2      INS 6   B2      INS 2   LEN 2   F2      INS 1  
+      G2      LEN 1   G2      G2      LEN 2   G2      END    
+    pattern 0x3FAD:
+      INS 2   LEN 4   C2      INS 1   G2      INS 2   F2      INS 1   G2      INS 2   G2      INS 1  
+      G2      INS 2   F2      INS 1   LEN 2   G2      G2      INS 2   LEN 4   C2      INS 1   G2     
+      INS 2   F2      INS 1   G2      INS 2   G2      INS 1   G2      INS 2   F2      INS 1   LEN 2  
+      G2      G2      END    
+    pattern 0x4013:
+      INS 3   LEN 2   F#2     E2      INS 1   G2      INS 3   F#2     LEN 4   E2      INS 1   LEN 2  
+      G2      INS 3   D2      C#2     D2      INS 1   G2      INS 3   A2      A2      G2      INS 1  
+      LEN 4   G2      INS 3   LEN 2   F#2     E2      INS 1   G2      INS 3   F#2     E2      F#2    
+      INS 1   LEN 6   G2      INS 3   LEN 2   D3      INS 1   G2      INS 3   B2      A2      B2     
+      INS 1   G2      G2      END    
+    pattern 0x3FD4:
+      INS 3   LEN 2   G2      F2      INS 1   G2      INS 3   F2      LEN 1   G2      F2      LEN 2  
+      G2      INS 1   G2      INS 3   A#2     G2      G#2     INS 1   G2      INS 3   G2      G#2    
+      F2      INS 1   G2      G2      INS 3   LEN 1   A#2     G2      LEN 2   A#2     INS 1   G2     
+      INS 3   LEN 1   D#3     D#3     LEN 2   C3      G#2     INS 1   G2      INS 3   C3      LEN 4  
+      A#2     INS 1   LEN 2   G2      INS 3   LEN 1   A#2     A#2     LEN 2   G#2     F2      INS 1  
+      G2      G2      END    
+  voice 1: order list 0x3F5E
+    0x3F5E: pattern 0x4047
+    0x3F60: pattern 0x4047
+    0x3F62: pattern 0x4047
+    0x3F64: pattern 0x4047
+    0x3F66: pattern 0x4047
+    0x3F68: pattern 0x406A
+    0x3F6A: pattern 0x406A
+    0x3F6C: 0000 -> loop to 0x3F5E
+    pattern 0x4047:
+      INS 4   LEN 2   D1      D1      D2      D1      G1      G1      G2      G1      A1      A1     
+      A2      A1      G1      G1      G2      G1      D1      D1      D2      D1      G1      G1     
+      G2      G1      A1      A1      A2      A1      G1      G1      G2      G1      END    
+    pattern 0x406A:
+      INS 4   LEN 2   D#1     D#1     D#2     D#1     G#1     G#1     G#2     G#1     A#1     A#1    
+      A#2     A#1     G#1     G#1     G#2     G#1     D#1     D#1     D#2     D#1     G#1     G#1    
+      G#2     G#1     A#1     A#1     A#2     A#1     G#1     G#1     G#2     G#1     END    
+  voice 2: order list 0x3F70
+    0x3F70: pattern 0x408D
+    0x3F72: pattern 0x40AC
+    0x3F74: pattern 0x40AC
+    0x3F76: pattern 0x40DA
+    0x3F78: pattern 0x40DA
+    0x3F7A: pattern 0x40BB
+    0x3F7C: pattern 0x40BB
+    0x3F7E: 0000 -> loop to 0x3F70
+    pattern 0x408D:
+      INS 3   LEN 2   F#2     G2      A2      LEN 10  D3      LEN 2   F#3     G3      F#3     D3     
+      B2      A2      G2      E2      F#2     G2      A2      LEN 18  D3      LEN 1   F#3     G3     
+      F#3     D3      B2      D3      A2      G2      END    
+    pattern 0x40AC:
+      INS 5   LEN 8   F#2     D2      LEN 12  E2      LEN 2   F#2     G2      LEN 8   F#2     D2     
+      LEN 16  E2      END    
+    pattern 0x40DA:
+      INS 5   LEN 2   F#3     G3      LEN 4   F#3     LEN 2   F#3     G3      LEN 4   F#3     LEN 2  
+      E3      F#3     LEN 4   E3      LEN 2   C#3     D3      E3      A3      F#3     G3      LEN 4  
+      F#3     LEN 2   F#3     G3      LEN 4   F#3     LEN 2   E3      F#3     LEN 4   E3      LEN 2  
+      C#3     D3      E3      C#3     END    
+    pattern 0x40BB:
+      INS 5   LEN 8   D#3     LEN 6   D#3     LEN 2   D#3     LEN 3   D3      D3      LEN 2   D#3    
+      LEN 3   F3      D#3     LEN 2   D3      LEN 14  D#3     LEN 2   G#3     LEN 4   G3      LEN 2  
+      D#3     D#3     D3      D#3     F3      D3      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x4103: E4 F5 06 07 00 06 02 00 D8 0F 7F 00 00 00 00 00
+     2 @0x4113: E9 E9 06 04 01 01 00 00 0E 09 86 00 00 00 00 00
+     3 @0x4123: E9 E9 05 05 01 01 02 02 02 01 7F 00 00 00 00 00
+     4 @0x4133: E9 E9 05 05 01 01 02 02 F6 01 7F 00 00 00 00 00
+     5 @0x4143: D9 B9 04 06 06 08 02 00 F6 0A 77 00 00 00 00 00
+     6 @0x4153: A9 99 03 08 01 01 02 00 1A 0E 7F 00 00 00 00 00
+
+==============================================================================
+Tune 14: Tim3   header 0x4173  word0=0x4000  instruments 0x4337  speed 9 ticks/row  3 voices
+  voice 0: order list 0x417F
+    0x417F: pattern 0x41C7
+    0x4181: pattern 0x41C7
+    0x4183: pattern 0x41F5
+    0x4185: pattern 0x41F5
+    0x4187: pattern 0x41C7
+    0x4189: pattern 0x4227
+    0x418B: pattern 0x41C7
+    0x418D: pattern 0x4227
+    0x418F: pattern 0x41F5
+    0x4191: pattern 0x41F5
+    0x4193: 0000 -> loop to 0x417F
+    pattern 0x41C7:
+      INS 2   LEN 4   B2      INS 3   B2      INS 2   B2      INS 3   LEN 2   B2      INS 2   LEN 4  
+      B2      LEN 2   B2      INS 3   B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2  
+      B2      INS 3   B2      INS 2   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   B2      INS 2   B2      LEN 4   B2      INS 3   B2      END    
+    pattern 0x41F5:
+      INS 2   LEN 4   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3   B2      INS 2  
+      LEN 4   B2      LEN 2   B2      INS 3   B2      INS 2   B2      LEN 4   B2      INS 3   B2     
+      INS 2   B2      INS 3   B2      INS 2   LEN 2   B2      B2      INS 3   B2      INS 2   LEN 4  
+      B2      LEN 2   B2      INS 3   B2      INS 2   B2      LEN 4   B2      INS 3   LEN 2   B2     
+      B2      END    
+    pattern 0x4227:
+      INS 2   LEN 4   B2      INS 3   B2      INS 2   B2      INS 3   LEN 2   B2      INS 2   LEN 4  
+      B2      LEN 2   B2      INS 3   B2      INS 2   B2      LEN 4   B2      INS 3   B2      INS 2  
+      B2      INS 3   B2      INS 2   B2      INS 3   LEN 2   B2      INS 2   LEN 4   B2      LEN 2  
+      B2      INS 3   B2      INS 2   B2      B2      INS 3   C3      C3      C3      END    
+  voice 1: order list 0x4197
+    0x4197: pattern 0x4256
+    0x4199: pattern 0x4256
+    0x419B: pattern 0x4278
+    0x419D: pattern 0x4278
+    0x419F: pattern 0x4256
+    0x41A1: pattern 0x4256
+    0x41A3: pattern 0x4256
+    0x41A5: pattern 0x4256
+    0x41A7: pattern 0x4278
+    0x41A9: pattern 0x4278
+    0x41AB: 0000 -> loop to 0x4197
+    pattern 0x4256:
+      INS 1   LEN 4   E2      E3      A2      LEN 2   C#3     LEN 4   B2      LEN 2   B2      C#3    
+      B2      C#3     B2      C#3     E3      LEN 4   E2      E3      A2      LEN 2   C#3     LEN 4  
+      B2      LEN 2   B2      C#3     B2      C#3     B2      G#2     F#2     END    
+    pattern 0x4278:
+      INS 1   LEN 2   A2      A2      A2      G#2     A2      G#2     A2      A#2     B2      B2     
+      B2      B2      B2      C#3     D#3     E3      A2      A2      A2      G#2     A2      G#2    
+      A2      A#2     B2      B2      B2      B2      B2      A2      G#2     F#2     END    
+  voice 2: order list 0x41AF
+    0x41AF: pattern 0x429B
+    0x41B1: pattern 0x429B
+    0x41B3: pattern 0x42D0
+    0x41B5: pattern 0x42D0
+    0x41B7: pattern 0x42F2
+    0x41B9: pattern 0x431C
+    0x41BB: pattern 0x42F2
+    0x41BD: pattern 0x431C
+    0x41BF: pattern 0x42D0
+    0x41C1: pattern 0x42D0
+    0x41C3: 0000 -> loop to 0x41AF
+    pattern 0x429B:
+      INS 4   LEN 1   D#2     D#2     F#2     D#2     D#2     D#2     F#2     D#2     D#2     D#2    
+      G#2     G#2     F#2     G#2     LEN 10  C#2     LEN 2   B2      B2      G#2     F#2     LEN 1  
+      F#2     F#2     D#2     G#2     LEN 2   F#2     LEN 1   D#2     E2      F#2     F#2     D#2    
+      G#2     LEN 2   F#2     LEN 1   E2      D#2     LEN 8   C#2     LEN 2   D#3     D#3     LEN 1  
+      C#3     B2      G#2     F#2     END    
+    pattern 0x42D0:
+      INS 4   LEN 2   E2      F#2     G#2     F#2     B2      A#2     E2      LEN 4   F#2     LEN 2  
+      F#2     E2      F#2     E2      D#2     C#2     LEN 10  B1      LEN 2   F#2     F#2     G#2    
+      A#2     F#2     F#2     G#2     A#2     B2      A#2     G#2     F#2     END    
+    pattern 0x42F2:
+      INS 4   LEN 4   D#2     INS 5   LEN 2   G#2     G#2     G#2     F#2     E2      LEN 4   D#2    
+      INS 4   LEN 2   F#2     F#2     D#2     LEN 4   C#2     LEN 2   D#2     E2      LEN 8   D#2    
+      INS 5   LEN 2   E3      E3      C#3     LEN 4   B2      INS 4   LEN 2   F#2     F#2     F#2    
+      LEN 4   B2      LEN 2   A#2     B2      END    
+    pattern 0x431C:
+      LEN 8   ---     INS 5   LEN 1   B2      C#3     LEN 2   B2      LEN 1   B2      C#3     LEN 4  
+      B2      INS 4   LEN 2   C#2     C#2     D#2     LEN 4   E2      LEN 2   D#2     C#2     LEN 16 
+      B1      F#1     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x4337: E9 E9 05 02 01 01 01 00 F6 06 72 00 00 00 00 00
+     2 @0x4347: A8 D6 09 06 00 00 01 01 F8 00 7F 00 00 00 00 00
+     3 @0x4357: E4 F5 06 07 00 06 02 00 E4 0F 7F 00 00 00 00 00
+     4 @0x4367: EA E9 05 05 01 01 02 02 13 01 7F 00 00 00 00 00
+     5 @0x4377: 99 99 06 07 01 01 02 02 0E 05 7F 00 00 00 00 00
+
+==============================================================================
+Tune 15: Tim4   header 0x4387  word0=0x4000  instruments 0x4677  speed 9 ticks/row  3 voices
+  voice 0: order list 0x4393
+    0x4393: pattern 0x43E7
+    0x4395: pattern 0x442D
+    0x4397: pattern 0x43E7
+    0x4399: pattern 0x440A
+    0x439B: pattern 0x4450
+    0x439D: pattern 0x4450
+    0x439F: pattern 0x4473
+    0x43A1: pattern 0x442D
+    0x43A3: pattern 0x4473
+    0x43A5: pattern 0x440A
+    0x43A7: pattern 0x4450
+    0x43A9: pattern 0x4450
+    0x43AB: 0000 -> loop to 0x4393
+    pattern 0x43E7:
+      INS 3   LEN 2   F2      F2      A2      A2      F2      F2      C2      E2      F2      F2     
+      A2      A2      F2      F2      C2      E2      F2      F2      A2      A2      F2      F2     
+      C2      E2      F2      F2      A2      A2      F2      F2      C2      E2      END    
+    pattern 0x442D:
+      INS 3   LEN 2   C3      C3      E3      E3      C3      C3      G2      B2      C3      C3     
+      E3      E3      C3      C3      G2      B2      C3      C3      E3      E3      C3      C3     
+      G2      B2      C3      C3      E3      E3      C3      C3      G2      B2      END    
+    pattern 0x440A:
+      INS 3   LEN 2   C3      C3      E3      E3      C3      C3      G2      B2      C3      C3     
+      E3      E3      C3      C3      G2      B2      F2      F2      A2      A2      F2      F2     
+      C2      E2      F2      F2      A2      A2      F2      F2      C2      E2      END    
+    pattern 0x4450:
+      INS 3   LEN 2   F2      F2      F3      F2      F2      F2      F3      F2      F2      F2     
+      F3      F2      F2      F2      F3      F2      A#2     A#2     A#3     A#2     A#2     A#2    
+      A#3     A#2     C2      C2      C3      C2      C2      C2      C3      C2      END    
+    pattern 0x4473:
+      INS 3   LEN 2   F2      F2      A2      A2      F2      F2      C2      E2      F2      F2     
+      A2      A2      F2      F2      C2      E2      F2      F2      A2      A2      F2      F2     
+      C2      E2      F2      F2      A2      A2      F2      F2      C2      E2      END    
+  voice 1: order list 0x43AF
+    0x43AF: pattern 0x4496
+    0x43B1: pattern 0x4516
+    0x43B3: pattern 0x4496
+    0x43B5: pattern 0x44D6
+    0x43B7: pattern 0x4557
+    0x43B9: pattern 0x4557
+    0x43BB: pattern 0x4597
+    0x43BD: pattern 0x4516
+    0x43BF: pattern 0x4597
+    0x43C1: pattern 0x44D6
+    0x43C3: pattern 0x4557
+    0x43C5: pattern 0x4557
+    0x43C7: 0000 -> loop to 0x43AF
+    pattern 0x4496:
+      INS 1   LEN 2   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1  
+      B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1  
+      B2      INS 4   G3      INS 1   B2      INS 2   B2      INS 1   B2      B2      INS 4   G3     
+      INS 2   B2      INS 1   B2      INS 5   F2      INS 1   B2      INS 2   B2      INS 4   G3     
+      INS 1   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1   B2     
+      INS 2   B2      B2      END    
+    pattern 0x4516:
+      INS 1   LEN 2   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1  
+      B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1  
+      B2      INS 4   G3      INS 1   B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 4  
+      G3      INS 2   B2      INS 1   B2      INS 5   G#2     INS 1   B2      INS 2   B2      INS 4  
+      G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1  
+      B2      INS 2   B2      B2      END    
+    pattern 0x44D6:
+      INS 1   LEN 2   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 5   G#2     INS 1  
+      B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 5   C3      INS 2   B2      INS 1  
+      B2      INS 5   D#2     INS 1   B2      INS 2   B2      INS 5   F#2     INS 1   B2      B2     
+      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1   B2     
+      INS 5   C#3     INS 1   B2      INS 2   B2      INS 5   F2      INS 1   B2      INS 5   D#2    
+      INS 2   B2      B2      END    
+    pattern 0x4557:
+      INS 1   LEN 2   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1  
+      B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1  
+      B2      INS 4   G3      INS 1   B2      INS 2   B2      INS 1   B2      B2      INS 4   G3     
+      INS 2   B2      INS 1   B2      INS 4   G3      INS 1   B2      INS 2   B2      INS 4   G3     
+      INS 1   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1   B2     
+      INS 2   B2      B2      END    
+    pattern 0x4597:
+      INS 1   LEN 2   B2      INS 4   G3      INS 2   B2      INS 1   B2      INS 4   G3      INS 1  
+      B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 5   G#2     INS 2   B2      INS 1  
+      B2      INS 5   A#2     INS 1   B2      INS 2   B2      INS 1   B2      B2      INS 5   G#2    
+      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3      INS 2   B2      INS 1   B2     
+      INS 4   G3      INS 1   B2      INS 2   B2      INS 4   G3      INS 1   B2      INS 4   G3     
+      INS 2   B2      B2      END    
+  voice 2: order list 0x43CB
+    0x43CB: pattern 0x45D7
+    0x43CD: pattern 0x4613
+    0x43CF: pattern 0x45D7
+    0x43D1: pattern 0x45F6
+    0x43D3: pattern 0x4634
+    0x43D5: pattern 0x4634
+    0x43D7: pattern 0x465A
+    0x43D9: pattern 0x4613
+    0x43DB: pattern 0x465A
+    0x43DD: pattern 0x45F6
+    0x43DF: pattern 0x4634
+    0x43E1: pattern 0x4634
+    0x43E3: 0000 -> loop to 0x43CB
+    pattern 0x45D7:
+      INS 5   LEN 4   G#2     LEN 2   G#2     LEN 12  F2      LEN 2   F2      G#2     F2      A#2    
+      C3      A#2     F2      LEN 4   G#2     LEN 2   G#2     F2      LEN 10  C#3     LEN 2   F2     
+      G#2     F2      C#3     C3      A#2     F2      END    
+    pattern 0x4613:
+      INS 5   LEN 4   F#2     LEN 2   F#2     LEN 10  D#2     LEN 2   F#2     F#2     F2      F#2    
+      G#2     F#2     F2      D#2     LEN 4   F#2     LEN 2   F#2     D#2     LEN 8   C3      LEN 2  
+      F#2     F#2     F2      F#2     G#2     F#2     F2      D#2     END    
+    pattern 0x45F6:
+      INS 5   LEN 4   F#2     LEN 2   F#2     D#2     LEN 8   C3      LEN 2   F#2     F#2     F2     
+      F#2     G#2     F#2     F2      D#2     LEN 16  C#2     LEN 2   F3      C#3     C3      A#2    
+      G#2     F#2     F2      D#2     END    
+    pattern 0x4634:
+      LEN 1   ---     INS 3   LEN 2   F3      F2      F2      F2      F3      F2      F2      F2     
+      F3      F2      F2      F2      F3      F2      F2      F2      A#3     A#2     A#2     A#2    
+      A#3     A#2     A#2     A#3     C3      C2      C2      C2      C3      C2      C2      LEN 1  
+      C3      END    
+    pattern 0x465A:
+      INS 5   LEN 4   F3      LEN 2   C#3     LEN 12  G#2     LEN 2   F3      D#3     F3      F#3    
+      F3      D#3     C#3     F3      F3      C#3     LEN 12  G#2     LEN 2   F3      F3      D#3    
+      C#3     C3      A#2     G#2     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x4677: A8 D6 09 06 00 00 01 01 F8 00 7F 00 00 00 00 00
+     2 @0x4687: E4 F5 06 07 00 06 02 00 E0 0F 7F 00 00 00 00 00
+     3 @0x4697: 99 99 04 04 00 00 01 01 02 01 7F 00 00 00 00 00
+     4 @0x46A7: A9 99 03 08 01 01 02 00 19 0E 7F 00 00 00 00 00
+     5 @0x46B7: E9 E9 03 04 01 08 01 00 06 02 6A 00 00 00 00 00
+
+==============================================================================
+Tune 16: Tim5   header 0x46C7  word0=0x4000  instruments 0x493B  speed 9 ticks/row  3 voices
+  voice 0: order list 0x46D3
+    0x46D3: pattern 0x4721
+    0x46D5: pattern 0x4764
+    0x46D7: pattern 0x4764
+    0x46D9: pattern 0x47CA
+    0x46DB: pattern 0x47CA
+    0x46DD: pattern 0x4764
+    0x46DF: pattern 0x4764
+    0x46E1: pattern 0x47CA
+    0x46E3: pattern 0x47CA
+    0x46E5: pattern 0x47A7
+    0x46E7: pattern 0x47A7
+    0x46E9: 0000 -> loop to 0x46D3
+    pattern 0x4721:
+      INS 1   LEN 1   C3      C3      C4      C3      C3      C4      C3      C3      C4      C3     
+      C3      C4      C3      C4      A#2     B2      C3      C3      C4      A#2     C3      C4     
+      C3      C3      C4      C3      C3      C4      A#2     C4      A#2     B2      C3      C3     
+      C4      C3      C3      C4      C3      C3      C4      C3      C3      C4      C3      C4     
+      A#2     B2      C3      C3      C4      A#2     C3      C4      A#2     C4      C3      C3     
+      C4      C3      C3      C4      A#2     B2      END    
+    pattern 0x4764:
+      INS 1   LEN 1   C3      C3      C4      C3      C3      C4      C3      C4      C3      C3     
+      C4      C3      C3      C4      A#2     B2      C3      C3      C4      C3      A#2     C4     
+      A#2     C4      C3      C3      C4      C3      C3      C4      A#2     B2      C3      C3     
+      C4      A#2     C3      C4      C3      C4      C3      C4      C4      C3      C3      C4     
+      A#2     B2      C4      C3      C3      C4      A#2     C4      C3      C4      C3      C3     
+      C4      C3      C3      C4      C3      C4      END    
+    pattern 0x47CA:
+      INS 1   LEN 1   A#2     A#2     A#3     A#2     A#2     A#3     A#2     A#3     A#2     G#2    
+      A#3     A#2     A#2     A#3     G#2     A2      A#2     A#3     A#3     A#2     A#2     A#2    
+      A#3     G#2     A#3     A#3     A#2     A#3     A#3     A#2     G#2     A2      A#3     A#2    
+      A#3     A#2     A#3     A#2     A#3     A#2     A#2     A#3     A#2     A#3     A#2     A#2    
+      G#2     A2      A#2     A#3     A#2     A#2     A#3     A#2     A#3     G#2     A#2     A#2    
+      A#3     G#2     A#2     A#3     A#3     A#2     END    
+    pattern 0x47A7:
+      INS 6   LEN 2   F2      F2      F3      F2      F2      F2      F3      F2      F2      F2     
+      F3      F2      F2      F2      F3      F2      G#2     G#2     G#3     G#2     G#2     G#2    
+      G#3     G#2     G#2     G#2     G#3     G#2     G#2     G#2     G#3     G#2     END    
+  voice 1: order list 0x46ED
+    0x46ED: pattern 0x480D
+    0x46EF: pattern 0x4814
+    0x46F1: pattern 0x4814
+    0x46F3: pattern 0x4865
+    0x46F5: pattern 0x4865
+    0x46F7: pattern 0x4814
+    0x46F9: pattern 0x4814
+    0x46FB: pattern 0x4865
+    0x46FD: pattern 0x4865
+    0x46FF: pattern 0x4843
+    0x4701: pattern 0x4843
+    0x4703: 0000 -> loop to 0x46ED
+    pattern 0x480D:
+      INS 2   LEN 16  B2      A2      B2      F2      END    
+    pattern 0x4814:
+      INS 4   LEN 1   G#3     G#3     LEN 2   G#3     G#3     LEN 1   F#3     LEN 2   G#3     LEN 7  
+      G#3     LEN 1   C#3     C#3     LEN 2   C#3     C#3     B2      C#3     C#3     LEN 1   C#3    
+      D#3     LEN 2   F#3     LEN 1   G#3     G#3     LEN 2   G#3     G#3     F#3     G#3     LEN 6  
+      B3      LEN 2   C#4     C#4     C#4     B3      C#4     B3      G#3     B3      END    
+    pattern 0x4865:
+      INS 4   LEN 1   F#2     G#2     A2      B2      C#3     D#3     E3      G#3     LEN 8   F#3    
+      LEN 1   A3      G#3     A3      G#3     A3      G#3     F#3     C#3     A3      G#3     A3     
+      G#3     A3      G#3     F#3     A3      LEN 16  F#2     LEN 1   A3      G#3     A3      LEN 3  
+      C#3     LEN 1   A3      G#3     A3      G#3     A3      LEN 5   C#4     END    
+    pattern 0x4843:
+      INS 4   LEN 4   F1      INS 5   C3      INS 4   F#1     INS 5   C3      INS 4   G#1     INS 5  
+      C3      INS 4   F#1     INS 5   C3      INS 4   A1      INS 5   C3      INS 4   G#1     INS 5  
+      C3      INS 4   F#1     INS 5   C3      INS 4   G#1     INS 5   C3      END    
+  voice 2: order list 0x4707
+    0x4707: pattern 0x4893
+    0x4709: pattern 0x48A8
+    0x470B: pattern 0x48A8
+    0x470D: pattern 0x4909
+    0x470F: pattern 0x4909
+    0x4711: pattern 0x48A8
+    0x4713: pattern 0x48A8
+    0x4715: pattern 0x4909
+    0x4717: pattern 0x4909
+    0x4719: pattern 0x48E3
+    0x471B: pattern 0x48E3
+    0x471D: 0000 -> loop to 0x4707
+    pattern 0x4893:
+      LEN 32  ---     INS 6   LEN 1   C2      C2      C3      LEN 5   A#2     LEN 2   A#2     G2     
+      A#2     G2      LEN 1   C2      C2      C3      LEN 13  A#2     END    
+    pattern 0x48A8:
+      INS 6   LEN 1   C2      C2      C3      A#2     INS 5   LEN 4   B2      INS 6   LEN 2   A#2    
+      G2      INS 5   LEN 4   B2      INS 6   F2      INS 5   B2      INS 6   LEN 1   F2      F2     
+      F2      G2      INS 5   LEN 4   B2      INS 6   LEN 1   C2      C2      C3      A#2     INS 5  
+      LEN 4   B2      INS 6   LEN 2   A#2     G2      INS 5   LEN 4   B2      INS 6   F2      INS 5  
+      B2      INS 6   LEN 1   F2      F2      F2      G2      INS 5   LEN 4   B2      END    
+    pattern 0x4909:
+      INS 6   LEN 2   A#1     A#1     INS 5   B2      INS 6   A#1     C#2     A#1     INS 5   B2     
+      INS 6   A#1     D#2     D#2     INS 5   B2      INS 6   D#2     C#2     C#2     INS 5   B2     
+      INS 6   G#1     A#1     A#1     INS 5   B2      INS 6   A#1     C#2     A#1     INS 5   B2     
+      INS 6   C#2     D#2     D#2     INS 5   B2      INS 6   F2      C#2     G#1     INS 5   B2     
+      B2      END    
+    pattern 0x48E3:
+      LEN 1   ---     INS 6   LEN 2   F3      F2      F2      F2      F3      F2      F2      F2     
+      F3      F2      F2      F2      F3      F2      F2      F2      G#3     G#2     G#2     G#2    
+      G#3     G#2     G#2     G#2     G#3     G#2     G#2     G#2     G#3     G#2     G#2     LEN 1  
+      G#2     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x493B: 99 99 06 07 01 01 02 02 02 05 7F 00 00 00 00 00
+     2 @0x494B: 85 52 03 03 01 08 03 03 20 08 7F 00 00 00 00 00
+     4 @0x496B: D9 E9 05 04 01 01 00 00 12 05 77 00 00 00 00 00
+     5 @0x497B: E4 F5 06 07 00 06 02 00 E2 0F 7F 00 00 00 00 00
+     6 @0x498B: E9 E9 05 02 01 01 01 00 F6 06 6E 00 00 00 00 00
+
+==============================================================================
+Tune 17: Tim6   header 0x499B  word0=0x4000  instruments 0x4BF7  speed 9 ticks/row  3 voices
+  voice 0: order list 0x49A7
+    0x49A7: pattern 0x49E9
+    0x49A9: pattern 0x4A0D
+    0x49AB: pattern 0x49E9
+    0x49AD: pattern 0x4A0D
+    0x49AF: pattern 0x4A35
+    0x49B1: pattern 0x4A35
+    0x49B3: pattern 0x4A58
+    0x49B5: pattern 0x4A58
+    0x49B7: pattern 0x4A35
+    0x49B9: 0000 -> loop to 0x49A7
+    pattern 0x49E9:
+      INS 1   LEN 2   C3      B2      C3      B2      LEN 4   C3      B2      LEN 2   D3      LEN 1  
+      C2      E2      G2      C3      E3      G3      LEN 8   C4      LEN 2   F3      E3      F3     
+      E3      D3      C3      G2      E2      LEN 7   C2      LEN 1   C3      LEN 8   B2      END    
+    pattern 0x4A0D:
+      INS 1   LEN 2   A2      A2      A2      A2      LEN 4   A2      G2      LEN 2   A2      A2     
+      A2      A2      LEN 4   A2      G2      LEN 2   C3      C3      C3      C3      C3      B2     
+      A2      G2      C3      B2      A2      G2      LEN 1   F3      D3      B2      G2      F2     
+      D2      B1      G1      END    
+    pattern 0x4A35:
+      INS 1   LEN 2   C3      G3      E3      G3      C3      G3      E3      G3      F3      E3     
+      D3      C3      F3      E3      D3      C3      D3      E3      F3      E3      D3      E3     
+      F3      E3      B2      C3      D3      C3      B2      C3      D3      F3      END    
+    pattern 0x4A58:
+      INS 1   LEN 2   C#3     G#3     F3      G#3     C#3     G#3     F3      G#3     F#3     F3     
+      D#3     C#3     F#3     F3      D#3     C#3     D#3     F3      F#3     F3      D#3     F3     
+      F#3     F3      C3      C#3     D#3     C#3     C3      C#3     D#3     F#3     END    
+  voice 1: order list 0x49BD
+    0x49BD: pattern 0x4A7B
+    0x49BF: pattern 0x4A9F
+    0x49C1: pattern 0x4A7B
+    0x49C3: pattern 0x4A9F
+    0x49C5: pattern 0x4AC7
+    0x49C7: pattern 0x4AC7
+    0x49C9: pattern 0x4AF8
+    0x49CB: pattern 0x4AF8
+    0x49CD: pattern 0x4AC7
+    0x49CF: 0000 -> loop to 0x49BD
+    pattern 0x4A7B:
+      INS 1   LEN 2   E3      D3      E3      D3      LEN 4   E3      D3      LEN 2   F3      LEN 1  
+      E2      G2      C3      E3      G3      C4      LEN 8   G3      LEN 2   A3      G3      A3     
+      G3      F3      E3      D3      C3      LEN 7   G2      LEN 1   A2      LEN 8   G2      END    
+    pattern 0x4A9F:
+      INS 1   LEN 2   F2      F2      F2      F2      LEN 4   F2      E2      LEN 2   F2      F2     
+      F2      F2      LEN 4   F2      E2      LEN 2   A2      A2      A2      A2      A2      G2     
+      F2      E2      A2      G2      F2      E2      LEN 1   D3      B2      G2      E2      D2     
+      B1      G1      E1      END    
+    pattern 0x4AC7:
+      INS 2   LEN 1   G3      F3      LEN 2   E3      G3      G3      LEN 1   G3      F3      LEN 2  
+      E3      G3      F3      G3      A3      F3      E3      D3      C3      B2      E3      LEN 8  
+      A2      LEN 1   F3      E3      D3      E3      D3      C3      B2      C3      B2      A2     
+      G2      A2      B2      C3      D3      E3      F3      D3      LEN 2   G2      B2      D3     
+      END    
+    pattern 0x4AF8:
+      INS 2   LEN 1   C#3     G#3     LEN 4   C#3     LEN 1   C#3     G#3     LEN 4   C#3     LEN 1  
+      C#3     G#3     A#3     G#3     F#3     F3      D#3     C#3     F3      D#3     C#3     C3     
+      LEN 2   D#3     C#3     C3      F3      A#2     F#2     C#2     A#2     F#3     D#3     D#3    
+      C3      C3      G#2     C3      D#3     F#3     LEN 1   G#3     G#3     C#4     G#3     F3     
+      G#3     END    
+  voice 2: order list 0x49D3
+    0x49D3: pattern 0x4B2A
+    0x49D5: pattern 0x4B5D
+    0x49D7: pattern 0x4B2A
+    0x49D9: pattern 0x4B5D
+    0x49DB: pattern 0x4B8F
+    0x49DD: pattern 0x4B8F
+    0x49DF: pattern 0x4BC2
+    0x49E1: pattern 0x4BC2
+    0x49E3: pattern 0x4B8F
+    0x49E5: 0000 -> loop to 0x49D3
+    pattern 0x4B2A:
+      INS 3   LEN 2   C2      C2      INS 4   C#3     INS 3   G1      C2      C2      INS 4   C#3    
+      INS 3   E2      C2      C2      INS 4   C#3     INS 3   G1      C2      C2      INS 4   C#3    
+      INS 3   C2      C2      C2      INS 4   C#3     INS 3   C2      C2      C2      INS 4   C#3    
+      INS 3   C2      C2      C2      INS 4   C#3     INS 3   C2      G2      G2      INS 4   C#3    
+      INS 3   G2      END    
+    pattern 0x4B5D:
+      INS 3   LEN 2   G2      G2      INS 4   C#3     INS 3   D2      G2      G2      INS 4   C#3    
+      INS 3   G1      C2      C2      INS 4   C#3     INS 3   C2      C2      C2      INS 4   C#3    
+      INS 3   C2      G2      G2      INS 4   C#3     INS 3   G2      G2      G2      INS 4   C#3    
+      INS 3   G2      G2      G2      INS 4   C#3     INS 3   G2      B2      B2      INS 4   C#3    
+      C#3     END    
+    pattern 0x4B8F:
+      INS 3   LEN 2   C2      C2      INS 4   C#3     INS 3   C2      C2      C2      INS 4   C#3    
+      INS 3   C2      C2      C2      INS 4   C#3     INS 3   C2      C2      C2      INS 4   C#3    
+      INS 3   C2      F2      F2      INS 4   C#3     INS 3   F2      F2      F2      INS 4   C#3    
+      INS 3   F2      G2      G2      INS 4   C#3     INS 3   G2      G2      G2      INS 4   C#3    
+      INS 3   G2      END    
+    pattern 0x4BC2:
+      INS 3   LEN 2   C#2     C#2     INS 4   D3      INS 3   C#2     C#2     C#2     INS 4   D3     
+      INS 3   C#2     C#2     C#2     INS 4   D3      INS 3   C#2     C#2     C#2     INS 4   D3     
+      INS 3   C#2     F#2     F#2     INS 4   D3      INS 3   F#2     F#2     F#2     INS 4   D3     
+      INS 3   F#2     G#2     G#2     INS 4   D3      INS 3   G#2     G#2     G#2     INS 4   LEN 1  
+      D3      D3      LEN 2   D3      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x4BF7: 99 99 07 08 01 01 02 02 02 05 7F 00 00 00 00 00
+     2 @0x4C07: B9 C9 05 06 01 00 00 02 0E 01 7F 00 00 00 00 00
+     3 @0x4C17: E9 E9 05 02 01 01 01 00 F6 06 6E 00 00 00 00 00
+     4 @0x4C27: E4 F5 06 07 00 06 02 00 E3 0F 7F 00 00 00 00 00
+
+==============================================================================
+Tune 18: Tim7   header 0x4C37  word0=0x4000  instruments 0x4E53  speed 9 ticks/row  4 voices
+  voice 0: order list 0x4C45
+    0x4C45: pattern 0x4C95
+    0x4C47: pattern 0x4C95
+    0x4C49: pattern 0x4CC7
+    0x4C4B: pattern 0x4C95
+    0x4C4D: pattern 0x4C95
+    0x4C4F: pattern 0x4CC7
+    0x4C51: pattern 0x4CF9
+    0x4C53: pattern 0x4CF9
+    0x4C55: 0000 -> loop to 0x4C45
+    pattern 0x4C95:
+      INS 4   LEN 2   B2      B2      INS 5   E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      INS 5   B1      E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      INS 5   E2      B2      B2      INS 4   B2      INS 5   F#2     B2     
+      B2      INS 4   B2      INS 5   B2      B2      B2      INS 4   B2      INS 5   F#2     B2     
+      B2      END    
+    pattern 0x4CC7:
+      INS 4   LEN 2   B2      INS 5   B1      E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      INS 5   B1      E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      INS 5   G#1     C#2     C#2     INS 4   B2      INS 5   C#2     C#2    
+      C#2     INS 4   B2      INS 5   G#1     C#2     C#2     INS 4   B2      INS 5   C#2     C#2    
+      C#2     END    
+    pattern 0x4CF9:
+      INS 4   LEN 2   B2      INS 5   B1      E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      B2      INS 5   E2      E2      INS 4   B2      INS 5   E2      E2     
+      E2      INS 4   B2      B2      INS 5   C#2     C#2     INS 4   B2      INS 5   C#2     C#2    
+      C#2     INS 4   B2      INS 5   G#1     C#2     C#2     INS 4   B2      INS 5   C#2     C#2    
+      C#2     END    
+  voice 1: order list 0x4C59
+    0x4C59: pattern 0x4D2B
+    0x4C5B: pattern 0x4D2B
+    0x4C5D: pattern 0x4D5B
+    0x4C5F: pattern 0x4D2B
+    0x4C61: pattern 0x4D2B
+    0x4C63: pattern 0x4D5B
+    0x4C65: pattern 0x4D90
+    0x4C67: pattern 0x4D90
+    0x4C69: 0000 -> loop to 0x4C59
+    pattern 0x4D2B:
+      INS 2   LEN 1   D2      C#2     B1      C#2     LEN 4   B2      LEN 1   E2      D2      C#2    
+      D2      LEN 4   B2      LEN 1   G2      F#2     F2      F#2     C#3     B2      A#2     B2     
+      C#3     B2      A#2     B2      LEN 4   D3      LEN 2   B2      D3      F#2     B2      A2     
+      B2      F#2     B2      A2      B2      F#2     B2      A2      C#3     LEN 4   A2      END    
+    pattern 0x4D5B:
+      INS 2   LEN 2   B2      C#3     D#3     D#3     LEN 1   E3      D#3     C#3     B2      LEN 6  
+      F#2     LEN 1   B2      C#3     LEN 2   D#3     D#3     LEN 1   E3      D#3     C#3     B2     
+      LEN 6   F#2     LEN 1   G#2     A#2     LEN 2   B2      B2      LEN 1   C#3     B2      A#2    
+      G#2     LEN 6   G2      LEN 1   G#2     A#2     LEN 2   B2      B2      LEN 1   C#3     B2     
+      A#2     G#2     LEN 4   G2      END    
+    pattern 0x4D90:
+      LEN 4   ---     INS 1   LEN 6   A#2     LEN 10  A#2     LEN 6   A#2     LEN 10  A#2     LEN 8  
+      F2      LEN 4   G2      LEN 2   F2      LEN 6   G2      LEN 8   G2      END    
+  voice 2: order list 0x4C6D
+    0x4C6D: pattern 0x4DBC
+    0x4C6F: pattern 0x4DBC
+    0x4C71: pattern 0x4DF5
+    0x4C73: pattern 0x4DBC
+    0x4C75: pattern 0x4DBC
+    0x4C77: pattern 0x4DF5
+    0x4C79: pattern 0x4E2A
+    0x4C7B: pattern 0x4E2A
+    0x4C7D: 0000 -> loop to 0x4C6D
+    pattern 0x4DBC:
+      INS 2   LEN 1   D3      C#3     B2      C#3     LEN 4   D3      LEN 1   E3      D3      C#3    
+      D3      LEN 4   F#3     LEN 1   G3      F#3     F3      F#3     C#4     B3      A#3     B3     
+      C#4     B3      A#3     B3      LEN 4   D4      LEN 2   B3      LEN 1   D4      B3      LEN 2  
+      C#4     B3      A3      LEN 1   B3      B3      LEN 2   C#4     B3      A3      LEN 1   B3     
+      B3      LEN 2   C#4     B3      A3      G#3     LEN 4   F#3     END    
+    pattern 0x4DF5:
+      INS 2   LEN 2   D#3     E3      F#3     F#3     LEN 1   G#3     F#3     E3      D#3     LEN 6  
+      B2      LEN 1   D#3     E3      LEN 2   F#3     F#3     LEN 1   G#3     F#3     E3      D#3    
+      LEN 6   C#3     LEN 1   B2      C#3     LEN 2   D#3     D#3     LEN 1   E3      D#3     C#3    
+      B2      LEN 6   A#2     LEN 1   B2      C#3     LEN 2   D#3     D#3     LEN 1   E3      D#3    
+      C#3     B2      LEN 4   A#2     END    
+    pattern 0x4E2A:
+      LEN 4   ---     INS 2   LEN 1   F#2     E2      D#2     E2      LEN 2   F#2     LEN 1   F#2    
+      E2      D#2     E2      LEN 18  F#2     LEN 2   D#3     C#3     LEN 1   G#2     B2      G#2    
+      B2      LEN 2   D#3     LEN 1   G#2     B2      G#2     B2      LEN 10  D#3     LEN 2   G#2    
+      LEN 1   F#2     LEN 5   G#2     END    
+  voice 3: order list 0x4C81
+    0x4C81: pattern 0x54DF
+    0x4C83: pattern 0x54DF
+    0x4C85: pattern 0x54DF
+    0x4C87: pattern 0x54DF
+    0x4C89: pattern 0x54DF
+    0x4C8B: pattern 0x54DF
+    0x4C8D: pattern 0x4DA6
+    0x4C8F: pattern 0x4DA6
+    0x4C91: 0000 -> loop to 0x4C81
+    pattern 0x54DF:
+      LEN 32  ---     ---     END    
+    pattern 0x4DA6:
+      LEN 4   ---     INS 6   LEN 6   A#2     LEN 10  A#2     LEN 6   A#2     LEN 10  A#2     LEN 8  
+      F2      LEN 4   G2      LEN 2   F2      LEN 6   G2      LEN 8   G2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x4E53: 69 69 05 04 00 01 03 03 14 0A 5F 10 00 00 00 00
+     2 @0x4E63: E9 E9 05 05 01 01 02 02 13 01 7F 00 00 00 00 00
+     4 @0x4E83: E4 F5 06 07 00 06 02 00 E3 0F 7F 00 00 00 00 00
+     5 @0x4E93: E9 E9 05 02 01 01 01 00 F6 06 6E 00 00 00 00 00
+     6 @0x4EA3: 69 69 05 04 00 01 03 03 1B 0A 5F 10 00 00 00 00
+
+==============================================================================
+Tune 19: Tim8   header 0x4EB3  word0=0x4000  instruments 0x503D  speed 9 ticks/row  3 voices
+  voice 0: order list 0x4EBF
+    0x4EBF: pattern 0x4EFB
+    0x4EC1: pattern 0x4EFB
+    0x4EC3: pattern 0x4F1E
+    0x4EC5: pattern 0x4EFB
+    0x4EC7: pattern 0x4EFB
+    0x4EC9: pattern 0x4F1E
+    0x4ECB: pattern 0x4F41
+    0x4ECD: pattern 0x4F41
+    0x4ECF: 0000 -> loop to 0x4EBF
+    pattern 0x4EFB:
+      INS 2   LEN 2   G1      G2      G1      G2      G1      G2      G1      G2      G1      G2     
+      G1      G2      G1      G2      G1      G2      G1      G2      G1      G2      G1      G2     
+      G1      G2      G1      G2      G1      G2      G1      G2      G1      G2      END    
+    pattern 0x4F1E:
+      INS 2   LEN 2   D2      D3      D2      D3      D2      D3      D2      D3      C2      C3     
+      C2      C3      C2      C3      C2      C3      F2      F3      F2      F3      F2      F3     
+      F2      F3      A#1     A#2     A#1     A#2     D2      D3      D2      D3      END    
+    pattern 0x4F41:
+      INS 2   LEN 2   G1      G2      G1      G2      A#1     A#2     A#1     A#2     D2      D3     
+      D2      D3      D2      D3      D2      D3      G1      G2      G1      G2      A#1     A#2    
+      A#1     A#2     D2      D3      D2      D3      D2      D3      D2      D3      END    
+  voice 1: order list 0x4ED3
+    0x4ED3: pattern 0x4F64
+    0x4ED5: pattern 0x4F64
+    0x4ED7: pattern 0x4F94
+    0x4ED9: pattern 0x4F64
+    0x4EDB: pattern 0x4F64
+    0x4EDD: pattern 0x4F94
+    0x4EDF: pattern 0x4FC3
+    0x4EE1: pattern 0x4FC3
+    0x4EE3: 0000 -> loop to 0x4ED3
+    pattern 0x4F64:
+      INS 1   LEN 2   C3      D#3     D#3     D#3     D#3     LEN 1   D3      D#3     LEN 2   F3     
+      D#3     D3      F3      F3      F3      F3      LEN 1   D#3     F3      LEN 2   G3      F3     
+      D#3     G3      C4      B3      LEN 4   G3      LEN 1   G3      F3      D#3     D3      LEN 2  
+      C3      G3      C4      B3      LEN 4   G3      LEN 1   G3      F3      D#3     D3      END    
+    pattern 0x4F94:
+      INS 1   LEN 2   D#3     G3      G3      G3      G3      G3      LEN 1   C4      A#3     G#3    
+      G3      LEN 2   F3      C3      G3      C3      G#3     C3      E3      C3      F3      F3     
+      F3      F3      F3      F3      LEN 1   A#3     G#3     G3      F3      LEN 2   D#3     A#3    
+      LEN 1   D4      C4      A#3     G#3     LEN 2   G3      F3      G3      D3      END    
+    pattern 0x4FC3:
+      INS 1   LEN 1   C4      A#3     C4      A#3     LEN 6   C4      LEN 1   C4      A#3     D#4    
+      D4      C4      A#3     G3      F3      G3      F3      LEN 6   G3      LEN 2   G3      G3     
+      LEN 1   G3      A#3     C4      A#3     C4      A#3     LEN 4   C4      LEN 1   C4      A#3    
+      D#3     F3      G3      D#3     LEN 2   F3      G3      G3      G3      F3      G3      G3     
+      F3      D#3     END    
+  voice 2: order list 0x4EE7
+    0x4EE7: pattern 0x4FF6
+    0x4EE9: pattern 0x4FF6
+    0x4EEB: pattern 0x500C
+    0x4EED: pattern 0x4FF6
+    0x4EEF: pattern 0x4FF6
+    0x4EF1: pattern 0x500C
+    0x4EF3: pattern 0x5022
+    0x4EF5: pattern 0x5022
+    0x4EF7: 0000 -> loop to 0x4EE7
+    pattern 0x4FF6:
+      INS 3   LEN 4   D#2     F#2     LEN 8   D#2     LEN 4   F2      G#2     LEN 8   F2      LEN 4  
+      F#2     D#3     LEN 8   A#2     LEN 4   F#2     A#2     D#3     F#3     END    
+    pattern 0x500C:
+      INS 3   LEN 8   A#2     INS 1   G1      INS 3   D#3     D#3     C#3     INS 1   A#1     INS 3  
+      F#3     LEN 1   F3      D#3     F3      F#3     LEN 2   F3      D3      END    
+    pattern 0x5022:
+      INS 3   LEN 4   D#3     F3      F#3     LEN 2   F3      LEN 18  A#2     LEN 4   D#3     F3     
+      F#3     LEN 1   F3      F#3     F3      F#3     F3      C#3     F3      F#3     LEN 4   F3     
+      LEN 8   A#2     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x503D: E9 E9 03 04 01 01 01 00 00 04 6F 00 00 00 00 00
+     2 @0x504D: 99 99 04 04 01 01 01 02 F4 02 50 2F 00 00 00 00
+     3 @0x505D: B9 B9 04 04 02 00 00 03 FD 01 6F 00 00 00 00 00
+
+==============================================================================
+Tune 20: Tim9   header 0x506D  word0=0x4000  instruments 0x52D7  speed 9 ticks/row  4 voices
+  voice 0: order list 0x507B
+    0x507B: pattern 0x50C3
+    0x507D: pattern 0x50C3
+    0x507F: pattern 0x50C3
+    0x5081: pattern 0x50D4
+    0x5083: pattern 0x5107
+    0x5085: pattern 0x5107
+    0x5087: pattern 0x5107
+    0x5089: 0000 -> loop to 0x507B
+    pattern 0x50C3:
+      INS 2   LEN 6   C3      LEN 10  C3      LEN 6   F2      LEN 10  G2      LEN 6   C3      LEN 10 
+      C3      LEN 8   F2      G2      END    
+    pattern 0x50D4:
+      INS 2   LEN 6   D3      LEN 10  D3      LEN 6   G2      LEN 10  A2      LEN 6   D3      LEN 10 
+      D3      LEN 8   G2      A2      END    
+    pattern 0x5107:
+      INS 1   LEN 2   D#2     D#2     D#3     D#2     G#2     G#2     G#3     G#2     A#2     A#2    
+      A#3     A#2     G#2     G#2     G#3     G#2     D#2     D#2     D#3     D#2     G#2     G#2    
+      G#3     G#2     A#2     A#2     A#3     A#2     G#2     G#2     G#3     G#2     END    
+  voice 1: order list 0x508D
+    0x508D: pattern 0x512A
+    0x508F: pattern 0x515F
+    0x5091: pattern 0x515F
+    0x5093: pattern 0x5194
+    0x5095: pattern 0x5194
+    0x5097: pattern 0x51C9
+    0x5099: pattern 0x51C9
+    0x509B: 0000 -> loop to 0x508D
+    pattern 0x512A:
+      INS 4   LEN 4   B2      INS 3   LEN 2   B2      INS 4   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 4   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 4   B2      B2      B2     
+      INS 3   LEN 4   B2      INS 4   B2      INS 3   LEN 2   B2      INS 4   LEN 4   B2      LEN 2  
+      B2      INS 3   B2      INS 4   B2      LEN 4   B2      INS 3   LEN 6   B2      INS 4   LEN 2  
+      B2      INS 3   B2      B2      END    
+    pattern 0x515F:
+      INS 4   LEN 4   B2      INS 3   LEN 2   B2      INS 4   LEN 4   B2      LEN 2   B2      INS 3  
+      B2      INS 4   B2      LEN 4   B2      INS 3   LEN 2   B2      INS 4   B2      B2      B2     
+      INS 3   LEN 4   B2      INS 4   B2      INS 3   LEN 2   B2      INS 4   LEN 4   B2      LEN 2  
+      B2      INS 3   B2      INS 4   B2      LEN 4   B2      INS 3   LEN 6   B2      INS 4   LEN 2  
+      B2      INS 3   B2      B2      END    
+    pattern 0x5194:
+      INS 4   LEN 4   C#3     INS 3   LEN 2   C#3     INS 4   LEN 4   C#3     LEN 2   C#3     INS 3  
+      C#3     INS 4   C#3     LEN 4   C#3     INS 3   LEN 2   C#3     INS 4   C#3     C#3     C#3    
+      INS 3   LEN 4   C#3     INS 4   C#3     INS 3   LEN 2   C#3     INS 4   LEN 4   C#3     LEN 2  
+      C#3     INS 3   C#3     INS 4   C#3     LEN 4   C#3     INS 3   LEN 6   C#3     INS 4   LEN 2  
+      C#3     INS 3   C#3     C#3     END    
+    pattern 0x51C9:
+      INS 4   LEN 2   C#3     INS 5   B3      INS 3   C#3     INS 4   C#3     INS 5   G#3     INS 4  
+      C#3     INS 3   C#3     INS 4   C#3     C#3     INS 5   F#3     INS 3   C#3     INS 4   C#3    
+      C#3     C#3     INS 3   C#3     INS 5   D#3     INS 4   C#3     INS 5   B3      INS 3   C#3    
+      INS 4   C#3     INS 5   G#3     INS 4   C#3     INS 3   C#3     INS 4   C#3     C#3     INS 5  
+      F#3     INS 3   C#3     INS 5   G#3     B3      INS 4   C#3     INS 3   C#3     C#3     END    
+  voice 2: order list 0x509F
+    0x509F: pattern 0x5205
+    0x50A1: pattern 0x522D
+    0x50A3: pattern 0x522D
+    0x50A5: pattern 0x5252
+    0x50A7: pattern 0x527A
+    0x50A9: pattern 0x52A2
+    0x50AB: pattern 0x52A2
+    0x50AD: 0000 -> loop to 0x509F
+    pattern 0x5205:
+      INS 5   LEN 3   A2      LEN 1   B2      LEN 2   A2      G2      F#2     G2      LEN 4   A2     
+      LEN 2   E2      F#2     LEN 4   G2      LEN 2   F#2     G2      LEN 4   A2      LEN 3   A2     
+      LEN 1   B2      LEN 2   A2      G2      F#2     G2      LEN 4   A2      E2      A2      LEN 2  
+      F#2     LEN 6   D2      END    
+    pattern 0x522D:
+      INS 5   LEN 2   A2      B2      A2      LEN 10  D2      LEN 2   D3      D3      LEN 1   C#3    
+      B2      A2      G2      A2      B2      LEN 4   A2      LEN 2   E2      F#2     G2      A2     
+      LEN 8   D3      LEN 2   G3      G3      F#3     G3      F#3     D3      B2      LEN 4   A2     
+      END    
+    pattern 0x5252:
+      INS 5   LEN 3   B2      LEN 1   C#3     LEN 2   B2      A2      G#2     A2      LEN 4   B2     
+      LEN 2   F#2     G#2     LEN 4   A2      LEN 2   G#2     A2      LEN 4   B2      LEN 3   B2     
+      LEN 1   C#3     LEN 2   B2      A2      G#2     A2      LEN 4   B2      F#2     B2      LEN 2  
+      G#2     LEN 6   E2      END    
+    pattern 0x527A:
+      INS 5   LEN 3   B2      LEN 1   C#3     LEN 2   B2      A2      G#2     A2      LEN 4   B2     
+      LEN 2   F#2     G#2     LEN 4   A2      LEN 2   G#2     A2      LEN 4   B2      LEN 3   B2     
+      LEN 1   C#3     LEN 2   B2      A2      G#2     A2      LEN 4   B2      F#2     B2      LEN 2  
+      G#2     LEN 6   E2      END    
+    pattern 0x52A2:
+      INS 5   LEN 1   D#2     E2      LEN 2   F#2     B2      B2      B2      G#2     B2      G#2    
+      LEN 1   D#2     E2      LEN 2   F#2     B2      B2      C#3     D#3     E3      B2      LEN 6  
+      B2      LEN 1   B3      F#3     G#3     B3      F#3     G#3     B3      F#3     G#3     B3     
+      G#3     F#3     E3      B2      C#3     E3      B2      C#3     E3      B2      C#3     E3     
+      B2      C#3     LEN 2   B2      END    
+  voice 3: order list 0x50B1
+    0x50B1: pattern 0x50E5
+    0x50B3: pattern 0x50E5
+    0x50B5: pattern 0x50E5
+    0x50B7: pattern 0x50F6
+    0x50B9: pattern 0x54DF
+    0x50BB: pattern 0x54DF
+    0x50BD: pattern 0x54DF
+    0x50BF: 0000 -> loop to 0x50B1
+    pattern 0x50E5:
+      INS 6   LEN 6   C3      LEN 10  C3      LEN 6   F2      LEN 10  G2      LEN 6   C3      LEN 10 
+      C3      LEN 8   F2      G2      END    
+    pattern 0x50F6:
+      INS 6   LEN 6   D3      LEN 10  D3      LEN 6   G2      LEN 10  A2      LEN 6   D3      LEN 10 
+      D3      LEN 8   G2      A2      END    
+    pattern 0x54DF:
+      LEN 32  ---     ---     END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x52D7: E9 E9 05 02 01 01 01 00 F6 06 6E 00 00 00 00 00
+     2 @0x52E7: 69 69 05 04 00 01 03 03 01 0A 5F 10 00 00 00 00
+     3 @0x52F7: E4 F5 06 07 00 06 02 00 E0 0F 7F 00 00 00 00 00
+     4 @0x5307: E9 E9 06 09 01 00 01 00 00 00 7F F7 00 00 00 00
+     5 @0x5317: D9 E9 05 04 01 01 00 00 12 05 77 00 00 00 00 00
+     6 @0x5327: 69 69 05 04 00 01 03 03 08 0A 5F 10 00 00 00 00
+
+==============================================================================
+Tune 21: Tim10   header 0x5337  word0=0x4000  instruments 0x548F  speed 9 ticks/row  3 voices
+  voice 0: order list 0x5343
+    0x5343: pattern 0x538B
+    0x5345: pattern 0x53A5
+    0x5347: pattern 0x53C1
+    0x5349: pattern 0x53DA
+    0x534B: pattern 0x538B
+    0x534D: pattern 0x53A5
+    0x534F: pattern 0x53C1
+    0x5351: pattern 0x53DA
+    0x5353: pattern 0x53F2
+    0x5355: pattern 0x53F2
+    0x5357: 0000 -> loop to 0x5343
+    pattern 0x538B:
+      INS 5   LEN 4   A#2     A#2     A#2     C3      LEN 2   D3      C3      D3      D#3     LEN 4  
+      F3      D3      D#3     LEN 2   D3      A#2     LEN 4   C3      C3      LEN 12  A#2     LEN 4  
+      F2      END    
+    pattern 0x53A5:
+      INS 5   LEN 4   A#2     A#2     A#2     C3      LEN 2   D3      C3      D3      D#3     LEN 4  
+      F3      D3      D#3     LEN 2   D3      A#2     LEN 4   C3      C3      LEN 12  A#2     INS 2  
+      LEN 2   F#2     A#2     END    
+    pattern 0x53C1:
+      INS 2   LEN 6   C#3     LEN 2   D#3     C#3     B2      A#2     G#2     F#2     G#2     A#2    
+      B2      LEN 4   C#3     C#2     F#2     A#2     G#2     F#2     LEN 14  C#2     LEN 2   C#2    
+      END    
+    pattern 0x53DA:
+      INS 2   LEN 4   F#2     F#2     F#2     G#2     LEN 2   A#2     G#2     A#2     B2      LEN 4  
+      C#3     A#2     B2      LEN 2   A#2     F#2     LEN 4   G#2     G#2     LEN 16  F#2     END    
+    pattern 0x53F2:
+      INS 5   LEN 1   G3      C4      G3      C4      LEN 8   G3      LEN 4   D#3     F3      LEN 10 
+      C3      INS 2   LEN 2   D#3     C#3     C3      A#2     G#2     A#2     C3      LEN 4   G#2    
+      LEN 2   D#2     D#2     D#2     F2      G#2     C3      C#3     C3      END    
+  voice 1: order list 0x535B
+    0x535B: pattern 0x5414
+    0x535D: pattern 0x5414
+    0x535F: pattern 0x5414
+    0x5361: pattern 0x5414
+    0x5363: pattern 0x5414
+    0x5365: pattern 0x5414
+    0x5367: pattern 0x5414
+    0x5369: pattern 0x5414
+    0x536B: pattern 0x5414
+    0x536D: pattern 0x5414
+    0x536F: 0000 -> loop to 0x535B
+    pattern 0x5414:
+      INS 4   LEN 4   C#3     INS 3   LEN 2   C#3     INS 4   LEN 4   C#3     LEN 2   C#3     INS 3  
+      C#3     INS 4   C#3     LEN 4   C#3     INS 3   LEN 2   C#3     INS 4   C#3     C#3     C#3    
+      INS 3   LEN 4   C#3     INS 4   C#3     INS 3   LEN 2   C#3     INS 4   LEN 4   C#3     LEN 2  
+      C#3     INS 3   C#3     INS 4   C#3     LEN 4   C#3     INS 3   LEN 6   C#3     INS 4   LEN 2  
+      C#3     INS 3   C#3     C#3     END    
+  voice 2: order list 0x5373
+    0x5373: pattern 0x5449
+    0x5375: pattern 0x5449
+    0x5377: pattern 0x5449
+    0x5379: pattern 0x5449
+    0x537B: pattern 0x5449
+    0x537D: pattern 0x5449
+    0x537F: pattern 0x5449
+    0x5381: pattern 0x5449
+    0x5383: pattern 0x546C
+    0x5385: pattern 0x546C
+    0x5387: 0000 -> loop to 0x5373
+    pattern 0x5449:
+      INS 1   LEN 2   A#2     A#2     A#2     A2      A#2     A#2     A#2     A2      A#2     A#2    
+      A#2     A2      A#2     A#2     A#2     A2      G2      G2      G2      F2      D#2     D#2    
+      D#2     F2      A#2     A#2     A#2     A2      A#2     A#2     A#2     A2      END    
+    pattern 0x546C:
+      INS 1   LEN 2   C3      C3      C3      B2      C3      C3      C3      B2      C3      C3     
+      C3      B2      C3      C3      C3      B2      A2      A2      A2      G2      F2      F2     
+      F2      G2      C3      C3      C3      B2      C3      C3      C3      B2      END    
+  instruments (16 bytes: modAD carAD modSR carSR mod20 car20 modWave carWave transpose C0 modLevel carLevelOfs KSL - gate -)
+     1 @0x548F: 99 99 04 04 00 00 01 01 00 01 7F 00 00 00 00 00
+     2 @0x549F: D9 E9 05 04 01 01 00 00 10 05 77 00 00 00 00 00
+     3 @0x54AF: E4 F5 06 07 00 06 02 00 E3 0F 7F 00 00 00 00 00
+     4 @0x54BF: A8 D6 09 06 00 00 01 01 FA 00 5F 20 00 00 00 00
+     5 @0x54CF: 55 43 75 65 22 22 01 01 F4 0B 7F 00 00 00 00 00

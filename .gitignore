@@ -1,0 +1,34 @@
+# ---- OS, editor, Python ----
+.DS_Store
+__pycache__/
+*.pyc
+Lemmings_remake_context.md
+
+# ---- Your own copy of PC Lemmings: put it in Original_IBM/Game_Files/, never commit it ----
+Original_IBM/Game_Files/*
+!Original_IBM/Game_Files/README.md
+
+# ---- Anything made from the game (rebuilt on demand by the tools) ----
+Original_IBM/extracted/
+Original_IBM/docs/disasm/*.lst
+*.wav
+*.mid
+*.img
+*.mem
+
+# ---- Build output (holds converted game data or is regenerated) ----
+Remake_Spectrum_Next/*/build/
+Remake_Spectrum_Next/Converter/dist/
+
+# ---- Safety net: game-file and converted-data types never belong in git ----
+*.dat
+*.DAT
+*.exe
+*.EXE
+*.com
+*.COM
+*.LVL
+*.MAP
+*.BIN
+*.bin
+*.NEX

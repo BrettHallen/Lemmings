@@ -1,0 +1,86 @@
+# Builds what players download and publishes it as a GitHub Release when a
+# version tag (v1.0, v1.1, ...) is pushed:
+#   LEMMINGS.NEX          the Spectrum Next program (built from the .asm sources)
+#   lemconv-windows.exe   the converter for Windows (needs nothing else)
+#   lemconv-macos         the converter for macOS (Apple silicon)
+#   lemconv-linux         the converter for Linux
+#   lemconv.pyz           the converter for any computer with Python 3.8+
+# No game files exist in the repository, so none can be read or included: the
+# guard step also refuses to publish if any appear.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:          # (a test run: builds everything, publishes nothing)
+
+permissions:
+  contents: write
+
+jobs:
+  nex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install zxbasic==1.18.7
+      - run: sh Remake_Spectrum_Next/Engine/build.sh
+      - run: python Remake_Spectrum_Next/Converter/make_dist.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nex
+          path: |
+            Remake_Spectrum_Next/Engine/build/LEMMINGS.NEX
+            Remake_Spectrum_Next/Converter/dist/lemconv.pyz
+
+  lemconv:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, exe: lemconv.exe, asset: lemconv-windows.exe}
+          - {os: macos-latest, exe: lemconv, asset: lemconv-macos}
+          - {os: ubuntu-latest, exe: lemconv, asset: lemconv-linux}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: Remake_Spectrum_Next/Converter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: python make_dist.py --exe
+      - run: ./dist/${{ matrix.exe }} --version
+      - run: mv dist/${{ matrix.exe }} dist/${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: Remake_Spectrum_Next/Converter/dist/${{ matrix.asset }}
+
+  publish:
+    needs: [nex, lemconv]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Guard (no game files anywhere, only the expected downloads)
+        run: |
+          set -e
+          found=$(find . -path ./.git -prune -o -type f \( -iname '*.dat' -o -iname '*.exe' -o -iname '*.com' \
+                  -o -iname '*.lvl' -o -iname '*.map' -o -iname '*.bin' \) -print | grep -v '^./assets/lemconv-windows.exe$' || true)
+          if [ -n "$found" ]; then echo "Game-type files found:"; echo "$found"; exit 1; fi
+          ls -l assets
+          [ "$(ls assets | LC_ALL=C sort | tr '\n' ' ')" = "LEMMINGS.NEX lemconv-linux lemconv-macos lemconv-windows.exe lemconv.pyz " ]
+          head -c 8 assets/LEMMINGS.NEX | grep -q '^NextV1.2'
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" assets/* --title "Lemmings for the Spectrum Next $GITHUB_REF_NAME" --generate-notes

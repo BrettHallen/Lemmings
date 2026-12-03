@@ -1,0 +1,7 @@
+# made by build.sh and the checks (build/sd and build/ref hold game-derived data: not for the repository)
+build/sd/
+build/ref/
+build/main.bin
+build/main.map
+build/tables.asm
+build/shots/

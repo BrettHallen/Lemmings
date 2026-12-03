@@ -1,0 +1,475 @@
+# Notes for tools/disasm.py: the gameplay code in vgalemmi.exe (VGA/EGA game).
+# Offsets are in the unpacked load image (as tools/pklite.py writes it).
+# Code segment = image 0; data segment DS = 0x09A9 (image 0x9A90), so DS:xxxx is image 0x9A90 + xxxx.
+# The trigger map lives in the stack segment (SS:0012); the level bitmap is in VGA memory (A000:4A40).
+#
+# Tags in the comments:
+#   [emu]  confirmed by running the original code in tools/lemsim.py (see docs/gameplay_mechanics.md)
+#   no tag = read from the code only
+#
+# Lemming record (80 slots of 0x2D bytes at DS:0088): see docs/gameplay_mechanics.md section 3.
+#   +00 x   +02 y (foot row)   +04/+06 sprite offset   +08 state bits   +0C anim data   +0E floater step
+#   +16..+1E saved trigger cells (blocker)   +20 bomb countdown   +21 bricks left   +22 explosion particles
+#   +23 fall distance   +24 flags (bit0 climber, bit7 shrugging)   +25 floater   +26 FF = gone
+#   +27 direction (+1/-1)   +28 animation frame   +29 frame count   +2B trigger cell ahead   +2C trigger cell underfoot
+# State bits (+08): 0 walker, 0001 splatting, 0002 exploding, 0004 falling, 0008 jumping (3-6 px step),
+#   0010 digger, 0020 climber, 0040 hoisting (top of climb), 0080 builder, 0100 blocker, 0200 basher,
+#   0400 floater, 0800 miner, 1000 drowning, 2000 exiting, 4000 fried, 8000 oh-no.
+target vgalemmi.exe
+
+code 0x00FB 0x04CF
+code 0x197D 0x1A5A
+code 0x1A7B 0x1AC0
+code 0x1F19 0x3150
+code 0x3150 0x368E
+code 0x368E 0x3944
+code 0x39CE 0x3AC8
+code 0x3AC8 0x3B29
+code 0x3CDE 0x3E6F
+code 0x3E6F 0x410F
+code 0x410F 0x417B
+code 0x454C 0x4566
+code 0x46EB 0x4955
+data 0x4955 0x4967 18
+code 0x5DC6 0x6170
+code 0x7BB8 0x7C67
+code 0x7C67 0x7CBC
+code 0x8822 0x88FC
+code 0x939E 0x9400
+code 0x953E 0x95A1
+code 0x969C 0x9737
+data 0xC128 0xC20A 16
+data 0xE34F 0xE3A3 14
+
+# ===================================================================== main game loop
+0x00FB ;; ===== play a level: set up, then run the game loop until the level ends =====
+0x00FB ; level_init (0x03E7): reset counters, build the trigger map, read the level header
+0x0105 = game_loop
+0x0105 ;; ----- one pass per displayed frame: page flip -----
+0x0105 ; swap the two display pages (DS:1F76/1F78) and the two save buffers (DS:0026/0028)
+0x0164 ;; ----- wait for the game tick: 5 timer interrupts (DS:1FCD) per tick -----
+0x0164 ; DS:1FFE/2000 = a calibrated timeout; if the timer interrupt stops arriving, re-install it
+0x0186 ; IRQ0 (once per video frame) increments DS:1FCD; carry on when it reaches 5 [emu]
+0x018F ; one GAME TICK starts here (about 14 per second with a 70 Hz VGA frame)
+0x0199 ; DS:1FD3 = tick counter used for the nuke double-click test
+0x019D ; level start sequence: fades, sounds, trapdoors (0x031E)
+0x01A0 ; scrolling by cursor at the screen edge, Z/X skill keys (0x4085)
+0x01A3 ; DS:0052 = ticks since the level started (start-sequence clock)
+0x01AD ; skill assignment, first try (uses the lemming found under the cursor last tick)
+0x01B0 ; release a lemming from a trapdoor if it is time (0x30A6)
+0x01B3 ; move every lemming one step (0x1F19)
+0x01B6 ; (not paused) object/trap animation step setup (0x7C0A)
+0x01B9 ; draw the objects (0x7BB8)
+0x01BC ; draw the lemmings, count the ones still out (DS:0045)
+0x01BF ; find the lemming under the cursor, set the status-line name (0x3CDE)
+0x01C2 ; panel: skill counts, release rate, OUT, IN % (0x3AC8)
+0x01C5 ; skill assignment, second try (with the lemming just found under the cursor)
+0x01C8 ; DS:004F = FF: level over, leave the loop
+0x01D2 ; DS:004A is never set to FF: a dead "slow motion" option (2 extra frames per tick)
+0x01E7 ;; ----- end conditions -----
+0x01E7 ; all lemmings released (DS:0043 = DS:0047) and none left out (DS:0045 = 0) -> level over [emu]
+0x01FA ; or the clock shows 0:00 -> level over
+0x020C ;; ----- the level clock (not while paused) -----
+0x0213 ; DS:0085 counts down from DS:0086 = 17: one clock second = 17 game ticks [emu]
+0x021F ; clock digits DS:20A7 (minutes), DS:20A9/20AA (seconds) in ASCII, counted down by hand
+0x024A ; keyboard flags DS:1FC7 (set by the keyboard handler)
+0x025C ; 0x0080: sound off
+0x02A1 ; 0x0100: sound on (music + effects)
+0x02AB ; 0x0020: abandon the level (results are worked out as usual)
+0x02B3 ; level over: DS:004F = FF and start the fade-out (DS:004E bit 1)
+0x02C3 ; wait for the fade, stop sound, then the results screen (0x46EB)
+0x0314 ; 0x8000 with DS:1F74 set: leave with 100 % (DS:0040 = 0x64); a cheat/test key
+0x031E = start_sequence
+0x031E ;; ----- level start: fade in, then sounds and trapdoors on fixed ticks -----
+0x0365 ; DS:004E bit 2 set while the start sequence runs; DS:0052 = tick number
+0x0380 ; tick 15: sound effect 3
+0x0394 ; tick 35: DS:0055 = FF, the trapdoors open (release can start) [emu]
+0x03AD ; tick 55: start the music
+0x03E7 = level_init
+0x03E7 ;; ===== level_init: reset the play state =====
+0x0404 ; DS:0047 = 200 (replaced by the level header in 0x36B6)
+0x0418 ; clock: 17 ticks per second (DS:0085/0086)
+0x0422 ; selected skill DS:0082 = 2 (climber)
+0x042C ; DS:004D = 80 (unused here)
+0x044A ; clear the trigger map SS:0012, 0x42A0 bytes = 416 x 41 cells of 4x4 pixels
+0x0456 ; clear SS:42B2 (0x642 bytes)
+0x0468 ; time one video frame (see vgalemmi_sound.notes)
+0x046B ; read the level header, terrain, objects, steel, entrances (0x36B6)
+0x0480 ; scroll to the start position
+0x0483 ; release check once (nothing happens: DS:0055 is still 0)
+0x0489 ; choose the music (select_level_tune)
+0x048F ; release rate -> interval, panel counters (0x39CE)
+0x04A1 ;; measure how many loop passes fit in one timer interrupt (watchdog for 0x0164)
+
+# ===================================================================== level loading
+0x197D = load_level
+0x197D ;; ===== load_level: level number DS:1F6B (0-119) -> DS:0FCB (2048 bytes) =====
+0x1983 ; DS:54EE = level order table (see game_files.md): v-1 >> 1 = layout, &1 = oddtable
+0x199B ; level file number = layout >> 3, section = layout & 7
+0x19A4 ; open "level00N.dat" and decompress sections until the wanted one is at DS:0FCB
+0x19C8 ; odd levels: copy the 24-byte header and 32-byte title from oddtable.dat
+0x1A00 ; graphics set DS:0FE6 -> "ground<N>o.dat" (object definitions to DS:1B4B) and vgagr<N>.dat
+0x1A26 ; DS:0FE8 non-zero = special level: load vgaspec<N-1>.dat instead of terrain pieces
+0x1A7B = special_colours
+0x1A7B ;; special level: vgaspec's 24 VGA custom colours -> DS:1F23 (colours 8-15), then the first
+0x1A7B ;; (colour 8, and 7, its copy) forced to 1F 1F 00 (dark yellow, for the bricks) [emu];
+0x1A7B ;; the 8 EGA in-level values -> DS:1F0B, the first forced to 06
+0x1A90 ; custom colour 0 = 1F 1F 00
+0x1ABD ; EGA custom colour 0 = 06
+
+# ===================================================================== lemming update
+0x1F19 = update_lemmings
+0x1F19 ;; ===== update_lemmings: one step for every lemming in the table (once per tick) =====
+0x1F19 ; paused (DS:002B = FF): nothing moves
+0x1F23 ; VGA: read mode 1, colour compare 8, don't care 8: reading A000 gives a bit per pixel
+0x1F23 ; that is set when the colour is 8-15 (terrain and bricks). This IS the collision test.
+0x1F2B ; DS:0088 = lemming table, 0x2D bytes each; DS:0043 = how many have been released
+0x1F3C ; +26 = FF: gone (saved, dead or fallen out); skip
+0x1F45 ; +20 = bomb countdown running: count it (0x2E04); on the tick it ends, skip the rest
+0x1F54 ; +24 bit 7: builder shrugging (0x2DB5)
+0x1F5E ;; dispatch on the state bits in +08, in this priority order
+0x1F65 ; 0 = walker
+0x1F68 ; 0002 exploding
+0x1F70 ; 8000 oh-no (counting to the explosion)
+0x1F78 ; 0004 falling
+0x1F80 ; 0400 floating
+0x1F88 ; 0001 splatting
+0x1F90 ; 0008 jumping up a 3-6 pixel step
+0x1F98 ; 0010 digger
+0x1FA0 ; 0020 climber
+0x1FA8 ; 0040 hoisting over the top of a climb
+0x1FB0 ; 0080 builder
+0x1FB8 ; 0100 blocker
+0x1FC0 ; 0200 basher
+0x1FC8 ; 0800 miner
+0x1FD0 ; 1000 drowning
+0x1FD8 ; 2000 exiting
+0x1FE0 ; 4000 fried
+0x1FE8 = after_move
+0x1FE8 ; every lemming that moved: look at the trigger map where it now stands (0x2EC0)
+0x1FF8 ;; ----- nuke: one more lemming gets a bomb each tick -----
+0x2005 ; DS:004C = next lemming index; stop when it reaches DS:0043
+0x202C ; not if splatting/exploding (state & 3) or already counting
+0x2033 ; +20 = 79 ticks [emu]
+
+0x2047 = walker
+0x2047 ;; ===== walker: 1 pixel per tick, steps up to 2 px, jumps 3-6 px, wall at 7 [emu] =====
+0x2047 ; 8 animation frames
+0x2051 ; x += direction
+0x2057 ; x < 16 or x >= 1664: turn round
+0x2068 ; is there terrain at the feet (x, y)?
+0x2071 ; yes -> look upward (0x20E9)
+0x2075 ; no: terrain at y+1, y+2, y+3? then step down onto it
+0x2099 ; nothing within 3 pixels below: start falling, already 4 pixels lower
+0x209A ; state 0004, fall distance +23 = 3 [emu]
+0x20D6 ; y = new foot row
+0x20D9 ; y >= 180: fell out of the bottom of the level -> gone
+0x20E2 = lemming_gone
+0x20E2 ; +26 = FF: removed (not saved)
+0x20E9 ; terrain at the feet: find free space above it
+0x20F2 ; free 1 or 2 rows up: walk up (the step is 1-2 px)
+0x2116 ; free 3-6 rows up: jump (state 0008) [emu]
+0x213C ; 7 or more rows: a wall. Climbers start climbing
+0x2142 ; others turn round
+0x2148 = set_y_check_top
+0x2148 ; y = bp; a lemming may not go above the top of the level (y + top offset <= 10)
+0x2156 ; at the top: y = 19 and turn round
+0x2169 ; jump: state 0008 for a few ticks, 2 rows at a time (0x23BF)
+0x2179 ; start climbing: state 0020, climbing animation
+
+0x21B0 = faller
+0x21B0 ;; ===== faller: 3 pixels per tick =====
+0x21BA ; a floater opens the umbrella once the fall distance is over 16 [emu]
+0x21C6 ; -> state 0400, floater step table index +0E = 0
+0x2202 ; look for ground at y, y+1, y+2 (stop at the first solid row)
+0x2210 ; y >= 180: gone
+0x223A ; no ground: y += 3 and fall distance += 3 (only for a full 3-pixel step)
+0x224D ; landed
+0x2250 ; fall distance > 60 -> splat. The walker starts at 3 after a 4 px drop, so the
+0x2250 ; highest survivable drop is 63 pixels; 64 splats [emu]
+0x2256 ; state 0001 (splat), sound effect 8
+0x22A3 ; otherwise: walker again
+
+0x22DF = splatter
+0x22DF ; 16 frames, then gone
+0x22F5 = drowner
+0x22F5 ;; drowning: 16 frames; drifts 1 px forward a tick if there is no wall 8 px ahead; then gone
+0x2326 = exiter
+0x2326 ;; exiting: 8 frames, then saved: DS:0046 += 1 and gone [emu]
+0x2340 = fried
+0x2340 ; fried by fire: 14 frames, then gone
+
+0x2350 = exploder
+0x2350 ;; ===== exploding: 52 ticks of particles, crater cut on the first [emu] =====
+0x2358 ; frame 52: gone
+0x2366 ; frame 1: explosion sound
+0x2379 ; a blocker gives back the trigger cells it took (0x283B)
+0x2386 ; no crater when the lemming stands in a steel (9) or water (5) cell
+0x23B9 ; cut the 16x22 explosion mask out of the terrain (0x5DF8), rows y-14 .. y+7
+
+0x23BF = jumper
+0x23BF ;; jumping a 3-6 px step: up 2 rows a tick until there is space, then walker [emu]
+
+0x23F3 = digger
+0x23F3 ;; ===== digger: one 9-pixel row every 8 ticks [emu] =====
+0x23F3 ; frame 17 = just assigned: dig the first two rows (0x250C)
+0x23FC ; 16 frames; dig on frames 0 and 8
+0x240F ; row under the feet, from x-8 (9 pixels: mask 0xFF8), then y += 1
+0x2424 ; y >= 180: gone
+0x2441 ; erase the row (0x5EBA); it returns what was there
+0x2446 ; nothing was there: start falling
+0x2491 ; steel (9) under the new position: stop with the "can't" sound, walker again
+0x250C ; first dig: rows y-2 and y-1
+
+0x254F = climber
+0x254F ;; ===== climber: up 1 px on frames 4-7 of 8 (4 px per 8 ticks) [emu] =====
+0x2560 ; reached the top of the level: fall off backwards
+0x256E ; terrain overhead (8 rows up, one pixel back)? fall off: turn round, faller
+0x25E1 ; frames 0-3: is the wall still there 7+frame rows up? if not, hoist over (state 0040)
+0x2637 = hoister
+0x2637 ;; hoisting: up 2 px on each of frames 1-4, walker after 8 frames [emu]
+
+0x2693 = builder
+0x2693 ;; ===== builder: 12 bricks, each 6 px wide; 2 px forward and 1 px up per brick [emu] =====
+0x2693 ; 16 frames per brick
+0x26A2 ; frame 10 with 3 or fewer bricks left: the warning click
+0x26D7 ; frame 9: lay the brick (0x5F0F) in row y-1
+0x26E4 ; frame 0: step: x += dir, y -= 1
+0x26EF ; level edge: stop (turn round)
+0x2700 ; head would hit terrain: stop (turn round)
+0x270E ; second x += dir
+0x271E ; bricks left (+21) -1; none left: shrug (0x27A5)
+0x2726 ; terrain 9 rows up, 2 px ahead: stop (turn round)
+0x2752 ; reached the top of the level: stop without turning
+0x2763 ; stop building: walker
+0x27A5 ; out of bricks: walker with +24 bit 7 = shrugging for 8 ticks [emu]
+
+0x27E8 = blocker
+0x27E8 ;; ===== blocker: stands still; stops blocking if the ground goes =====
+0x27FC ; no ground under the feet: walker (and falls next tick), give the trigger cells back
+0x283B = blocker_release
+0x283B ; restore the 3x3 trigger cells saved in +16..+1E when the blocker was assigned
+
+0x287D = basher
+0x287D ;; ===== basher: 32 frames = 2 strokes; 5 px forward per stroke [emu] =====
+0x2890 ; frames 2-5 of each stroke: cut bash mask (frame-2) out of the terrain (0x5FAC)
+0x28A4 ; frame 5 (first stroke only): any terrain 8-11 px ahead at y-6? if none, stop
+0x28FE ; nothing left to bash: walker
+0x293A ; frames 11-15 of each stroke: x += dir
+0x2940 ; level edge: turn round
+0x294B ; ground below within 3 px? if not, start falling
+0x2A00 ; check the trigger cell ahead (2 cells = 8 px forward, 8 px up)
+0x2A31 ; steel: "can't" sound, turn round, walker
+0x2A35 ; one-way 7 (only leftward) and going right: turn round, walker
+0x2A43 ; one-way 8 (only rightward) and going left: turn round, walker
+
+0x2A6D = floater
+0x2A6D ;; ===== floater: frame and drop per tick from the table at DS:2698 [emu] =====
+0x2A6D ; (frame, dy) pairs: dy 3,3,3,3,-1,0,1,1 then 2 a tick from then on
+0x2A80 ; dy 1-3: move down at most dy rows, stopping on ground
+0x2A8C ; other dy (-1, 0): move without a test
+0x2AEC ; landed: walker (a floater never splats)
+
+0x2B35 = miner
+0x2B35 ;; ===== miner: 24 frames per stroke; 4 px forward and 2 px down per stroke [emu] =====
+0x2B47 ; frame 0: y += 1
+0x2B4A ; frame 15: x += 2*dir, then ground check
+0x2B51 ; frame 3: x += 2*dir, y += 1, then ground check
+0x2B5D ; frames 1-2: cut mine mask (frame-1) out of the terrain (0x606B)
+0x2B9D ; no ground: start falling
+0x2C76 ; ground: check the trigger cell (steel 9, one-way 7/8) as the basher does
+
+0x2D0F = oh_no
+0x2D0F ;; ===== oh-no: 16 ticks (still falls), then explode [emu] =====
+0x2D1B ; frame 16: state |= 0002 exploding, explosion sprite, 15 particles (none if falling)
+0x2D83 ; meanwhile it falls up to 3 px a tick (no fall-distance count, no splat)
+
+0x2DB5 = shrugger
+0x2DB5 ; builder shrug: 8 frames, then walker
+
+0x2E04 = bomb_countdown
+0x2E04 ;; ===== bomb countdown +20 (79 ticks), returns AL=0 on the tick it ends [emu] =====
+0x2E0B ; falling, floating, drowning or fried (state & 5404): explode at once, no oh-no
+0x2E12 ; otherwise: oh-no (state |= 8000), sound effect 5
+
+0x2EC0 = check_trigger
+0x2EC0 ;; ===== look up the trigger map under the lemming =====
+0x2EC5 ; only when y < 176
+0x2ECB ; cell = SS:[0x12 + ((y-16)/4)*416 + x/4]; high nibble = object number, low = effect
+0x2EEA ; +2C = cell underfoot; +2B = cell 2 rows up and 2 cells ahead (used by basher/miner)
+0x2F0F ; effect 0: nothing; 1 exit; 2 turn left; 3 turn right; 4 trap; 5 water; 6 fire;
+0x2F0F ; 7, 8 one-way walls and 9 steel are only looked at by diggers, bashers, miners, bombs
+0x2F3B ; 1 = exit: state 2000 (not while falling), exit sound [emu]
+0x2FA2 ; 2 = blocker's left side: a lemming going right turns left
+0x2FAC ; 3 = blocker's right side: a lemming going left turns right
+0x2FB6 ; 4 = trap: object state at DS:17CB + 0x1C*object
+0x2FC5 ; trap already moving (bit 1): the lemming walks through unharmed
+0x2FCE ; start the trap's animation and remove the lemming at once; the trap's own sound
+0x2FF8 ; 5 = water: drowning (state 1000)
+0x304F ; 6 = fire: fried (state 4000)
+
+# ===================================================================== release
+0x30A6 = release
+0x30A6 ;; ===== release a lemming when the countdown DS:0048 runs out =====
+0x30B0 ; not before the trapdoors open (DS:0055, tick 35 of the start sequence)
+0x30BA ; DS:0048 counts down; reload from DS:0049 = 4 + (99 - release rate) / 2 [emu]
+0x30C9 ; all DS:0047 lemmings out: stop
+0x30D7 ; trapdoor = released count & 3 -> DS:0E98 table of 4 (x, y)
+0x30EE ; clear the new record, put it at the trapdoor, facing right, falling, distance 3
+0x314B ; DS:0043 += 1 [emu]
+
+# ===================================================================== skill assignment
+0x3150 = assign_skill
+0x3150 ;; ===== assign the selected skill DS:0082 to the lemming under the cursor =====
+0x3150 ; not while paused, not during the lemming update, not with nobody under the cursor
+0x3168 ; left button DS:0014 bit 0; DS:0061 latch = one assignment per click
+0x317C ; DS:0058 = lemming chosen by 0x3CDE
+0x3180 ; DS:0082: 2 climber 3 floater 4 bomber 5 blocker 6 builder 7 basher 8 miner 9 digger
+0x31BE ; button up: release the latch
+0x31C4 ; bomber: count DS:0070 > 0, no countdown yet, not splatting/exploding/fried/oh-no
+0x31E1 ; +20 = 79 [emu]
+0x31E5 ; every successful assignment: "select" sound
+0x320D ; digger (DS:007F): not on steel; only walker, builder, basher or miner (state & F57F = 0)
+0x3271 ; the first choice can't take it: try the other lemming under the cursor (DS:005A)
+0x329B ; climber (DS:006A): not already, not splatting/exploding/blocking
+0x32BD ; builder (DS:0076): not at the top of the level; only walker, digger, basher, miner
+0x32F2 ; +21 = 12 bricks [emu]
+0x3336 ; blocker (DS:0073): only walker, digger, builder, basher, miner (state & F56F = 0)
+0x3348 ; refuse if another blocker's cells (2, A, 3) are anywhere in the 4x4 cells around
+0x3422 ; take the 3x3 trigger cells around the lemming: rows of 2, A, 3 (turn left, centre,
+0x3422 ; turn right); the old cells are kept in +16..+1E [emu: a walker turns 6 px before it]
+0x34CE ; basher (DS:0079): only walker, digger, builder, miner
+0x34DC ; refuse at a one-way cell against the direction; steel: "can't" sound only
+0x3557 ; floater (DS:006D): not already, not splatting/exploding/blocking
+0x3598 ; miner (DS:007C): only walker, digger, builder, basher; not on steel;
+0x3598 ; refuse at a one-way cell against the direction, steel ahead: "can't" sound only
+
+0x3634 = draw_lemmings
+0x3634 ;; draw every lemming still out and count them in DS:0045 (shown as OUT)
+
+# ===================================================================== level setup
+0x368E ; clear the level area of video memory (A000:4A40, 0x8880 bytes)
+0x36B6 = read_level_header
+0x36B6 ;; ===== copy the level header (big-endian words) into the play variables =====
+0x36BC ; release rate -> DS:0064 (minimum) and DS:0067 (current)
+0x36C7 ; number of lemmings -> DS:0047 (at most 80: the table has 80 slots)
+0x36D0 ; number to be saved -> DS:0044
+0x36D9 ; time limit in minutes -> clock digit DS:20A7 (one digit: 0-9 minutes)
+0x36E5 ; skill counts -> DS:006A, 006D, 0070, 0073, 0076, 0079, 007C, 007F
+0x372D ; start x -> scroll DS:0000 (+16)
+0x374F ; draw the terrain pieces (DS:10EB, 4 bytes each, FFFF ends) or the special graphic
+0x376A ; object table (0x378A), steel (0x3839), triggers (0x37C2), entrances (0x389F)
+0x378A ; DS:17CB: one 0x1C-byte state per object, copied from its ground-file definition
+0x37C2 = build_trigger_map
+0x37C2 ;; trigger areas of the first 16 objects: cells (x/4 + def+0E, y/4 + def+10 - 1),
+0x37C2 ;; def+12 x def+13 cells, value = object number << 4 | effect (def+14)
+0x3839 ; steel areas (DS:172B, 32 x 4 bytes): cells of value 9
+0x389F = find_entrances
+0x389F ;; trapdoors = objects of type 1; drop point = object (x + 24, y + 30) -> DS:0E98
+0x38D6 ; fill 4 slots: 1 door A,A,A,A; 2 doors A,B,B,A; 3 doors A,B,C,B; 4 doors A,B,C,D
+0x3926 ; no trapdoor at all: (256, 16)
+0x39CE ;; panel and release set-up
+0x39D1 ; first release 20 ticks after the trapdoors open (tick 55 of the level) [emu]
+0x39D6 ; interval = 4 + (99 - RR) / 2 ticks: RR 1 -> 53, RR 50 -> 28, RR 99 -> 4 [emu]
+
+0x3AC8 = update_panel
+0x3ACE ; IN % = saved * 100 / DS:0047, rounded down -> DS:0040 [emu]
+
+# ===================================================================== cursor
+0x3CDE = find_lemming_under_cursor
+0x3CDE ;; ===== which lemming is under the cursor, and the status-line name =====
+0x3D0A ; cursor point in the level = (scroll - 16 + cursor x, cursor y + 8)
+0x3D27 ; hit box: x-12 .. x, y-11 .. y+1 (from the sprite offsets)
+0x3D79 ; busy lemmings (shrugging or a skill state) are kept apart from the others
+0x3DB4 ; right button held: only consider non-busy lemmings; otherwise prefer a busy one
+0x3DFA ; name: BUILDER while shrugging, CLIMBER/ATHLETE, FLOATER, BLOCKER, BUILDER, BASHER,
+0x3DFA ; MINER, DIGGER, FALLER, WALKER (table at DS:48BF; bombers and others show their action)
+
+# ===================================================================== input
+0x3E6F = handle_input
+0x3E6F ;; ===== keys and panel clicks (called from the timer interrupt) =====
+0x3E72 ; F1 / F2: release rate down / up
+0x3E80 ; keypad + or F11: pause
+0x3E8E ; F12 or Del: nuke
+0x3E9C ; F3-F10: select climber .. digger
+0x3EF9 ; left button on the panel (cursor y >= 184)
+0x3F1F ; panel slot = (x - 8) / 16: 0 RR-, 1 RR+, 2-9 skills, 10 pause, 11 nuke
+0x3F92 ; the minimap: scroll there
+0x3FEF = nuke
+0x3FEF ; nuke needs two presses no more than 5 ticks apart
+0x400B ; DS:004B = FF; DS:0047 = lemmings released so far, so no more come out and
+0x400B ; IN % is worked out against the released number from now on [emu]
+0x4018 ; pause toggles DS:002B (at most every 2 ticks)
+0x403D ; release rate up, to 99; one change per panel redraw (every 3 ticks while held)
+0x4068 ; release rate down, not below the level's own rate DS:0064
+0x4085 ;; scrolling: cursor at the screen edge scrolls 8 px a tick (16 with the right button)
+0x40E5 ; right: scroll DS:0000 at most 0x500 (1280); the view shows x scroll .. scroll+319 [emu]
+0x410F = redraw_view
+0x410F ;; mark the 41 8-pixel columns in view (DS:0EA8) and both pages' save buffers for a full redraw
+0x414F ; left: scroll at least 0x10 (16): the view never goes left of x 16 or right of x 1599 [emu]
+
+# ===================================================================== results
+0x454C ;; menu "play": load the level, show the preview, then 0x00FB
+0x46EB = results
+0x46EB ;; ===== results screen =====
+0x471D ; pass if IN % >= needed % (DS:0041 = to-save * 100 / lemmings, rounded down) [emu]
+0x4729 ; passed: next level, code shown; after level 120 the "Congratulations" screen
+0x4778 ; failed: retry or menu
+0x48F6 = rating_message
+0x48F6 ;; message by IN % (a) against needed % (n):
+0x48F6 ;;   a = 100 Superb; a = 0 ROCK BOTTOM; a < n/2 Better rethink; a < n-5 A little more practice;
+0x48F6 ;;   a < n-1 pretty close; a = n-1 OH NO so near; a = n RIGHT ON; a < n+20 no problem; else stormed
+0x4955 ; message pointers (DS offsets) for the nine cases above
+
+# ===================================================================== terrain
+0x5DC6 = terrain_at_lemming
+0x5DC6 ;; ES:DI and AH = byte and bit of pixel (x, y) in the level bitmap; read it = solid test
+0x5DC6 ;; level bitmap: A000:4A40 + (y-16)*208 + x/8; 1664 x 160 pixels; y 16..175 on screen
+0x5DF8 = cut_explosion
+0x5DF8 ;; erase the 16x22 explosion mask (main.dat section 1, pre-shifted copies in DS:1FE8 seg)
+0x5DF8 ;; writes colour 0 through the mask: set/reset 0 on all planes, bit mask = mask byte
+0x5EBA = erase_row_3bytes
+0x5EBA ; erase a 3-byte row through a mask (digger), returns the old bits
+0x5F0F = lay_brick
+0x5F0F ;; brick: 6 px (mask 0xFC) in row y-1, written into plane 3 only, so the pixel
+0x5F0F ;; gets colour 8 + whatever it had: solid. Starts at x facing right, x-4 facing left [emu]
+0x5FAC = cut_bash_mask
+0x5FAC ; 16x10 bash mask, 4 frames, right/left sets
+0x606B = cut_mine_mask
+0x606B ; 16x13 mine mask, 2 frames, right/left sets; one row lower on frame 2
+0x6141 = terrain_at
+0x6141 ; as 0x5DC6 but for (CX, BX)
+
+# ===================================================================== objects
+0x7BB8 = draw_objects
+0x7BB8 ;; draw the 32 objects on the page being drawn (not into the level), every frame, in order;
+0x7BB8 ;; an object whose x word is 0 is not there. BP = the object's flag bytes 6-7 (40h only on
+0x7BB8 ;; terrain, 80h behind; 8Fh upside down), bit 0 cleared so 8822h takes its object paths [emu]
+0x7BF2 ; SI = the current frame's data (state +17, set by 7C0Ah), DI = its mask (+ the mask offset, +08)
+0x7C0A = animate_objects
+0x7C0A ;; objects with bit 1 set in their state word animate; one-shot ones (bit 0, traps)
+0x7C0A ;; clear bit 1 when the animation wraps, so the trap is armed again
+0x7C21 ; trapdoors (type 1) wait for DS:0055 (tick 35)
+0x7C67 = draw_terrain_piece
+0x7C67 ;; one terrain piece into the level (A000:4A40): AX = its first word, BX = its second.
+0x7C67 ;; x = AX bits 0-12 (13 bits); y = (BX >> 7, signed) - 4; the piece = BX bits 0-5 (table DS:1D0B,
+0x7C67 ;; 8 bytes each). BP for 8822h: 0Fh | 80h if upside down (AX bit 14) | 40h if erase (bit 13);
+0x7C67 ;; + 0F00h if erase, + 8000h if no overwrite (bit 15). 8822h tests 8000h first, so a piece
+0x7C67 ;; flagged both is drawn "no overwrite", not erased [emu]
+0x8822 = draw_item
+0x8822 ;; draw a terrain piece or object (planar, 4 planes + mask) at (AX, BX), DL x CL, data at SI/DI.
+0x8822 ;; BP bit 0 set: terrain into the level; clear: an object on the screen page (939Eh).
+0x8822 ;; "Terrain" in every test below is plane 3 set: a colour of 8-15, whatever drew it.
+0x88EA ; terrain: 4000h (unused) / 8000h no overwrite (8B42h) / 20h / 40h erase (909Ch) / else over
+0x939E = draw_object_paths
+0x93D2 ; objects: 4000h only on terrain (969Ch) first, then 8000h behind (953Eh), else over (93F6h)
+0x953E ;; behind: read mode 1 compares plane 3; bit mask = NOT terrain; each plane's source written
+0x953E ;; with no object mask, so the whole rectangle where there's no terrain takes the object,
+0x953E ;; see-through pixels as 0 [emu]
+0x969C ;; only on terrain: bit mask = terrain AND the object's mask; set/reset on planes 1-3 with value
+0x969C ;; 4, plane 0 from the source: the pixel becomes colour 4, or 5 where the object's colour is
+0x969C ;; odd [emu]
+
+# ===================================================================== data
+0xC128 ;; DS:2698 floater table: 113 (frame, dy) pairs
+0xE34F ;; DS:48BF status-line names, 7 characters each

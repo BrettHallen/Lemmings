@@ -1,0 +1,193 @@
+# Notes for tools/disasm.py: the AdLib music/effects driver (adlib.dat).
+# Offsets are in the decompressed driver (22,125 bytes). The game loads it at
+# offset 0 of its own segment and calls it through INT 61h with AH = function.
+# See docs/music_format.md for the data format these routines play.
+target adlib.dat
+
+code 0x0000 0x006D
+data 0x006D 0x00A3 6
+code 0x00A3 0x00ED
+data 0x00ED 0x0115 8
+code 0x0115 0x03EA
+data 0x03EA 0x03FA 2
+code 0x03FA 0x05A8
+data 0x05A8 0x05AC 4
+data 0x05AC 0x0660 20
+data 0x08A3 0x08A7 4
+data 0x08A7 0x0927 16
+data 0x0927 0x0AA7 32
+data 0x0AA7 0x0B07 12
+data 0x0B07 0x0B67 12
+data 0x0B67 0x0B98 2
+data 0x54E3 0x5609 16
+data 0x55E5 0x5609 2
+
+0x0000 ;; ===== INT 61h entry: dispatch on AH =====
+0x0000 = int61_entry
+0x0000 ; AH=0: tick (the game calls this once per video frame)
+0x0007 ; AH=1: detect the card
+0x000E ; AH=2: stop everything
+0x0015 ; AH=3: request tune AL
+0x0019 ; AH=4: start sound effect AL
+0x001D ; AH=5: set "tune playing" byte
+0x0021 ; any other AH: nothing
+0x0022 = fn3_request_tune
+0x0025 ; tune_request = AL (started by the next tick)
+0x002A = fn4_start_effect
+0x002D ; effect_request = AL
+0x0032 = fn5_set_playing
+0x0035 ; tune_playing = AL (0 lets a new request start)
+0x003A = fn2_stop
+0x0042 ; key off every voice that was in use
+0x0045 ; DX = 0x388 (not used by write_reg, which reads [0x08A3])
+0x0048 ; 27 (register, value) pairs at 0x006D: clear the chip
+0x0055 ; mark all 9 voices inactive
+0x006D ;; reset table: words, low byte = register, high byte = value
+0x006D ; per voice: 0x80+mod op = 0x0F, 0x80+car op = 0x0F (fast release), 0xB0+voice = 0 (key off)
+0x00A3 ;; ===== AH=1: AdLib detection (the usual timer-flag test) =====
+0x00A3 = fn1_detect
+0x00A9 ; reg 4 = 0x60: reset both timers
+0x00AF ; reg 4 = 0x80: reset IRQ
+0x00B5 ; read status (expect 0)
+0x00B7 ; reg 2 = 0xFF: timer 1 count
+0x00BD ; reg 4 = 0x21: start timer 1
+0x00C3 ; wait
+0x00C8 ; read status (expect 0xC0: timer 1 expired)
+0x00E5 ; AL = 1: card found
+0x00E9 ; AL = 0: no card
+0x00ED ;; variables
+0x00ED ; +0 tune_request (AH=3) +1 tune_playing (AH=5) +2 tune_latch +3 effect_request (AH=4)
+0x00F1 ; "AdLib Music by Sound Images (c) 1991"
+0x0115 ;; ===== AH=0: tick =====
+0x0115 = fn0_tick
+0x0121 ; start a requested tune
+0x0124 ; start a requested effect
+0x0127 ; row countdown: voices step only when it reaches 0
+0x012B ; update voice 0 .. voice 8 (structures at 0x05AC, 20 bytes each)
+0x0161 ; end of a row: reload the countdown with the tune's speed
+0x0177 ;; ----- update one voice (DI = voice structure) -----
+0x0177 = voice_update
+0x0177 ; +0x10 = 0: voice not in use
+0x0182 ; +0x10 = 2: sound effect, steps every tick
+0x0189 ; music: only on the tick that ends a row
+0x0190 ; count down the note length (+1)
+0x0196 ; still playing: apply slide, then the early key-off
+0x019E ;; ----- read pattern bytes until one that takes time -----
+0x019E = read_event
+0x01A1 ; byte >= 0x80: command
+0x01A5 ; 0x00-0x7F: note. +0 = note
+0x01A9 ; key off (re-write the last B0 value without the key-on bit)
+0x01B0 ; set frequency and key on
+0x01B3 = set_length
+0x01B3 ; save pattern position, length counter = current note length (+0x11)
+0x01C0 = cmd81_rest
+0x01C0 ; 0x81: key off, stop the slide, then wait one note length
+0x01CE = commands
+0x01CE ; 0xE0-0xFF: note length
+0x01D4 ; 0xC0-0xDF: instrument
+0x01DA ; 0xB0-0xBF: level (+1 data byte)
+0x01E0 ; 0x80-0x8F: jump table at 0x03EA (only 0x80-0x87 are valid)
+0x01EC = cmdE0_length
+0x01EC ; note length = byte - 0xDF (1..32 rows)
+0x01F4 = cmdB0_level
+0x01F4 ; +0x0E = next byte (modulator level index)
+0x0208 ; modulator 0x40 reg = level_table[byte & 0x7F] | KSL bits 4-5 of instrument +0x0C
+0x021F ; carrier 0x40 reg = level_table[instrument +0x0B + instrument +0x0A] | KSL bits 0-1
+0x0248 = cmdC0_instrument
+0x0248 ; +4 = instrument number; DI < voice 4 uses the tune's instruments,
+0x0261 ; voices 4-8 use the effect instruments at 0x54E3
+0x026C ; +2 = instrument pointer = base + (n-1)*16
+0x0270 ; DL/DH = modulator/carrier operator offsets (+5/+6)
+0x0274 ; ins+0 -> 0x60 mod (attack/decay)
+0x027F ; ins+1 -> 0x60 car
+0x028A ; ins+2 -> 0x80 mod (sustain/release)
+0x0295 ; ins+3 -> 0x80 car
+0x02A0 ; ins+6 -> 0xE0 mod (waveform)
+0x02AB ; ins+7 -> 0xE0 car
+0x02B6 ; ins+9 -> 0xC0 voice (feedback/connection)
+0x02C3 ; ins+4 -> 0x20 mod (AM/VIB/EG/KSR/MULT)
+0x02CE ; ins+5 -> 0x20 car
+0x02D9 ; ins+8 -> +0x12 transpose
+0x02E1 ; ins+10 -> +0x0E, modulator level via level table
+0x0305 ; ins+11 -> +0x0F, carrier level = table[ins+11 + ins+10]
+0x0339 ;; ----- slide: +0x13 is 0, +1 or -1 semitone per row -----
+0x0339 = apply_slide
+0x0349 ;; ----- note -> OPL frequency -----
+0x0349 = set_frequency
+0x034B ; index = note + transpose + 4 (8-bit; no range check)
+0x0359 ; BL = octave_table[index] (0x0AA7), AL = semitone_table[index] (0x0B07)
+0x036B ; F-number = word at 0x0927 + semitone*32 (only the first of 16 words is used)
+0x0371 ; block = octave - 1 ...
+0x0373 ; ... unless the F-number has bit 15 set (semitones 7-11): block = octave
+0x037D ; block < 0: block 0 and halve the F-number
+0x0382 ; 0xA0+voice = F-number low byte
+0x038E ; 0xB0+voice = key-on | block<<2 | F-number bits 8-9
+0x039D ; +8 keeps (register, value) for the next key-off
+0x03AA ;; ----- stop: key off every voice the tune used -----
+0x03AA = stop_tune
+0x03C3 ; clear tune_request and tune_playing
+0x03CA ;; ----- early key-off (gate) -----
+0x03CA = gate_check
+0x03CA ; not if the next pattern byte is a tie (0x82)
+0x03D3 ; when the rows left = instrument +0x0E: key off and stop the slide
+0x03EA ;; jump table for commands 0x80-0x87
+0x03EA ; 0x80 end of pattern -> 0x0415
+0x03EC ; 0x81 rest -> 0x01C0
+0x03EE ; 0x82 tie -> 0x01B3
+0x03F0 ; 0x83 stop tune -> 0x03AA
+0x03F2 ; 0x84 transpose -> 0x0430
+0x03F4 ; 0x85 voice off -> 0x043A
+0x03F6 ; 0x86 slide up -> 0x0447
+0x03F8 ; 0x87 slide down -> 0x044F
+0x03FA = order_loop
+0x03FA ; order list word 0: the next word is the offset of the entry to loop to
+0x0415 = cmd80_end_of_pattern
+0x0415 ; next word in the order list = next pattern (offset + 0x0B6E)
+0x0430 = cmd84_transpose
+0x0430 ; +0x12 = next byte (replaces the instrument's transpose)
+0x043A = cmd85_voice_off
+0x043A ; key off and mark the voice unused (effects end with this)
+0x0447 = cmd86_slide_up
+0x044F = cmd87_slide_down
+0x0457 ;; ----- start a requested tune -----
+0x0457 = start_tune
+0x0457 ; a tune already playing blocks new requests until AH=5 AL=0 or AH=2
+0x0478 ; tune >= 22: stop instead
+0x047F ; header = word at 0x0B6C + 2*tune
+0x048E ; clear the in-use flag of all 9 voices
+0x04AB ; header +0: word, stored at 0x05A8 and never read
+0x04AF ; header +2: instrument table offset (+0x0B6E)
+0x04B6 ; header +4: speed (ticks per row)
+0x04BA ; header +5: number of voices
+0x04C3 ; header +6: one order list offset per voice (+0x0B6E)
+0x04DB ; length counter 1 so the first row reads at once; in use = 1 (music)
+0x04F1 ; key off all voices
+0x04FE ; 0x01 = 0x20: allow waveform select
+0x0504 ; 0xBD = 0xC0: deep tremolo and deep vibrato, melodic mode
+0x050A ; 0x08 = 0
+0x0510 ; 0x04 = 0x21
+0x0516 ; row countdown = 1: first row on this tick
+0x051C ;; ----- start a requested effect -----
+0x051C = start_effect
+0x0524 ; effect >= 19: ignored
+0x0529 ; look for a free voice among 8, 7, 6, 5
+0x053D ; in use = 2 (effect: steps every tick)
+0x0547 ; effect data = word at 0x55E3 + 2*effect (absolute offset)
+0x0559 ;; ----- write AH to OPL register AL, with the usual status-read delays -----
+0x0559 = write_reg
+0x05A0 = read_status
+0x05A8 ; header word 0 of the current tune (unused)
+0x05AC ;; voice structures, 20 bytes each, voices 0-8:
+0x05AC ;; +0 note  +1 rows left  +2 instrument ptr  +4 instrument no  +5 mod op  +6 car op
+0x05AC ;; +7 voice  +8 last B0 reg/value  +0A order list ptr  +0C pattern ptr  +0E mod level
+0x05AC ;; +0F car level offset  +10 in use (0/1 music/2 effect)  +11 note length  +12 transpose  +13 slide
+0x08A3 ; OPL base port (0x388)
+0x08A7 ;; level table: index 0-127 -> attenuation 63..0 (2 indexes per step)
+0x0927 ;; F-number table: 12 semitones x 16 words (only word 0 of each is used)
+0x0927 ; C = 0x2B2 (block octave-1); G..B have bit 15 set: block = octave
+0x0AA7 ;; octave of each note index 0-95
+0x0B07 ;; semitone of each note index 0-95
+0x0B67 ;; 0x0B68 instrument base, 0x0B6A speed, 0x0B6B row countdown, 0x0B6C voice count
+0x0B67 ;; 0x0B6E: tune header offsets, tune 1-21 (absolute); song data offsets are relative to 0x0B6E
+0x54E3 ;; effect instruments (16 bytes each), used by voices 4-8
+0x55E5 ;; effect data offsets, effects 1-18 (absolute)

@@ -1,0 +1,61 @@
+# Builds the SDL3 desktop game (Remake_SDL3) for macOS, Windows and Linux and
+# packs each for players (Remake_SDL3/dist/package.sh), with its licences and
+# notices, and the source the LGPL asks for (lemmings-sdl3-src.tar.gz). Runs on
+# a push that touches it, and from release.yml for a release. No game files
+# are used or included: the game reads the player's own at run time.
+name: desktop
+
+on:
+  push:
+    paths: ["Remake_SDL3/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, name: macos,
+             cmake: "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"}
+          - {os: windows-latest, name: windows, cmake: ""}
+          - {os: ubuntu-22.04, name: linux, cmake: ""}     # (the older glibc: runs on more Linuxes)
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: Remake_SDL3
+    steps:
+      - uses: actions/checkout@v4
+      - name: SDL's build needs (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev \
+            libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev libegl1-mesa-dev \
+            libgl1-mesa-dev libgles2-mesa-dev libdrm-dev libgbm-dev libasound2-dev libpulse-dev \
+            libpipewire-0.3-dev libdbus-1-dev libudev-dev libdecor-0-dev wayland-protocols
+      - name: Version
+        run: |
+          v=${GITHUB_REF_NAME}
+          [[ $GITHUB_REF == refs/tags/* ]] || v="dev-${GITHUB_SHA::7}"
+          echo "LEM_VERSION=$v" >> "$GITHUB_ENV"
+      - name: Configure (SDL 3 is downloaded and built in, statically)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DLEM_FETCH_SDL=ON -DLEM_VERSION="$LEM_VERSION" ${{ matrix.cmake }}
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Runs
+        run: |
+          exe=$(find build -name lemmings.exe -o -path '*lemmings.app/Contents/MacOS/lemmings' -o -path build/lemmings | head -1)
+          echo "$exe"
+          "$exe" --version
+      - name: Pack
+        run: bash dist/package.sh build out ${{ matrix.name }}
+      - name: The source (for the LGPL)
+        if: runner.os == 'Linux'
+        run: git archive --format=tar.gz --prefix=lemmings-sdl3-src/ -o out/lemmings-sdl3-src.tar.gz HEAD:Remake_SDL3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lemmings-sdl3-${{ matrix.name }}
+          path: Remake_SDL3/out/*

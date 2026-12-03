@@ -1,0 +1,130 @@
+# Notes for tools/disasm.py: the Tandy 1000 / PCjr music/effects driver (tandysnd.dat).
+# Offsets are in the decompressed driver (21,702 bytes; it also uses memory past
+# the end of the file, up to about 0x5960). Same INT 61h interface as adlib.dat.
+# The chip is the TI SN76496 at port 0xC0: 3 square-wave voices + 1 noise voice.
+# Annotated less fully than adlib_driver.notes; see docs/music_format.md section 6.
+target tandysnd.dat
+
+code 0x0000 0x004A
+data 0x004A 0x0074 14
+code 0x0074 0x0762
+data 0x0762 0x07A2 16
+data 0x07A2 0x07BA 2
+data 0x07BA 0x0809 16
+data 0x0809 0x089A 16
+data 0x089A 0x095C 48
+data 0x095C 0x0986 2
+data 0x53EC 0x5410 2
+
+0x0000 ;; ===== INT 61h entry: dispatch on AH (same functions as the AdLib driver) =====
+0x0000 = int61_entry
+0x0019 = fn3_request_tune
+0x001C ; tune_request = AL
+0x0021 = fn4_start_effect
+0x0024 ; effect_request = AL
+0x0029 = fn5_set_playing
+0x002C ; tune_playing = AL
+0x0031 = fn2_stop
+0x0043 = fn1_detect
+0x0046 ; always AL = 0: the game detects a Tandy itself (vgalemmi 0x060C)
+0x004A ; +0 tune_request +1 tune_playing +2 effect_request +3 effect owning voice 3 (priority)
+0x004E ; "Tandy Music by Sound Images (c) 1991"
+0x0074 ;; ===== AH=0: tick =====
+0x0074 = fn0_tick
+0x007E ; start a requested tune
+0x0081 ; row countdown (0x07A0)
+0x0085 ; update voices 0-2 (music) and 3 (effects); structures 0x30 bytes at 0x089A
+0x009D ; combine the voices' noise-enable bits; an effect overrides voice 3's
+0x00B8 ; noise volume from whichever voice owns the noise
+0x00BB ; end of row: reload countdown with the speed, then start a requested effect
+0x00CC ; write all chip registers
+0x00D8 ;; ----- write every SN76496 register from the voice structures, every tick -----
+0x00D8 = write_chip
+0x00D8 ; tone 0 period (+6 of voice 0), low 4 bits with latch 0x80
+0x00E1 ; then the high 6 bits
+0x00F1 ; volume 0 (+8), 0x90 | (15 - volume)
+0x00FA ; tone 1, volume 1
+0x011C ; noise control 0xE5: white noise, shift rate = clock/1024 (resets the LFSR every tick)
+0x0120 ; noise volume
+0x0129 ; tone 2 + volume 2 come from voice 2, or from the effect voice while an effect plays
+0x0176 ;; ----- start a requested tune -----
+0x0176 = start_tune
+0x018F ; tune >= 22: ignored
+0x0196 ; header = word at 0x095C + 2*(tune-1) (absolute)
+0x01A4 ; +0 word (stored at 0x5630, unused)
+0x01A8 ; +2 instrument table (+0x095C)
+0x01AF ; +4 speed; +5 skipped
+0x01B4 ; +6.. order lists for voices 0-2 (+0x095C; 0 = voice unused)
+0x01DA ; port 0x61 bits 5-6 = 11: route the SN76496 to the speaker (Tandy/PCjr)
+0x01E3 = init_voice
+0x020C ;; ----- update one voice (DI = voice structure) -----
+0x020C = voice_update
+0x0222 ; rows left (+5)
+0x0227 ; slide, early release, then envelopes and modulations every tick
+0x023D ;; ----- read pattern bytes -----
+0x023D = read_event
+0x0244 ; note: +9 = note, frequency, start the envelope
+0x029E = commands
+0x029E ; 0xE0-0xFF length, 0xC0-0xDF instrument, 0xB0-0xBF volume, 0xA0-0xAF arpeggio, 0x80-0x97 table at 0x076B
+0x02BD = cmdE0_length
+0x02C5 = cmdB0_volume
+0x02CD = cmdC0_instrument
+0x02CD ; 16-byte instrument; instrument byte 0 = 0x2F marks a noise (drum) instrument
+0x02E4 ; the effect voice uses the effect instruments at 0x52DA
+0x03A5 = cmdA0_arpeggio
+0x03A5 ; arpeggio table = word at 0x07A2 + 2*(cmd-0xA0)
+0x03C0 = apply_slide
+0x03D0 = apply_arpeggio
+0x03F2 ;; ----- note -> SN76496 period -----
+0x03F2 = set_period
+0x03F5 ; index = note + instrument offset (+0x2C) + global transpose (0x5958) + 7
+0x0404 ; period = word at 0x0809 + 2*index (index 0 = C two octaves below middle C)
+0x0420 = cmd91_jump
+0x0421 = order_loop
+0x0439 = cmd80_end_of_pattern
+0x044F = envelope
+0x044F ; volume envelope: attack (+0x0C/+0x0D), decay (+0x0F/+0x10), release (+0x14)
+0x04AC = gate_check
+0x04C8 = cmd81_slide_up
+0x04CF = cmd82_slide_down
+0x04D6 = cmd83_release
+0x04F7 = cmd8A_noise_off
+0x04FF = cmd84_arpeggio_off
+0x0506 = cmd85_pitch_sweep
+0x051A = cmd86_pitch_sweep2
+0x0535 = cmd87_sweep_off
+0x053C = cmd88_vibrato
+0x055D = cmd89_vibrato_off
+0x0565 = cmd8B_noise_on
+0x058A = noise_owner
+0x05D1 = cmd8F_offset
+0x05DA = cmd93_drum_a
+0x0605 = cmd95_drum_b
+0x0626 = cmd96_global_transpose
+0x062F = cmd92_effect_end
+0x062F ; frees voice 3 for the music again
+0x0635 = cmd97_speed
+0x063E = cmd94_nop
+0x0641 = stop_all
+0x0641 ; also command 0x90
+0x0679 ; all four volumes off
+0x068F = sweep
+0x06B7 = vibrato
+0x071B ;; ----- start a requested effect (only at the end of a row) -----
+0x071B = start_effect
+0x0728 ; a lower effect number has priority over a higher one already playing
+0x0739 ; voice 3 structure (0x092A), in use = 2
+0x0758 ; effect data = word at 0x53EA + 2*effect (absolute)
+0x0762 ;; variables: 0x0764-0x0768 noise envelope, 0x0769 noise volume, 0x076A noise owner bits
+0x076B ;; command jump table 0x80-0x97
+0x07A0 ;; 0x079F speed, 0x07A0 row countdown, 0x07A1 tune latch
+0x07A2 ;; arpeggio table offsets (commands 0xA0-0xAB)
+0x07BA ;; arpeggio tables: semitone offsets, bit 7 = loop back to the start
+0x07BA ; ("MUSIC BY SOUND IMAGES (C) 1991" is hidden in here)
+0x0809 ;; period table: 72 words, C two octaves below middle C upwards (3.579545 MHz / 32 / period)
+0x089A ;; voice structures, 0x30 bytes each: voices 0, 1, 2 (music) and 3 (effects)
+0x089A ;; +0 order ptr +2 pattern ptr +4 flags +5 rows left +6 period +8 volume +9 note +0A length
+0x089A ;; +0B/+0E envelope +11 volume +12 slide +13 release row +1C arpeggio ptr +2C note offset
+0x089A ;; +2D in use (0/1 music/2 effect) +2E noise on +2F voice bit
+0x095C ;; tune header offsets, tune 1-21 (absolute); song data offsets are relative to 0x095C
+0x53EC ;; effect data offsets, effects 1-18 (absolute)

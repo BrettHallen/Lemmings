@@ -1,0 +1,80 @@
+# Notes for tools/disasm.py: the sound and timer code in vgalemmi.exe.
+# Offsets are in the unpacked load image (as tools/pklite.py writes it).
+# Code segment base = image 0; data segment DS = 0x09A9 (image 0x9A90), so a
+# DS:xxxx variable is at image 0x9A90 + xxxx.
+# tgalemmi.exe and cgalemmi.exe use the same scheme at other offsets.
+target vgalemmi.exe
+
+code 0x00C8 0x00FB
+code 0x0361 0x03D7
+code 0x054E 0x062B
+code 0x15AD 0x16A9
+code 0x17C7 0x18B2
+code 0x44D5 0x44E9
+data 0x44E9 0x44EC 3
+code 0x482F 0x4877
+data 0x4877 0x4888 17
+data 0x4888 0x488C 4
+
+0x00C8 ;; ----- start-up: measure the video frame, then run the timer at that rate -----
+0x00C8 ; calibrate_timer: PIT count for one frame -> DS:1FC9
+0x00CB ; PIT 18.2 Hz while loading
+0x00E0 ; (the call to the key-disk check)
+0x00E6 ; PIT channel 0 = DS:1FC9: one timer interrupt per video frame
+0x0361 ;; ----- level start sounds, driven by a step counter DS:0052 -----
+0x0365 ; step 15: effect 3; step 35: effect 2 and DS:0055 = 0xFF; step 55: start the music
+0x038E ; AH=4 AL=3
+0x03A7 ; AH=4 AL=2
+0x03AD = start_level_music
+0x03AD ; only if music is on (DS:25A7 bit 1)
+0x03B4 ; AH=3 AL = DS:0054 (chosen by select_level_tune), then one tick
+0x054E ;; ===== load a sound driver (called once at start-up) =====
+0x054E = load_sound_driver
+0x054E ; DS:2010 = 0xFF if a driver is already loaded
+0x0558 ; check 0x5AD8 paragraphs are free, then allocate 0x567 (22,128 bytes)
+0x0576 ; INT 61h -> allocated segment:0000
+0x0589 ; load "adlib.dat" (DS:2573) into it, decompressing
+0x059B ; AH=1: is there an AdLib?
+0x05A4 ; yes: DS:2010 = 0xFF, DS:25A7 = 3 (music + effects), DS:1F71 = 2
+0x05B5 ; no: is this a Tandy?
+0x05C6 ; yes: load "tandysnd.dat" (DS:257D) into the same memory
+0x05DD ; request tune 1, tick, request 0, stop, tick (settles the driver)
+0x05F6 ; neither: free the memory; PC speaker only (DS:25A7 = 1)
+0x060C = detect_tandy
+0x0613 ; INT 10h AX=0580h (PCjr/Tandy "read CRT/CPU page registers"); BX stays 0 elsewhere
+0x15AD ;; ===== measure one video frame in PIT ticks =====
+0x15AD = calibrate_timer
+0x15AD ; DS:200E = 0xFF (set by a start-up option): fixed count 0x4000 = 72.8 Hz, no retrace sync
+0x15BF ; 320 scan lines, or 160 on a 200-line (EGA-type) display
+0x15EA ; count PIT ticks over that many lines
+0x15ED ; DS:1FC9 = 0xFFFF - remaining count
+0x1602 = count_lines
+0x1605 ; wait for the start, then the end, of vertical retrace (port 3DA bit 3)
+0x1616 ; PIT channel 0 mode 0, count 0xFFFF
+0x1624 ; count display-enable toggles (port 3DA bit 0) = scan lines
+0x1630 ; latch and read the PIT
+0x1644 = install_timer
+0x1646 ; INT 08h -> 0x17C7
+0x1657 ; INT 60h -> 0842:0182 (the PC-speaker effects player in the game)
+0x1660 ; wait for retrace, then start the PIT with DS:1FC9
+0x17C7 ;; ===== timer interrupt (IRQ0): one per video frame =====
+0x17C7 = irq0_handler
+0x17D6 ; DS:200E = 0xFF: no retrace sync
+0x17E1 ; set the display start address (scrolling) for the next frame
+0x17FE ; wait for vertical retrace to begin
+0x1814 ; re-arm the PIT with DS:1FC9 so the next interrupt comes just before the next retrace
+0x1838 ; per-frame game work
+0x1843 ; every second frame: INT 60h AX=0 (PC-speaker effects)
+0x186F ; every frame: INT 61h AX=0 = music driver tick (if a driver is loaded and sound is on)
+0x1881 ; chain to the BIOS INT 08h every 4th frame (keeps the clock roughly right)
+0x44D5 ;; sound menu option DS:1F71 (0, 1, 2) -> DS:25A7 = 0 off, 1 effects, 3 music + effects
+0x44E9 ; DS:25A7 values
+0x482F ;; ===== choose the tune for the next level -> DS:0054 =====
+0x482F = select_level_tune
+0x482F ; no driver: nothing
+0x4836 ; DS:0FE8 = special level graphic (1-4, 0 = none)
+0x4840 ; DS:1F6D set: advance the tune counter DS:1F6C (0-16, wraps)
+0x4855 ; DS:0054 = table_4877[counter]
+0x4866 ; special level: DS:0054 = table_4888[special - 1]
+0x4877 ; normal levels, in turn: Lemming1, Lemming2, Lemming3, Mountain, Ten Lemmings, CanCan, Tim1-4, Doggie, Tim5-10
+0x4888 ; special levels 1-4 (vgaspec0-3): Awesome, Menace, Beast II, Beast I

@@ -1,0 +1,38 @@
+# Builds the Lemmings file converter (Remake_Spectrum_Next/Converter) for
+# Windows, macOS and Linux: lemconv.pyz, and a program for each that needs no
+# Python. No game files are used or included.
+name: converter
+
+on:
+  push:
+    paths: ["Remake_Spectrum_Next/Converter/**", "Original_IBM/tools/lemdat.py",
+            "Original_IBM/tools/pklite.py", ".github/workflows/converter.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, name: lemconv-windows, exe: lemconv.exe}
+          - {os: macos-latest, name: lemconv-macos, exe: lemconv}
+          - {os: ubuntu-latest, name: lemconv-linux, exe: lemconv}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: Remake_Spectrum_Next/Converter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: python make_dist.py --exe
+      - run: python -m lemconv --version
+      - run: ./dist/${{ matrix.exe }} --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            Remake_Spectrum_Next/Converter/dist/${{ matrix.exe }}
+            Remake_Spectrum_Next/Converter/dist/lemconv.pyz

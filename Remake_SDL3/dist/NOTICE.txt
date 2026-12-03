@@ -1,0 +1,28 @@
+Lemmings (1991) - SDL3 desktop remake
+=====================================
+
+This program plays PC Lemmings (1991, VGA) from your own copy of the game.
+Nothing from the game is in it: no graphics, levels, music or text. The first
+time it runs it asks for the folder that holds your game files.
+Lemmings is a trademark of its owners; this project is not affiliated with them.
+
+The program is built from these parts:
+
+- The remake itself (src/, tools/), Copyright (c) 2026 Brett Hallen, under
+  the MIT licence: LICENSE.txt.
+
+- Nuked OPL3, Copyright (C) 2013-2020 Nuke.YKT, the AdLib (OPL2/OPL3)
+  emulator that plays the music. It is free software under the GNU Lesser
+  General Public License, version 2.1 or later: LICENSES/LGPL-2.1.txt.
+  It is linked into this program statically. As the LGPL asks, the complete
+  source of this program, Nuked OPL3 included, with everything needed to
+  rebuild it (and so to relink it with a changed Nuked OPL3), is published
+  beside this download as lemmings-sdl3-src.tar.gz, and in the project's
+  repository at the same version. Nuked OPL3's own source is at
+  https://github.com/nukeykt/Nuked-OPL3.
+
+- SDL 3 (Simple DirectMedia Layer), Copyright (C) 1997-2025 Sam Lantinga,
+  under the zlib licence: LICENSES/SDL3-zlib.txt.
+
+Nuked OPL3 and SDL come WITHOUT ANY WARRANTY, as their licences say; so does
+the rest of this program.
