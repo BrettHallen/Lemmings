@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install zxbasic==1.18.7
+      - run: pip install zxbasic==1.18.7 pillow     # (pillow: make_nex.py reads the viewer's tables through the graphics tools)
       - run: sh Remake_Spectrum_Next/Engine/build.sh
       - run: python Remake_Spectrum_Next/Converter/make_dist.py
       - uses: actions/upload-artifact@v6
