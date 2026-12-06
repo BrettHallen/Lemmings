@@ -1,7 +1,12 @@
 # Builds what players download and publishes it as a GitHub Release when a
 # version tag (v1.0, v1.1, ...) is pushed:
 #   LEMMINGS.NEX          the Spectrum Next program (built from the .asm sources)
-#   lemconv-windows.exe   the converter for Windows (needs nothing else)
+#   lemconv-windows.exe   the converter for Windows 8.1 or later (needs nothing else)
+#   lemconv-windows7.exe, lemconv-windows7-32bit.exe
+#                         the converter for Windows 7 SP1 (and later), 64- and
+#                         32-bit: built with Python 3.8, the last that runs on
+#                         Windows 7 (a later one stops with "api-ms-win-core-path
+#                         ... dll is missing")
 #   lemconv-macos         the converter for macOS (Apple silicon)
 #   lemconv-linux         the converter for Linux
 #   lemconv.pyz           the converter for any computer with Python 3.8+
@@ -47,6 +52,11 @@ jobs:
           - {os: windows-latest, exe: lemconv.exe, asset: lemconv-windows.exe}
           - {os: macos-latest, exe: lemconv, asset: lemconv-macos}
           - {os: ubuntu-latest, exe: lemconv, asset: lemconv-linux}
+          # Windows 7: Python 3.8 and a PyInstaller of its time (5.x), 64- and 32-bit
+          - {os: windows-latest, exe: lemconv.exe, asset: lemconv-windows7.exe,
+             python: "3.8", arch: x64, pyinstaller: "pyinstaller==5.13.2"}
+          - {os: windows-latest, exe: lemconv.exe, asset: lemconv-windows7-32bit.exe,
+             python: "3.8", arch: x86, pyinstaller: "pyinstaller==5.13.2"}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -56,8 +66,9 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
-      - run: pip install pyinstaller
+          python-version: ${{ matrix.python || '3.12' }}
+          architecture: ${{ matrix.arch || '' }}
+      - run: python -m pip install "${{ matrix.pyinstaller || 'pyinstaller' }}"
       - run: python make_dist.py --exe
       - run: ./dist/${{ matrix.exe }} --version
       - run: mv dist/${{ matrix.exe }} dist/${{ matrix.asset }}
@@ -82,10 +93,10 @@ jobs:
         run: |
           set -e
           found=$(find . -path ./.git -prune -o -type f \( -iname '*.dat' -o -iname '*.exe' -o -iname '*.com' \
-                  -o -iname '*.lvl' -o -iname '*.map' -o -iname '*.bin' \) -print | grep -v '^./assets/lemconv-windows.exe$' || true)
+                  -o -iname '*.lvl' -o -iname '*.map' -o -iname '*.bin' \) -print | grep -vE '^./assets/lemconv-windows(7|7-32bit)?\.exe$' || true)
           if [ -n "$found" ]; then echo "Game-type files found:"; echo "$found"; exit 1; fi
           ls -l assets
-          [ "$(ls assets | LC_ALL=C sort | tr '\n' ' ')" = "LEMMINGS.NEX lemconv-linux lemconv-macos lemconv-windows.exe lemconv.pyz lemmings-sdl3-linux.tar.gz lemmings-sdl3-macos.zip lemmings-sdl3-src.tar.gz lemmings-sdl3-windows.zip " ]
+          [ "$(ls assets | LC_ALL=C sort | tr '\n' ' ')" = "LEMMINGS.NEX lemconv-linux lemconv-macos lemconv-windows.exe lemconv-windows7-32bit.exe lemconv-windows7.exe lemconv.pyz lemmings-sdl3-linux.tar.gz lemmings-sdl3-macos.zip lemmings-sdl3-src.tar.gz lemmings-sdl3-windows.zip " ]
           inside=$( (unzip -Z1 assets/lemmings-sdl3-macos.zip; unzip -Z1 assets/lemmings-sdl3-windows.zip;
                      tar -tzf assets/lemmings-sdl3-linux.tar.gz; tar -tzf assets/lemmings-sdl3-src.tar.gz) |
                    grep -iE '\.(dat|exe|com|lvl|map|bin)$' | grep -v '^Lemmings/lemmings.exe$' || true)
