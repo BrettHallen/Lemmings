@@ -128,16 +128,3 @@ With `--play`, a scripted player takes the same actions in both every few ticks:
 `test/play_shots.py` plays FUN 1 with the keys in the Next's model and saves the screen in `build/shots`. `test/results_shots.py LEVEL SAVED ...` ends a level with so many saved and saves the results screen; its access codes were checked against the original's for passes and fails across the ratings. `test/menu_shots.py [LEVEL]` starts at the menu and goes through it as a player would: a rating, the sound option, the access code the results gave for LEVEL, the input type, the preview, and into the level, saving each screen. The lockstep check starts its levels straight away, as the tests can (`start_level`).
 
 It converts `../../Original_IBM/Game_Files` into `build/sd/LEMMINGS` the first time (with lemconv). It keeps the original's ticks in `build/ref/`, because lemsim is slow (about a minute a level, one level per processor core).
-
-## Still to check on a real Next
-The model can't settle these:
-- **The copper's line numbers.** The list counts the ULA's first row as line 0, so Layer 2's row *r* is line *r* − 32. If the panel shakes while scrolling, or the split is a few rows off, that's where to look (`COP_LINE` in `src/defs.asm`).
-- **Lemmings at the screen's left edge** are put at sprite x 497-511, so they slide off the left as the 9-bit x wraps round. If they show at the right edge instead, the hardware doesn't wrap (`su_xin` in `src/view.asm`).
-- **The mouse's vertical direction** (Kempston y is taken to grow upward).
-- **The AY's levels and pitch** against the Tandy's (the viewer's port, as the viewer plays it).
-
-## Milestones
-1. ~~The level runs on its own.~~
-2. ~~Player control: the skills, the cursor, the panel, the release rate, pause, nuke, the bomb countdown and explosions, the minimap.~~
-3. ~~A whole level: the results screen, and the music and sound effects (the viewer's Tandy driver port).~~
-4. ~~The game around it: the menu, access codes, the level preview, the fades, the music and effects option.~~ (this)
