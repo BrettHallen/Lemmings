@@ -8,8 +8,11 @@
   python3 make_dist.py --exe    also dist/lemconv (lemconv.exe on Windows): a
                                 program that needs no Python, for the computer
                                 it's built on (needs: pip install pyinstaller).
-                                ci/converter.yml (as .github/workflows/converter.yml) builds it for
-                                Windows, macOS and Linux on GitHub.
+                                .github/workflows/release.yml builds it for
+                                Windows, macOS and Linux on GitHub, and for
+                                Windows 7 with Python 3.8 and PyInstaller 5.x
+                                (keep the code to Python 3.8: test it with
+                                python3.8 dist/lemconv.pyz).
 """
 import os
 import shutil
