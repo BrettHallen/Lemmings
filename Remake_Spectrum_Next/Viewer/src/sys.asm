@@ -288,17 +288,34 @@ files_on:
             ret
 
 files_off:
-            nextreg $52, DRV_PAGE
-            nextreg $53, DRV_PAGE + 1
-            nextreg $54, DRV_PAGE + 2
+            call drv_on
             ld bc, CTC1             ; (the periods while interrupts were off: not made up)
             in a, (c)
             ld (ctc1_last), a
             ret
 
+drv_on:
+            nextreg $52, DRV_PAGE
+            nextreg $53, DRV_PAGE + 1
+            nextreg $54, DRV_PAGE + 2
+            ret
+
+; between two file calls: the driver's pages back and interrupts on for a
+; moment, so a CTC interrupt that came meanwhile is taken (and the periods
+; since the last, counted by CTC 1, are made up: the music goes on while a
+; file loads), then esxDOS's memory back
+lf_breathe:
+            call drv_on
+            ei
+            call idle               ; (a waiting interrupt is taken here, after the instruction after EI)
+            di
+            jp files_on
+
 ; the file named at IX (from the NEX's folder) into B pages from page A, 8K
 ; each through slot 7 (the last may be short); carry if it can't be read (and
-; a red border). Interrupts are off meanwhile.
+; a red border). It's read 1K at a time with the music ticked in between
+; (lf_breathe): reading the SD card takes long enough that a tune would
+; otherwise hang on a note while a style or a special picture loads.
 load_file:
             ld (lf_page), a
             di
@@ -315,13 +332,28 @@ lf_next:
             push bc
             ld a, (lf_page)
             nextreg $57, a
+            ld hl, WINDOW
+            ld (lf_addr), hl
+            ld b, 8
+lf_chunk:
+            push bc
+            call lf_breathe
             ld a, (file_handle)
-            ld ix, WINDOW
-            ld bc, $2000
+            ld ix, (lf_addr)
+            ld bc, $0400
             rst $08
             db F_READ
             pop de
-            jp c, lf_close
+            jp c, lf_close_pop
+            ld hl, (lf_addr)
+            inc h
+            inc h
+            inc h
+            inc h
+            ld (lf_addr), hl
+            ld b, d
+            djnz lf_chunk
+            pop de
             ld hl, lf_page
             inc (hl)
             ld b, d
@@ -333,6 +365,8 @@ lf_next:
             ei
             or a
             ret
+lf_close_pop:
+            pop de
 lf_close:
             ld a, (file_handle)
             rst $08

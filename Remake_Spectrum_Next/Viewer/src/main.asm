@@ -250,6 +250,7 @@ lf_page:    db 0
 file_handle: db 0
 lt_addr:    dw 0
 lt_len:     dw 0
+lf_addr:    dw 0                    ; where the next 1K of a file goes
 drv_name:   db "LEM_GFX/DRIVER.BIN", 0
 drv_ok:     db 0                    ; 1: DRIVER.BIN was read
 lem_name:   db "LEM_GFX/LEMMINGS.BIN", 0

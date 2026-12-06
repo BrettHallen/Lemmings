@@ -797,6 +797,13 @@ def screens(build, L):
     nx.run(1.0)
     assert nx.word("dticks") - d0 in (70, 71), "the driver ticks while the music screen runs"
     assert any(nx.ay[0][8:11]), "the tune is heard"
+    nx.press("3")                               # a style loads with the tune playing:
+    for _ in range(4):                          # it goes on meanwhile (sys.asm, lf_breathe)
+        d0, t0 = nx.word("dticks"), nx.t
+        nx.press("RIGHT", after=0)
+        want = (nx.t - t0) / CPU_HZ * VGA_HZ
+        assert abs(nx.word("dticks") - d0 - want) < 2, "the driver ticks while a file loads"
+    nx.press("6")
     nx.press("SPACE")
     assert not any(nx.ay[0][8:11]) and not nx.ay[1][8], "Space: silence"
     nx.press("RIGHT")
