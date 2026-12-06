@@ -4,39 +4,55 @@ The game itself for the ZX Spectrum Next, in Z80 assembly. It plays PC Lemmings 
 
 The game's rules are ported routine by routine from the original's own code (`../../Original_IBM/docs/disasm/vgalemmi_game.lst`, written up in `../../Original_IBM/docs/gameplay_mechanics.md`). A check runs the original beside the engine and compares every lemming after every tick.
 
-## TL;DR Summary
-Run `./build.sh`. On the SD card, copy the `LEMMINGS` folder that lemconv wrote to the top folder, and put `build/LEMMINGS.NEX` in it:
+## Your own game files
+Nothing from the game is in this repository, in `LEMMINGS.NEX` or in the converter. You need your own copy of PC Lemmings (1991, VGA): the folder with `VGALEMMI.EXE` in it, or a .zip of it. The files used are `VGALEMMI.EXE`, `MAIN.DAT`, `ODDTABLE.DAT`, `GROUND0O.DAT`-`GROUND4O.DAT`, `VGAGR0.DAT`-`VGAGR4.DAT`, `VGASPEC0.DAT`-`VGASPEC3.DAT`, `LEVEL000.DAT`-`LEVEL009.DAT` and, for the music, `TANDYSND.DAT` (upper or lower case).
 
+- **To play**, the files can be anywhere: you point the converter at them.
+- **To build and check it from this repository**, put them in `Original_IBM/Game_Files/`. Everything in that folder except its README is ignored by git, so they can't be committed by accident. The tools, the converter's checks and the engine's checks all read them from there.
+
+## Making the SD card
+1. **Convert your files** with `lemconv` (`../Converter`, or the program for your computer from the [latest release](https://github.com/BrettHallen/Lemmings/releases/latest)). From the top of this repository:
+   ```
+   cd Remake_Spectrum_Next/Converter
+   python3 -m lemconv ../../Original_IBM/Game_Files LEMMINGS
+   ```
+   (or run `lemconv` with nothing after it for its window). It takes about 10 seconds and writes a `LEMMINGS` folder of about 37 MB.
+2. **Get `LEMMINGS.NEX`**: download it from the release, or build it (below) as `build/LEMMINGS.NEX`.
+3. **Put them on the card**: the `LEMMINGS` folder at the top of the card, with `LEMMINGS.NEX` inside it:
+   ```
+   /LEMMINGS/
+       LEMMINGS.NEX
+       LEMCONV.TXT
+       GFX/          LEMMINGS.BIN, EXTRA.BIN, MENU.BIN, MENUBG.BIN, PREVBG.BIN, TITLE.BIN, TITLEX.BIN,
+                     STYLE0-4.BIN, SPEC0-3.BIN
+       LEVELS/       L000-L119.MAP, L000-L119.LVL, INDEX.BIN
+       MUSIC/        DRIVER.BIN
+   ```
+4. **Play**: on the Next, open `LEMMINGS` in the browser and run `LEMMINGS.NEX`. It reads `GFX/`, `LEVELS/` and `MUSIC/` from the folder it's run from. It runs on an unexpanded Next, core 3.1.5 or later.
+
+The converted files hold the game's graphics, levels and music, so they're for your own use: please don't share them or commit them.
+
+## Building LEMMINGS.NEX
+Needs Python 3 and Boriel's zxbasm assembler. No game files are needed to build it.
 ```
-/LEMMINGS/
-    LEMMINGS.NEX
-    LEMCONV.TXT
-    GFX/          LEMMINGS.BIN, EXTRA.BIN, MENU.BIN, MENUBG.BIN, PREVBG.BIN, TITLE.BIN, TITLEX.BIN,
-                  STYLE0-4.BIN, SPEC0-3.BIN
-    LEVELS/       L000-L119.MAP, L000-L119.LVL, INDEX.BIN
-    MUSIC/        DRIVER.BIN
+pip3 install zxbasic
+./build.sh
 ```
+It writes `build/LEMMINGS.NEX`. If the checks below have made `build/sd/LEMMINGS` (lemconv's output from `Original_IBM/Game_Files`), `build.sh` copies `LEMMINGS.NEX` into it too, so that folder can go straight onto the card as `/LEMMINGS`. `build/` is ignored by git.
 
-The engine reads `GFX/...`, `LEVELS/...` and `MUSIC/...` from the folder it's run from. When the check below has made `build/sd/LEMMINGS`, `build.sh` puts `LEMMINGS.NEX` in it too, so that folder is the card's `LEMMINGS` folder as it is.
+## What was ported, and how it was checked
+The whole game, from the menu to the last level's congratulations, played as the original plays it.
 
-## Where it's up to: milestone 4
-**The whole game.** It starts at the menu, and goes from there as the original does.
-- **The menu**, as the original's: the logo, the six signs, the eyes that blink, and the scroller along the bottom with its turning ends. 1 plays (or Space, Enter, fire, a mouse button), 2 enters an access code, 3 sets the music and effects (both, effects only, none, shown on its sign as the original shows it), 4 chooses the input type, and up and down choose the rating (FUN to MAYHEM, from its first level). Break (Caps Shift + Space) leaves, restarting the Next, as the PC's Esc goes back to DOS.
-- **Access codes**: the original's own, checked as it checks them (a wrong one says so). A right one shows the level and rating, and the menu then plays that level. The original's cheat code is taken too.
-- **The level's preview** before each level: its picture, title, lemmings, % to be saved, release rate, time and rating, with the level's own colours in the picture. Space or fire plays it, Enter goes back to the menu.
-- **The results** after each level (milestone 3's), now going on to the next level's preview, or back to the menu with Enter; after MAYHEM 30, the congratulations and the menu.
-- **The fades** between every screen, as the PC's: about half a second, each colour moving to or from black.
-- **The input type** only changes the words on the screens, as all three always work. It starts as the keys', or the mouse's once a mouse has moved.
-
-From milestone 3:
-- **The music**: each level's tune, in the original's order (it moves on to the next tune only after a level is passed; the four special levels have their own). It is the PC's own Tandy driver, ported to the Z80 for the viewer (`../Viewer/src/tandy.asm`), playing on the Next's AY chips.
-- **The sound effects**, where the original plays them: the level's start, every skill given, a skill chosen, splat, "oh no", the explosion, a builder's last bricks, steel in the way, the exits, drowning, burning, and each trap's own.
-- **The results screen**, as the original's: time up or all accounted for, the % rescued and needed, the game's word on it (all nine), the next level's access code. Shown at 640 × 256 in 16 colours (Layer 2 at 4 bits a pixel), the PC's 640 × 350 squeezed as a monitor shows it.
-
-From milestone 2:
-- Everything from milestone 1: the trapdoors, the release, walking, falling, splatting, exits, water, fire, traps and the objects' animation, and the view scrolling at the screen's edges. Unlike the original (always x 16-1280), the view stops at the edges of the level's playfield, its terrain and objects, rather than scrolling on into nothing (the range is in each `Lnnn.MAP`, header CAh-CDh).
-- **All 8 skills**, ported from the original's handlers, with the terrain cut and built as the original does.
-- **The cursor**, **the panel** (counts, release rate, pause, nuke), **the minimap** and **the status line**, as the original's.
+- **The game's rules**: the original's own 45-byte lemming record and tick, in its order (the trapdoors and release, every lemming state, the trigger map with exits, water, fire, traps, steel and one-way walls, the objects' animation, the release rate and the nuke), down to the original's quirks. `test/lockstep.py` runs `vgalemmi.exe` itself (on Unicorn, through `lemsim`) beside the engine and compares every lemming's record after every tick, on all 120 levels, also with a scripted player giving skills, pausing and nuking, and the whole terrain and trigger map every 10 ticks. All 120 match, except for 3 pixels in MAYHEM 29 that nothing touches (see below).
+- **All 8 skills**, from the original's handlers, cutting and building the terrain as it does, with the bomber's countdown and the explosion's particles.
+- **The player's part**: the cursor (cross, and box over a lemming), the panel and its counts, the release rate, pause, nuke, the minimap and the status line, from the original's input routine.
+- **The view**, scrolling at the screen's edges. One deliberate change: the original always scrolls x 16-1280, but here the view stops at the edges of each level's playfield (its terrain and objects), so it never scrolls on into nothing. The range is in each `Lnnn.MAP` (header CAh-CDh); it doesn't affect the game's rules or the lockstep check.
+- **The music and sound effects**: each level's tune in the original's order (the special levels have their own), and every effect where the original plays it. It's the PC's own Tandy driver, ported to the Z80, playing on the Next's AY chips. The sounds the game asks for are compared in the lockstep check too.
+- **The menu**: the logo, signs, blinking eyes and scroller; play, access code, the music and effects option (both, effects only, none) and the input type; choosing the rating; Break restarts the Next, as the PC's Esc goes back to DOS.
+- **Access codes**, made and checked as the original's (its cheat code too), checked against the original's for passes and fails across the ratings.
+- **The level preview** and **the results screen** (time up or all accounted for, % rescued and needed, all nine of the game's verdicts, the next level's code), shown at 640 × 256 in 16 colours.
+- **The fades** between every screen, as the PC's.
+- **The controls**: the keys, a joystick and a Kempston mouse all work at once, with nothing to set up (the input type only changes the words on the screens).
 
 ## The keys
 Keys always work. A Kempston mouse works too once it moves, so nothing needs setting up.
@@ -102,13 +118,6 @@ Memory (8K pages; it runs on an unexpanded Next, core 3.1.5 or later):
 | 95 | the minimap |
 
 While a level plays, slot 0 is the window on the trigger map, slot 1 on the terrain, slots 2-3 on an item bank, and slot 7 on Layer 2.
-
-## Building
-Needs Python 3 and Boriel's zxbasm assembler:
-```
-pip3 install zxbasic
-./build.sh
-```
 
 ## Checks
 `test/lockstep.py` plays each level in the original and in the engine side by side, with nobody touching anything:
